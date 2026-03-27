@@ -200,6 +200,11 @@ def step_payload(payload: dict[str, Any]) -> dict[str, Any]:
             "valid_action": False,
             "failure_type": "episode_already_done",
             "episode_summary": state["ending"],
+            "runtime_ok": session.get("runtime_ok"),
+            "runtime_note": session.get("runtime_note", ""),
+            "runtime_stdout": session.get("runtime_stdout", ""),
+            "runtime_stderr": session.get("runtime_stderr", ""),
+            "world_state": state,
             "session": session,
         }
 
@@ -216,6 +221,13 @@ def step_payload(payload: dict[str, Any]) -> dict[str, Any]:
             "valid_action": False,
             "failure_type": "invalid_action",
             "episode_summary": state["ending"],
+            "applied_action": raw_action,
+            "used_fallback": False,
+            "runtime_ok": session.get("runtime_ok"),
+            "runtime_note": session.get("runtime_note", ""),
+            "runtime_stdout": session.get("runtime_stdout", ""),
+            "runtime_stderr": session.get("runtime_stderr", ""),
+            "world_state": state,
             "session": session,
         }
 
@@ -252,6 +264,13 @@ def step_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "valid_action": True,
         "failure_type": None,
         "episode_summary": next_state["ending"],
+        "applied_action": action,
+        "used_fallback": used_fallback,
+        "runtime_ok": runtime.ok,
+        "runtime_note": runtime.note,
+        "runtime_stdout": runtime.stdout.strip(),
+        "runtime_stderr": runtime.stderr.strip(),
+        "world_state": next_state,
         "session": next_session,
     }
 
