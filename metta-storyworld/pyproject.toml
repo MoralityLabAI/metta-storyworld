@@ -3,6 +3,9 @@ name = "metta-storyworld"
 version = "0.1.0"
 description = "Starter symbolic storyworld engine scaffold for MeTTa/Hyperon"
 requires-python = ">=3.10"
+dependencies = [
+    "hyperon==0.2.10",
+]
 
 [tool.setuptools]
 py-modules = []

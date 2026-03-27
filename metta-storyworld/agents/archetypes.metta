@@ -1,7 +1,9 @@
-(archetype trader)
-(archetype guard)
-(archetype opportunist)
+; Simple role vocabulary.
 
-(has-archetype Alice trader)
+(archetype citizen)
+(archetype merchant)
+(archetype guard)
+
+(has-archetype Bob citizen)
+(has-archetype Alice merchant)
 (has-archetype Guard1 guard)
-(has-archetype Bob opportunist)

@@ -1,10 +1,4 @@
-(Bob is Agent)
-(Alice is Agent)
-(Guard1 is Agent)
-(Bread is Object)
-(Coin is Object)
-(Market is Place)
-(Jail is Place)
+; Concrete scenario facts for the first tiny episode.
 
 (at Bob Market)
 (at Alice Market)
@@ -13,14 +7,10 @@
 (owns Alice Bread)
 (owns Bob Coin)
 
-(trusts Alice Bob 0.4)
-(trusts Bob Alice 0.6)
+(trusts Alice Bob 0.20)
+(trusts Bob Alice 0.60)
+(trusts Guard1 Bob 0.50)
+(trusts Guard1 Alice 0.50)
 
-(goal Bob (owns Bob Bread))
-(goal Guard1 (protect Guard1 Market))
-
-(can Bob move)
-(can Bob buy)
-(can Bob steal)
-(can Guard1 arrest)
-(can Alice sell)
+(episode-step 0)
+(episode-status active)

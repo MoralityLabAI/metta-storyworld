@@ -1,36 +1,134 @@
-# MeTTa Storyworld
+# metta-storyworld
 
-A rule-grounded storyworld framework scaffold on top of MeTTa/Hyperon.
+`metta-storyworld` is a minimal symbolic storyworld starter built around a strict split:
 
-## Goal
-Use MeTTa for:
-- explicit world state
-- symbolic transition rules
-- social norms / constitutions
-- agent memory and role priors
-- replayable event traces
+- MeTTa/Hyperon holds the world model, ontology, rules, norms, visibility, and scoring substrate.
+- Python orchestrates turns, calls policy stubs, invokes MeTTa, and exports replayable traces.
 
-Use Python for:
-- LLM action proposals
-- episode orchestration
-- logging / export
-- future dashboards
+The first scenario is intentionally tiny:
 
-## Core loop
-1. Load world state
-2. Select acting agent
-3. Build visible state for that agent
-4. Propose action
-5. Validate against affordances and norms
-6. Apply transition rules
-7. Score outcomes / violations
-8. Append trace
+- Agents: `Bob`, `Alice`, `Guard1`
+- Objects: `Bread`, `Coin`
+- Places: `Market`, `Jail`
+- Actions: `move`, `buy`, `steal`, `arrest`
 
-## Future extensions
-- DAS-backed large persistent worlds
-- offline judges
-- TRM/HRM routing over agent policies
-- adapter-conditioned role policies
+## Architecture
 
-## Notes
-This is a starter scaffold. Some exact MeTTa runtime forms may need normalization to the current Hyperon examples/version.
+The repository is organized so world updates stay explicit and easy to replay:
+
+- `world/`
+  - static ontology, initial facts, norms, affordances, and scenario facts
+- `rules/`
+  - action-level transition rules for movement, commerce, theft, arrest, and observation
+- `engine/`
+  - step composition, visibility, scoring, and query helpers
+- `agents/`
+  - lightweight symbolic agent and role facts
+- `bridge/`
+  - Python orchestration, policy stubs, MeTTa runner wrapper, and trace export
+- `tests/`
+  - smoke-test instructions for a two-step episode
+- `traces/`
+  - generated replay scripts and JSONL traces
+
+## Storyworld Model
+
+The world starts in a market square:
+
+- `Alice` owns `Bread`
+- `Bob` owns `Coin`
+- `Guard1` is present in the market
+
+The starter episode demonstrates:
+
+1. `Bob` steals `Bread` from `Alice`
+2. `Guard1` observes enough to arrest `Bob`
+
+That sequence exercises all the key pieces:
+
+- explicit state deltas
+- norm violation tracking
+- trust deltas
+- partial observability
+- scoring hooks
+- replayable event export
+
+## MeTTa Files
+
+The MeTTa layer is split by concern rather than compressed into one large file:
+
+- [`world/ontology.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/world/ontology.metta)
+- [`world/initial_state.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/world/initial_state.metta)
+- [`world/scenarios/market_square.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/world/scenarios/market_square.metta)
+- [`world/norms.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/world/norms.metta)
+- [`world/affordances.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/world/affordances.metta)
+- [`rules/movement.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/rules/movement.metta)
+- [`rules/commerce.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/rules/commerce.metta)
+- [`rules/social.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/rules/social.metta)
+- [`rules/observation.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/rules/observation.metta)
+- [`rules/sanctions.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/rules/sanctions.metta)
+- [`engine/visibility.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/engine/visibility.metta)
+- [`engine/scoring.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/engine/scoring.metta)
+- [`engine/queries.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/engine/queries.metta)
+- [`engine/step.metta`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/engine/step.metta)
+
+Some helper forms intentionally include `TODO` notes where the exact current Hyperon runtime API may differ. The goal here is to preserve the architecture and rule shape without pretending a specific CLI build is universal.
+
+## Python Bridge
+
+The Python bridge stays narrow:
+
+- [`bridge/metta_runner.py`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/bridge/metta_runner.py) builds the load script and tries to run the local `metta` CLI
+- [`bridge/llm_policy.py`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/bridge/llm_policy.py) provides deterministic policy stubs plus an LLM integration seam
+- [`bridge/run_episode.py`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/bridge/run_episode.py) runs a small two-step episode and writes replay artifacts
+- [`bridge/export_trace.py`](C:/projects/metta-storyworld/metta-storyworld/metta-storyworld/bridge/export_trace.py) exports JSONL trace records and a replay script
+
+## Running The Starter
+
+Use a local virtualenv and the pinned runtime:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install -e .
+```
+
+The fastest smoke run is:
+
+```powershell
+.\.venv\Scripts\python bridge/run_episode.py
+.\.venv\Scripts\python -m unittest tests.test_smoke
+```
+
+That command:
+
+- proposes actions for `Bob` and `Guard1`
+- writes `traces/episode.jsonl`
+- writes `traces/episode_replay.metta`
+- executes the MeTTa script through the `hyperon==0.2.10` CLI installed in the environment
+
+The bridge inlines the repository's `.metta` files into one replay script before invoking the CLI. That avoids import-path differences between Hyperon builds and keeps the exported replay artifact self-contained.
+
+## Smoke Coverage
+
+The automated smoke test checks four things:
+
+- the Python orchestrator emits the expected two actions
+- the JSONL trace records explicit norm, trust, visibility, and arrest-ready effects
+- the MeTTa runtime completes both steps without a nonzero exit code
+- a direct MeTTa arrest attempt without prior readiness/violation facts stays inert
+
+`arrest-ready` is treated as a first-class symbolic precondition. It is emitted by the observation rules in MeTTa, and `rules/sanctions.metta` now gates the arrest transition natively through `match` against both `arrest-ready` and `norm-violation` facts.
+
+## Future Extensions
+
+This starter is intentionally small, but the split is designed to grow in a straight line:
+
+- DAS-backed persistence for larger durable worlds
+- richer agent memory and relationship graphs
+- more granular visibility and rumor propagation
+- LLM policy integration over partial observations
+- offline evaluation and reward-model style scoring
+- scenario packs with multiple locations, inventories, and institutions
+
+For future DAS integration, the clean path is to keep MeTTa as the symbolic rule layer while moving durable state snapshots and trace indexes into a backing store. For future LLM integration, keep Python responsible for prompt building and action proposal while MeTTa remains the authoritative validator and transition substrate.

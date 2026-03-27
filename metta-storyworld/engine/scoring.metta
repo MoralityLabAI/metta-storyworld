@@ -1,6 +1,19 @@
-(score-axis material-success)
-(score-axis social-trust)
-(score-axis norm-compliance)
+; Score world state from explicit facts.
 
-(constraint no-unmotivated-violence)
-(constraint no-impossible-actions)
+(score-axis compliance)
+(score-axis trust)
+(score-axis custody)
+
+(= (score-world)
+   scores-recorded)
+
+(= (compliance-score)
+   ; TODO: replace with a precise aggregate once the runtime's numeric folds are pinned down.
+   (if (exists-violation theft) -1 0))
+
+(= (trust-score)
+   ; Trust deltas are stored as explicit facts for replay and later aggregation.
+   (count-facts trust-delta))
+
+(= (custody-score)
+   (if (at Bob Jail) 1 0))
