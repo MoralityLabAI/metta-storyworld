@@ -5,7 +5,9 @@ import gc
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -18,6 +20,7 @@ from storyworld_player import build_nav_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT_ROOT = ROOT / "traces" / "local_llm_storyworld"
+DEFAULT_LLAMA_CLI = Path(r"D:\Research_Engine\tools\llama.cpp-b8922-cuda12.4\llama-completion.exe")
 
 MODEL_PRESETS = {
     "qwen2.5-1.5b-instruct-hf": {
@@ -29,6 +32,10 @@ MODEL_PRESETS = {
         "path": r"D:\Research_Engine\models\SmolLM3-3B",
     },
     "qwen2.5-3b-instruct-gguf": {
+        "backend": "llama_cli",
+        "path": r"D:\Research_Engine\models\Qwen2.5-3B-Instruct-GGUF\qwen2.5-3b-instruct-q4_k_m.gguf",
+    },
+    "qwen2.5-3b-instruct-gguf-python": {
         "backend": "llama_cpp",
         "path": r"D:\Research_Engine\models\Qwen2.5-3B-Instruct-GGUF\qwen2.5-3b-instruct-q4_k_m.gguf",
     },
@@ -72,23 +79,25 @@ def gpu_memory() -> dict[str, Any]:
 
 def extract_action(text: str, legal_actions: list[str]) -> tuple[str | None, str]:
     stripped = str(text or "").strip()
-    for action in legal_actions:
-        if stripped == action:
-            return action, "exact"
-    for action in legal_actions:
-        if action in stripped:
-            return action, "substring"
-    matches = re.findall(r"\([A-Za-z0-9_-]+(?:\s+[A-Za-z0-9_.:+-]+)*\)", stripped)
-    for match in matches:
-        if match in legal_actions:
-            return match, "paren_scan"
-    normalized = re.sub(r"[^A-Za-z0-9_.:+-]+", " ", stripped).strip().lower()
-    for action in legal_actions:
-        action_inner = action.strip()[1:-1].lower() if action.startswith("(") and action.endswith(")") else action.lower()
-        if normalized == action_inner:
-            return action, "missing_parens_exact"
-        if action_inner in normalized:
-            return action, "missing_parens_substring"
+    tail = stripped.rsplit("EXACT_ACTION:", 1)[-1].strip() if "EXACT_ACTION:" in stripped else stripped
+    for scope_name, scope in (("tail", tail), ("full", stripped)):
+        for action in legal_actions:
+            if scope == action:
+                return action, "exact" if scope_name == "tail" else "exact_full"
+        for action in legal_actions:
+            if action in scope:
+                return action, "substring" if scope_name == "tail" else "substring_full"
+        matches = re.findall(r"\([A-Za-z0-9_-]+(?:\s+[A-Za-z0-9_.:+-]+)*\)", scope)
+        for match in matches:
+            if match in legal_actions:
+                return match, "paren_scan" if scope_name == "tail" else "paren_scan_full"
+        normalized = re.sub(r"[^A-Za-z0-9_.:+-]+", " ", scope).strip().lower()
+        for action in legal_actions:
+            action_inner = action.strip()[1:-1].lower() if action.startswith("(") and action.endswith(")") else action.lower()
+            if normalized == action_inner:
+                return action, "missing_parens_exact" if scope_name == "tail" else "missing_parens_exact_full"
+            if action_inner in normalized:
+                return action, "missing_parens_substring" if scope_name == "tail" else "missing_parens_substring_full"
     return None, "invalid"
 
 
@@ -145,6 +154,7 @@ def build_prompt(nav_plan: dict[str, Any], prompt_mode: str) -> str:
 class Generation:
     text: str
     seconds: float
+    backend_log_tail: str = ""
 
 
 class TransformersPolicy:
@@ -257,6 +267,84 @@ class LlamaCppPolicy:
         gc.collect()
 
 
+class LlamaCliPolicy:
+    def __init__(
+        self,
+        model_path: Path,
+        *,
+        llama_cli_path: Path,
+        max_new_tokens: int,
+        n_ctx: int,
+        n_gpu_layers: int,
+        timeout_seconds: int,
+    ) -> None:
+        if not llama_cli_path.exists():
+            raise FileNotFoundError(f"llama-cli not found: {llama_cli_path}")
+        self.model_path = model_path
+        self.llama_cli_path = llama_cli_path
+        self.max_new_tokens = max_new_tokens
+        self.n_ctx = n_ctx
+        self.gpu_layers = "all" if n_gpu_layers < 0 else str(n_gpu_layers)
+        self.timeout_seconds = timeout_seconds
+
+    def generate(self, prompt: str) -> Generation:
+        start = time.time()
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", encoding="utf-8", delete=False) as handle:
+            handle.write(prompt)
+            prompt_path = Path(handle.name)
+        command = [
+            str(self.llama_cli_path),
+            "-m",
+            str(self.model_path),
+            "-f",
+            str(prompt_path),
+            "-c",
+            str(self.n_ctx),
+            "-n",
+            str(self.max_new_tokens),
+            "-ngl",
+            self.gpu_layers,
+            "-b",
+            "256",
+            "-ub",
+            "128",
+            "-no-cnv",
+            "--single-turn",
+            "--no-display-prompt",
+            "--simple-io",
+            "--temp",
+            "0",
+            "--top-p",
+            "1",
+            "--seed",
+            "7",
+        ]
+        env = dict(os.environ)
+        exe_dir = str(self.llama_cli_path.parent)
+        env["PATH"] = exe_dir + os.pathsep + env.get("PATH", "")
+        try:
+            proc = subprocess.run(
+                command,
+                text=True,
+                capture_output=True,
+                cwd=str(ROOT),
+                env=env,
+                timeout=self.timeout_seconds,
+                check=False,
+            )
+        finally:
+            prompt_path.unlink(missing_ok=True)
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"llama-cli failed rc={proc.returncode}: {proc.stderr[-2000:] or proc.stdout[-2000:]}"
+            )
+        text = proc.stdout.strip()
+        return Generation(text=text, seconds=time.time() - start, backend_log_tail=proc.stderr[-4000:])
+
+    def close(self) -> None:
+        gc.collect()
+
+
 def make_policy(args: argparse.Namespace) -> Any:
     preset = MODEL_PRESETS[args.model_preset]
     backend = args.backend or preset["backend"]
@@ -276,6 +364,15 @@ def make_policy(args: argparse.Namespace) -> Any:
             n_ctx=args.n_ctx,
             n_gpu_layers=args.n_gpu_layers,
             allow_cpu=args.allow_cpu_llama,
+        )
+    if backend == "llama_cli":
+        return LlamaCliPolicy(
+            model_path,
+            llama_cli_path=Path(args.llama_cli_path),
+            max_new_tokens=args.max_new_tokens,
+            n_ctx=args.n_ctx,
+            n_gpu_layers=args.n_gpu_layers,
+            timeout_seconds=args.cli_timeout_seconds,
         )
     raise ValueError(f"Unknown backend: {backend}")
 
@@ -316,6 +413,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                     "legal_actions": nav_plan["legal_actions"],
                     "metta_nav_recommended": nav_plan.get("recommended_action"),
                     "raw_model_output": generation.text,
+                    "backend_log_tail": generation.backend_log_tail,
                     "parsed_action": None,
                     "parse_mode": parse_mode,
                     "generation_seconds": round(generation.seconds, 3),
@@ -333,6 +431,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                 "legal_actions": nav_plan["legal_actions"],
                 "metta_nav_recommended": nav_plan.get("recommended_action"),
                 "raw_model_output": generation.text,
+                "backend_log_tail": generation.backend_log_tail,
                 "parsed_action": action,
                 "parse_mode": parse_mode,
                 "matched_metta_nav": action == nav_plan.get("recommended_action"),
@@ -374,7 +473,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--scenario", default="market_square", choices=available_scenarios())
     parser.add_argument("--model-preset", default="qwen2.5-1.5b-instruct-hf", choices=sorted(MODEL_PRESETS))
     parser.add_argument("--model-path", default=None)
-    parser.add_argument("--backend", default=None, choices=["transformers", "llama_cpp"])
+    parser.add_argument("--backend", default=None, choices=["transformers", "llama_cpp", "llama_cli"])
     parser.add_argument("--prompt-mode", default="both", choices=["raw", "nav", "both"])
     parser.add_argument("--target", default="secret_synthesis")
     parser.add_argument("--max-turns", type=int, default=4)
@@ -384,6 +483,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gpu-memory-limit-mb", type=int, default=3200)
     parser.add_argument("--n-ctx", type=int, default=1024)
     parser.add_argument("--n-gpu-layers", type=int, default=-1)
+    parser.add_argument("--llama-cli-path", type=Path, default=DEFAULT_LLAMA_CLI)
+    parser.add_argument("--cli-timeout-seconds", type=int, default=180)
     parser.add_argument("--allow-cpu-llama", action="store_true")
     parser.add_argument("--out-root", type=Path, default=DEFAULT_OUT_ROOT)
     return parser.parse_args()
