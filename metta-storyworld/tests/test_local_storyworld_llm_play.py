@@ -40,12 +40,15 @@ class LocalStoryworldLlmPlayTest(unittest.TestCase):
 
         raw_prompt = build_prompt(nav, "raw")
         nav_prompt = build_prompt(nav, "nav")
+        diary_prompt = build_prompt(nav, "nav", diary_context="PLAY_DIARY_MCP_LOOKUP:\n- prior_success action=(buy Bob Alice Bread Coin)")
 
         self.assertIn("LEGAL_ACTIONS:", raw_prompt)
         self.assertNotIn("METTA_NAV_PACKET_SUMMARY", raw_prompt)
         self.assertIn("METTA_NAV_PACKET_SUMMARY", nav_prompt)
         self.assertIn("METTA_NAV_RECOMMENDED_ACTION: (buy Bob Alice Bread Coin)", nav_prompt)
         self.assertIn("(buy Bob Alice Bread Coin)", nav_prompt)
+        self.assertIn("PLAY_DIARY_MCP_LOOKUP", diary_prompt)
+        self.assertIn("If diary evidence conflicts with LEGAL_ACTIONS", diary_prompt)
         self.assertLess(len(nav_prompt), 2500)
 
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Storyworld Player"
-  short_description: "Turn-N MeTTa NAV for secret endings"
-  default_prompt: "Use $storyworld-player to generate a turn-N MeTTa NAV packet and pick the next legal action that best preserves or reaches a secret/synthesis ending."
+  short_description: "Turn-N MeTTa NAV with play-diary learning"
+  default_prompt: "Use $storyworld-player to generate a turn-N MeTTa NAV packet, optionally retrieve play-diary MCP memory, and pick the next legal action that best preserves or reaches a secret/synthesis ending."

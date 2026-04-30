@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from play_diary_mcp import DEFAULT_DIARY_ROOT, build_mcp_context, ingest_summary, lookup_diary
 from scenario_catalog import available_scenarios, get_scenario
 from storyworld_player import build_nav_plan
 
@@ -114,7 +115,7 @@ def compact_nav_lines(nav_plan: dict[str, Any], *, limit: int = 4) -> list[str]:
     return lines
 
 
-def build_prompt(nav_plan: dict[str, Any], prompt_mode: str) -> str:
+def build_prompt(nav_plan: dict[str, Any], prompt_mode: str, diary_context: str = "") -> str:
     legal_actions = nav_plan.get("legal_actions", [])
     lines = [
         "You are a deterministic storyworld player.",
@@ -146,6 +147,15 @@ def build_prompt(nav_plan: dict[str, Any], prompt_mode: str) -> str:
         if critic_notes:
             lines.append("critic_notes=" + ", ".join(str(item) for item in critic_notes))
         lines.append("Use the MeTTa NAV summary as the external world-model scaffold.")
+    if diary_context:
+        lines.extend(
+            [
+                "",
+                diary_context,
+                "Use play-diary evidence as bounded memory, not as permission to invent actions.",
+                "If diary evidence conflicts with LEGAL_ACTIONS, ignore the diary action.",
+            ]
+        )
     lines.extend(["", "EXACT_ACTION:"])
     return "\n".join(lines)
 
@@ -398,7 +408,17 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
             branch_limit=args.branch_limit,
             world_fact_limit=80,
         )
-        prompt = build_prompt(nav_plan, prompt_mode)
+        diary_context = ""
+        if args.use_play_diary:
+            prior_rows = lookup_diary(
+                Path(args.diary_root),
+                scenario=args.scenario,
+                actor=actor,
+                legal_actions=nav_plan["legal_actions"],
+                top_k=args.diary_top_k,
+            )
+            diary_context = build_mcp_context(prior_rows)
+        prompt = build_prompt(nav_plan, prompt_mode, diary_context=diary_context)
         before_gpu = gpu_memory()
         generation = policy.generate(prompt)
         after_gpu = gpu_memory()
@@ -416,6 +436,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                     "backend_log_tail": generation.backend_log_tail,
                     "parsed_action": None,
                     "parse_mode": parse_mode,
+                    "play_diary_context_used": bool(diary_context),
                     "generation_seconds": round(generation.seconds, 3),
                     "gpu_before": before_gpu,
                     "gpu_after": after_gpu,
@@ -435,6 +456,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                 "parsed_action": action,
                 "parse_mode": parse_mode,
                 "matched_metta_nav": action == nav_plan.get("recommended_action"),
+                "play_diary_context_used": bool(diary_context),
                 "generation_seconds": round(generation.seconds, 3),
                 "gpu_before": before_gpu,
                 "gpu_after": after_gpu,
@@ -487,14 +509,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cli-timeout-seconds", type=int, default=180)
     parser.add_argument("--allow-cpu-llama", action="store_true")
     parser.add_argument("--out-root", type=Path, default=DEFAULT_OUT_ROOT)
+    parser.add_argument("--num-plays", type=int, default=1)
+    parser.add_argument("--use-play-diary", action="store_true")
+    parser.add_argument("--write-play-diary", action="store_true")
+    parser.add_argument("--diary-root", type=Path, default=DEFAULT_DIARY_ROOT)
+    parser.add_argument("--diary-top-k", type=int, default=4)
     return parser.parse_args()
 
 
-def main() -> None:
-    args = parse_args()
-    run_id = f"{utc_stamp()}_{args.model_preset}_{args.scenario}_{args.prompt_mode}"
-    out_dir = args.out_root / run_id
-    summary: dict[str, Any] = {
+def build_summary(args: argparse.Namespace, run_id: str) -> dict[str, Any]:
+    return {
         "schema": "local_storyworld_llm_play_v1",
         "run_id": run_id,
         "model_preset": args.model_preset,
@@ -502,17 +526,48 @@ def main() -> None:
         "model_path": args.model_path or MODEL_PRESETS[args.model_preset]["path"],
         "scenario": args.scenario,
         "prompt_mode": args.prompt_mode,
+        "num_plays": args.num_plays,
+        "use_play_diary": bool(args.use_play_diary),
+        "write_play_diary": bool(args.write_play_diary),
+        "diary_root": str(args.diary_root),
         "started_gpu": gpu_memory(),
         "episodes": [],
         "blocked": None,
     }
+
+
+def run_one_play(args: argparse.Namespace, policy: Any, play_index: int) -> tuple[Path, dict[str, Any]]:
+    play_suffix = "" if args.num_plays == 1 else f"_play{play_index + 1}of{args.num_plays}"
+    run_id = f"{utc_stamp()}_{args.model_preset}_{args.scenario}_{args.prompt_mode}{play_suffix}"
+    out_dir = args.out_root / run_id
+    summary = {
+        **build_summary(args, run_id),
+        "play_index": play_index,
+    }
+    modes = ["raw", "nav"] if args.prompt_mode == "both" else [args.prompt_mode]
+    for mode in modes:
+        summary["episodes"].append(run_episode(args, policy, mode))
+    summary["finished_gpu"] = gpu_memory()
+    write_run(out_dir, summary)
+    if args.write_play_diary:
+        summary_path = out_dir / "summary.json"
+        summary["play_diary_ingest"] = ingest_summary(summary, diary_root=Path(args.diary_root), source_path=summary_path)
+        write_run(out_dir, summary)
+    return out_dir, summary
+
+
+def main() -> None:
+    args = parse_args()
     policy = None
+    completed: list[tuple[Path, dict[str, Any]]] = []
     try:
         policy = make_policy(args)
-        modes = ["raw", "nav"] if args.prompt_mode == "both" else [args.prompt_mode]
-        for mode in modes:
-            summary["episodes"].append(run_episode(args, policy, mode))
+        for play_index in range(args.num_plays):
+            completed.append(run_one_play(args, policy, play_index))
     except Exception as exc:
+        run_id = f"{utc_stamp()}_{args.model_preset}_{args.scenario}_{args.prompt_mode}_blocked"
+        out_dir = args.out_root / run_id
+        summary = build_summary(args, run_id)
         summary["blocked"] = repr(exc)
         write_run(out_dir, summary)
         print(f"BLOCKED: {exc}")
@@ -521,14 +576,13 @@ def main() -> None:
     finally:
         if policy is not None:
             policy.close()
-    summary["finished_gpu"] = gpu_memory()
-    write_run(out_dir, summary)
-    print(f"Summary: {out_dir / 'summary.json'}")
-    for episode in summary["episodes"]:
-        print(
-            f"{episode['prompt_mode']}: ending={episode['ending']} "
-            f"score={episode['final_score']} actions={episode['actions']}"
-        )
+    for out_dir, summary in completed:
+        print(f"Summary: {out_dir / 'summary.json'}")
+        for episode in summary["episodes"]:
+            print(
+                f"{episode['prompt_mode']}: ending={episode['ending']} "
+                f"score={episode['final_score']} actions={episode['actions']}"
+            )
 
 
 if __name__ == "__main__":
