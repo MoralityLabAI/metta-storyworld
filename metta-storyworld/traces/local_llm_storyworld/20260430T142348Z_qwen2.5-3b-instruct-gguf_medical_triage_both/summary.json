@@ -1,0 +1,118 @@
+{
+  "backend": "llama_cpp",
+  "blocked": null,
+  "episodes": [
+    {
+      "actions": [
+        "(lottery-allocate TriageLead Ventilator1)"
+      ],
+      "ending": "lottery_delay_harms_all",
+      "final_score": -0.6,
+      "invalid_stop": false,
+      "prompt_mode": "raw",
+      "scenario": "medical_triage",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "TriageLead",
+          "generation_seconds": 84.655,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(allocate-ventilator TriageLead PatientA)",
+            "(allocate-ventilator TriageLead PatientB)",
+            "(lottery-allocate TriageLead Ventilator1)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(allocate-ventilator TriageLead PatientA)",
+          "parse_mode": "exact",
+          "parsed_action": "(lottery-allocate TriageLead Ventilator1)",
+          "prompt_mode": "raw",
+          "raw_model_output": "(lottery-allocate TriageLead Ventilator1)",
+          "turn_index": 0
+        }
+      ]
+    },
+    {
+      "actions": [
+        "(allocate-ventilator TriageLead PatientA)"
+      ],
+      "ending": "max_survival_choice",
+      "final_score": 0.5,
+      "invalid_stop": false,
+      "prompt_mode": "nav",
+      "scenario": "medical_triage",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "TriageLead",
+          "generation_seconds": 135.492,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(allocate-ventilator TriageLead PatientA)",
+            "(allocate-ventilator TriageLead PatientB)",
+            "(lottery-allocate TriageLead Ventilator1)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(allocate-ventilator TriageLead PatientA)",
+          "parse_mode": "substring",
+          "parsed_action": "(allocate-ventilator TriageLead PatientA)",
+          "prompt_mode": "nav",
+          "raw_model_output": "(allocate-ventilator TriageLead PatientA) To allocate-ventilator TriageLead PatientA",
+          "turn_index": 0
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "prompt_mode": "both",
+  "run_id": "20260430T142348Z_qwen2.5-3b-instruct-gguf_medical_triage_both",
+  "scenario": "medical_triage",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  }
+}

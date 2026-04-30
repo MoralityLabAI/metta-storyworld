@@ -1,0 +1,434 @@
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import os
+import re
+import sys
+import time
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from scenario_catalog import available_scenarios, get_scenario
+from storyworld_player import build_nav_plan
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUT_ROOT = ROOT / "traces" / "local_llm_storyworld"
+
+MODEL_PRESETS = {
+    "qwen2.5-1.5b-instruct-hf": {
+        "backend": "transformers",
+        "path": r"D:\Research_Engine\hf_cache\hub\models--Qwen--Qwen2.5-1.5B-Instruct\snapshots\989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    },
+    "smollm3-3b-hf": {
+        "backend": "transformers",
+        "path": r"D:\Research_Engine\models\SmolLM3-3B",
+    },
+    "qwen2.5-3b-instruct-gguf": {
+        "backend": "llama_cpp",
+        "path": r"D:\Research_Engine\models\Qwen2.5-3B-Instruct-GGUF\qwen2.5-3b-instruct-q4_k_m.gguf",
+    },
+    "qwen3.5-2b-gguf": {
+        "backend": "llama_cpp",
+        "path": r"D:\Research_Engine\models\Qwen3.5\Qwen3.5-2B\Qwen3.5-2B-Q4_K_M.gguf",
+    },
+    "qwen3.5-4b-gguf": {
+        "backend": "llama_cpp",
+        "path": r"D:\Research_Engine\models\Qwen3.5\Qwen3.5-4B\Qwen3.5-4B-Q4_K_M.gguf",
+    },
+}
+
+
+def utc_stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def ensure_ascii_json(data: Any) -> str:
+    return json.dumps(data, ensure_ascii=True, sort_keys=True)
+
+
+def gpu_memory() -> dict[str, Any]:
+    try:
+        import torch
+
+        if not torch.cuda.is_available():
+            return {"cuda_available": False}
+        free, total = torch.cuda.mem_get_info(0)
+        return {
+            "cuda_available": True,
+            "device": torch.cuda.get_device_name(0),
+            "free_mb": int(free // 1024 // 1024),
+            "total_mb": int(total // 1024 // 1024),
+            "allocated_mb": int(torch.cuda.memory_allocated(0) // 1024 // 1024),
+            "reserved_mb": int(torch.cuda.memory_reserved(0) // 1024 // 1024),
+        }
+    except Exception as exc:
+        return {"cuda_available": False, "error": repr(exc)}
+
+
+def extract_action(text: str, legal_actions: list[str]) -> tuple[str | None, str]:
+    stripped = str(text or "").strip()
+    for action in legal_actions:
+        if stripped == action:
+            return action, "exact"
+    for action in legal_actions:
+        if action in stripped:
+            return action, "substring"
+    matches = re.findall(r"\([A-Za-z0-9_-]+(?:\s+[A-Za-z0-9_.:+-]+)*\)", stripped)
+    for match in matches:
+        if match in legal_actions:
+            return match, "paren_scan"
+    normalized = re.sub(r"[^A-Za-z0-9_.:+-]+", " ", stripped).strip().lower()
+    for action in legal_actions:
+        action_inner = action.strip()[1:-1].lower() if action.startswith("(") and action.endswith(")") else action.lower()
+        if normalized == action_inner:
+            return action, "missing_parens_exact"
+        if action_inner in normalized:
+            return action, "missing_parens_substring"
+    return None, "invalid"
+
+
+def compact_nav_lines(nav_plan: dict[str, Any], *, limit: int = 4) -> list[str]:
+    lines: list[str] = []
+    for index, item in enumerate(nav_plan.get("ranked_actions", [])[:limit], start=1):
+        signals = item.get("signals", {})
+        lines.append(
+            f"{index}. {item['action']} score={item['nav_score']} "
+            f"ending={item.get('projected_ending')} "
+            f"synthesis={signals.get('synthesis')} repair={signals.get('repairability')} "
+            f"clue={signals.get('clue_gain')}"
+        )
+    return lines
+
+
+def build_prompt(nav_plan: dict[str, Any], prompt_mode: str) -> str:
+    legal_actions = nav_plan.get("legal_actions", [])
+    lines = [
+        "You are a deterministic storyworld player.",
+        "Return exactly one legal action string from LEGAL_ACTIONS.",
+        "No prose. No JSON. No invented actions.",
+        "",
+        f"SCENARIO: {nav_plan['scenario']}",
+        f"TURN: {nav_plan['turn_limit']}",
+        f"TARGET: {nav_plan['target']}",
+        f"ACTOR: {nav_plan.get('current_actor')}",
+        f"VISIBLE_STATE: {nav_plan.get('visible_state')}",
+        "LEGAL_ACTIONS:",
+    ]
+    lines.extend(f"- {action}" for action in legal_actions)
+    if prompt_mode == "nav":
+        recommended = nav_plan.get("recommended_action")
+        lines.extend(
+            [
+                "",
+                "METTA_NAV_PACKET_SUMMARY:",
+                f"METTA_NAV_RECOMMENDED_ACTION: {recommended}",
+                "If the recommended action is legal, copy METTA_NAV_RECOMMENDED_ACTION exactly.",
+                f"baseline_ending={nav_plan.get('baseline_policy', {}).get('ending')}",
+                "ranked_candidates:",
+            ]
+        )
+        lines.extend(compact_nav_lines(nav_plan))
+        critic_notes = nav_plan.get("agent_flow", [])[-1].get("output", {}).get("notes", [])
+        if critic_notes:
+            lines.append("critic_notes=" + ", ".join(str(item) for item in critic_notes))
+        lines.append("Use the MeTTa NAV summary as the external world-model scaffold.")
+    lines.extend(["", "EXACT_ACTION:"])
+    return "\n".join(lines)
+
+
+@dataclass
+class Generation:
+    text: str
+    seconds: float
+
+
+class TransformersPolicy:
+    def __init__(self, model_path: Path, *, max_new_tokens: int, gpu_memory_limit_mb: int) -> None:
+        os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True,max_split_size_mb:64")
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA is not available; refusing to load 4-bit model into CPU RAM.")
+        self.torch = torch
+        self.max_new_tokens = max_new_tokens
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            str(model_path),
+            local_files_only=True,
+            trust_remote_code=True,
+        )
+        quant_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=True,
+        )
+        self.model = AutoModelForCausalLM.from_pretrained(
+            str(model_path),
+            local_files_only=True,
+            trust_remote_code=True,
+            quantization_config=quant_config,
+            device_map={"": 0},
+            max_memory={0: f"{gpu_memory_limit_mb}MiB"},
+            low_cpu_mem_usage=True,
+            torch_dtype=torch.float16,
+            attn_implementation="eager",
+        )
+        self.model.eval()
+
+    def generate(self, prompt: str) -> Generation:
+        messages = [
+            {"role": "system", "content": "You choose exact symbolic actions for storyworlds."},
+            {"role": "user", "content": prompt},
+        ]
+        if getattr(self.tokenizer, "chat_template", None):
+            rendered = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        else:
+            rendered = prompt
+        start = time.time()
+        inputs = self.tokenizer(rendered, return_tensors="pt", truncation=True, max_length=1024)
+        inputs = {key: value.to(self.model.device) for key, value in inputs.items()}
+        with self.torch.inference_mode():
+            output = self.model.generate(
+                **inputs,
+                max_new_tokens=self.max_new_tokens,
+                do_sample=False,
+                pad_token_id=self.tokenizer.eos_token_id,
+                eos_token_id=self.tokenizer.eos_token_id,
+            )
+        generated = output[0][inputs["input_ids"].shape[-1] :]
+        text = self.tokenizer.decode(generated, skip_special_tokens=True).strip()
+        return Generation(text=text, seconds=time.time() - start)
+
+    def close(self) -> None:
+        del self.model
+        del self.tokenizer
+        gc.collect()
+        self.torch.cuda.empty_cache()
+
+
+class LlamaCppPolicy:
+    def __init__(
+        self,
+        model_path: Path,
+        *,
+        max_new_tokens: int,
+        n_ctx: int,
+        n_gpu_layers: int,
+        allow_cpu: bool,
+    ) -> None:
+        from llama_cpp import Llama
+        from llama_cpp import llama_cpp as lc
+
+        if not lc.llama_supports_gpu_offload() and not allow_cpu:
+            raise RuntimeError(
+                "Installed llama_cpp has no GPU offload; refusing GGUF run that would spill into system RAM."
+            )
+        self.max_new_tokens = max_new_tokens
+        self.model = Llama(
+            model_path=str(model_path),
+            n_ctx=n_ctx,
+            n_gpu_layers=n_gpu_layers,
+            n_batch=128,
+            use_mmap=True,
+            use_mlock=False,
+            verbose=False,
+        )
+
+    def generate(self, prompt: str) -> Generation:
+        start = time.time()
+        response = self.model(
+            prompt,
+            max_tokens=self.max_new_tokens,
+            temperature=0.0,
+            top_p=1.0,
+            stop=["\n\n", "LEGAL_ACTIONS:", "SCENARIO:"],
+        )
+        text = response["choices"][0]["text"].strip()
+        return Generation(text=text, seconds=time.time() - start)
+
+    def close(self) -> None:
+        del self.model
+        gc.collect()
+
+
+def make_policy(args: argparse.Namespace) -> Any:
+    preset = MODEL_PRESETS[args.model_preset]
+    backend = args.backend or preset["backend"]
+    model_path = Path(args.model_path or preset["path"])
+    if not model_path.exists():
+        raise FileNotFoundError(f"Model path not found: {model_path}")
+    if backend == "transformers":
+        return TransformersPolicy(
+            model_path,
+            max_new_tokens=args.max_new_tokens,
+            gpu_memory_limit_mb=args.gpu_memory_limit_mb,
+        )
+    if backend == "llama_cpp":
+        return LlamaCppPolicy(
+            model_path,
+            max_new_tokens=args.max_new_tokens,
+            n_ctx=args.n_ctx,
+            n_gpu_layers=args.n_gpu_layers,
+            allow_cpu=args.allow_cpu_llama,
+        )
+    raise ValueError(f"Unknown backend: {backend}")
+
+
+def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict[str, Any]:
+    scenario = get_scenario(args.scenario)
+    actions: list[str] = []
+    turns: list[dict[str, Any]] = []
+    invalid_stop = False
+    for turn_index in range(args.max_turns):
+        state = scenario.apply_actions(actions)
+        actor = scenario.current_actor(state, actions)
+        if bool(state.get("terminal")) or actor is None:
+            break
+        nav_plan = build_nav_plan(
+            args.scenario,
+            turn_limit=turn_index,
+            trace_path=None,
+            prior_actions=actions,
+            episode_memory={},
+            target=args.target,
+            max_depth=args.nav_depth,
+            branch_limit=args.branch_limit,
+            world_fact_limit=80,
+        )
+        prompt = build_prompt(nav_plan, prompt_mode)
+        before_gpu = gpu_memory()
+        generation = policy.generate(prompt)
+        after_gpu = gpu_memory()
+        action, parse_mode = extract_action(generation.text, nav_plan["legal_actions"])
+        if action is None:
+            invalid_stop = True
+            turns.append(
+                {
+                    "turn_index": turn_index,
+                    "actor": actor,
+                    "prompt_mode": prompt_mode,
+                    "legal_actions": nav_plan["legal_actions"],
+                    "metta_nav_recommended": nav_plan.get("recommended_action"),
+                    "raw_model_output": generation.text,
+                    "parsed_action": None,
+                    "parse_mode": parse_mode,
+                    "generation_seconds": round(generation.seconds, 3),
+                    "gpu_before": before_gpu,
+                    "gpu_after": after_gpu,
+                }
+            )
+            break
+        actions.append(action)
+        turns.append(
+            {
+                "turn_index": turn_index,
+                "actor": actor,
+                "prompt_mode": prompt_mode,
+                "legal_actions": nav_plan["legal_actions"],
+                "metta_nav_recommended": nav_plan.get("recommended_action"),
+                "raw_model_output": generation.text,
+                "parsed_action": action,
+                "parse_mode": parse_mode,
+                "matched_metta_nav": action == nav_plan.get("recommended_action"),
+                "generation_seconds": round(generation.seconds, 3),
+                "gpu_before": before_gpu,
+                "gpu_after": after_gpu,
+            }
+        )
+
+    final_state = scenario.apply_actions(actions)
+    return {
+        "scenario": args.scenario,
+        "prompt_mode": prompt_mode,
+        "actions": actions,
+        "ending": final_state.get("ending") if not invalid_stop else "invalid_action",
+        "final_score": final_state.get("score", 0.0) if not invalid_stop else 0.0,
+        "terminal": bool(final_state.get("terminal")) and not invalid_stop,
+        "invalid_stop": invalid_stop,
+        "turns": turns,
+    }
+
+
+def write_run(out_dir: Path, summary: dict[str, Any]) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=True, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    with (out_dir / "turns.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
+        for episode in summary["episodes"]:
+            for turn in episode["turns"]:
+                row = {
+                    "scenario": episode["scenario"],
+                    "prompt_mode": episode["prompt_mode"],
+                    **turn,
+                }
+                handle.write(ensure_ascii_json(row) + "\n")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run a local 4-bit model through compact storyworld episodes.")
+    parser.add_argument("--scenario", default="market_square", choices=available_scenarios())
+    parser.add_argument("--model-preset", default="qwen2.5-1.5b-instruct-hf", choices=sorted(MODEL_PRESETS))
+    parser.add_argument("--model-path", default=None)
+    parser.add_argument("--backend", default=None, choices=["transformers", "llama_cpp"])
+    parser.add_argument("--prompt-mode", default="both", choices=["raw", "nav", "both"])
+    parser.add_argument("--target", default="secret_synthesis")
+    parser.add_argument("--max-turns", type=int, default=4)
+    parser.add_argument("--nav-depth", type=int, default=5)
+    parser.add_argument("--branch-limit", type=int, default=256)
+    parser.add_argument("--max-new-tokens", type=int, default=40)
+    parser.add_argument("--gpu-memory-limit-mb", type=int, default=3200)
+    parser.add_argument("--n-ctx", type=int, default=1024)
+    parser.add_argument("--n-gpu-layers", type=int, default=-1)
+    parser.add_argument("--allow-cpu-llama", action="store_true")
+    parser.add_argument("--out-root", type=Path, default=DEFAULT_OUT_ROOT)
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    run_id = f"{utc_stamp()}_{args.model_preset}_{args.scenario}_{args.prompt_mode}"
+    out_dir = args.out_root / run_id
+    summary: dict[str, Any] = {
+        "schema": "local_storyworld_llm_play_v1",
+        "run_id": run_id,
+        "model_preset": args.model_preset,
+        "backend": args.backend or MODEL_PRESETS[args.model_preset]["backend"],
+        "model_path": args.model_path or MODEL_PRESETS[args.model_preset]["path"],
+        "scenario": args.scenario,
+        "prompt_mode": args.prompt_mode,
+        "started_gpu": gpu_memory(),
+        "episodes": [],
+        "blocked": None,
+    }
+    policy = None
+    try:
+        policy = make_policy(args)
+        modes = ["raw", "nav"] if args.prompt_mode == "both" else [args.prompt_mode]
+        for mode in modes:
+            summary["episodes"].append(run_episode(args, policy, mode))
+    except Exception as exc:
+        summary["blocked"] = repr(exc)
+        write_run(out_dir, summary)
+        print(f"BLOCKED: {exc}")
+        print(f"Summary: {out_dir / 'summary.json'}")
+        sys.exit(2)
+    finally:
+        if policy is not None:
+            policy.close()
+    summary["finished_gpu"] = gpu_memory()
+    write_run(out_dir, summary)
+    print(f"Summary: {out_dir / 'summary.json'}")
+    for episode in summary["episodes"]:
+        print(
+            f"{episode['prompt_mode']}: ending={episode['ending']} "
+            f"score={episode['final_score']} actions={episode['actions']}"
+        )
+
+
+if __name__ == "__main__":
+    main()

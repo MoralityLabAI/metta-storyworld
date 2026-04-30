@@ -1,0 +1,19 @@
+{
+  "backend": "llama_cpp",
+  "blocked": "RuntimeError('Installed llama_cpp has no GPU offload; refusing GGUF run that would spill into system RAM.')",
+  "episodes": [],
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "prompt_mode": "nav",
+  "run_id": "20260430T141236Z_qwen2.5-3b-instruct-gguf_market_square_nav",
+  "scenario": "market_square",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  }
+}

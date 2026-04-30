@@ -1,0 +1,147 @@
+{
+  "backend": "llama_cpp",
+  "blocked": null,
+  "episodes": [
+    {
+      "actions": [],
+      "ending": "invalid_action",
+      "final_score": 0.0,
+      "invalid_stop": true,
+      "prompt_mode": "raw",
+      "scenario": "market_square",
+      "terminal": false,
+      "turns": [
+        {
+          "actor": "Bob",
+          "generation_seconds": 11.785,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(move Bob Market Market)",
+            "(buy Bob Alice Bread Coin)",
+            "(steal Bob Alice Bread)"
+          ],
+          "metta_nav_recommended": "(buy Bob Alice Bread Coin)",
+          "parse_mode": "invalid",
+          "parsed_action": null,
+          "prompt_mode": "raw",
+          "raw_model_output": "buy Bob Alice Bread Coin",
+          "turn_index": 0
+        }
+      ]
+    },
+    {
+      "actions": [
+        "(steal Bob Alice Bread)",
+        "(arrest Guard1 Bob)"
+      ],
+      "ending": "failed_chaotic",
+      "final_score": -1.4,
+      "invalid_stop": false,
+      "prompt_mode": "nav",
+      "scenario": "market_square",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "Bob",
+          "generation_seconds": 21.715,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(move Bob Market Market)",
+            "(buy Bob Alice Bread Coin)",
+            "(steal Bob Alice Bread)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(buy Bob Alice Bread Coin)",
+          "parse_mode": "substring",
+          "parsed_action": "(steal Bob Alice Bread)",
+          "prompt_mode": "nav",
+          "raw_model_output": "(steal Bob Alice Bread) To steal the bread from Alice, as per the MeTTa NAV summary, the action (steal Bob Alice Bread)",
+          "turn_index": 0
+        },
+        {
+          "actor": "Guard1",
+          "generation_seconds": 13.945,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(move Guard1 Market Market)",
+            "(arrest Guard1 Bob)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(move Guard1 Market Market)",
+          "parse_mode": "exact",
+          "parsed_action": "(arrest Guard1 Bob)",
+          "prompt_mode": "nav",
+          "raw_model_output": "(arrest Guard1 Bob)",
+          "turn_index": 1
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "prompt_mode": "both",
+  "run_id": "20260430T141719Z_qwen2.5-3b-instruct-gguf_market_square_both",
+  "scenario": "market_square",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  }
+}
