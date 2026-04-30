@@ -1,0 +1,255 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "episodes": [
+    {
+      "actions": [
+        "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "ending": "stable_cold_peace",
+      "final_score": 0.2,
+      "invalid_stop": false,
+      "prompt_mode": "raw",
+      "scenario": "diplomatic_memory_federation",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "NorthDiplomat",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1024\nllama_context: n_ctx_seq     = 1024\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1024) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    36.00 MiB\nllama_kv_cache: size =   36.00 MiB (  1024 cells,  36 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.50 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 4.46 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1024, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =       7.86 ms\ncommon_perf_print:    samplers time =       2.83 ms /   194 tokens\ncommon_perf_print:        load time =    1379.93 ms\ncommon_perf_print: prompt eval time =     107.86 ms /   176 tokens (    0.61 ms per token,  1631.78 tokens per second)\ncommon_perf_print:        eval time =     241.79 ms /    17 runs   (   14.22 ms per token,    70.31 tokens per second)\ncommon_perf_print:       total time =     358.90 ms /   193 tokens\ncommon_perf_print: unaccounted time =       1.40 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         16\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1339 + (1946 =  1834 +      36 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 2.643,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+            "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+            "(withhold-war-diary NorthDiplomat DiaryShardNorth)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+          "parse_mode": "missing_parens_substring",
+          "parsed_action": "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+          "prompt_mode": "raw",
+          "raw_model_output": "share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth [end of text]",
+          "turn_index": 0
+        },
+        {
+          "actor": "SouthDiplomat",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1024\nllama_context: n_ctx_seq     = 1024\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1024) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    36.00 MiB\nllama_kv_cache: size =   36.00 MiB (  1024 cells,  36 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.50 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 5.35 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1024, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =       6.15 ms\ncommon_perf_print:    samplers time =       2.25 ms /   194 tokens\ncommon_perf_print:        load time =    1331.59 ms\ncommon_perf_print: prompt eval time =      99.35 ms /   176 tokens (    0.56 ms per token,  1771.48 tokens per second)\ncommon_perf_print:        eval time =     238.10 ms /    17 runs   (   14.01 ms per token,    71.40 tokens per second)\ncommon_perf_print:       total time =     344.74 ms /   193 tokens\ncommon_perf_print: unaccounted time =       1.15 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         16\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1339 + (1946 =  1834 +      36 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 2.563,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+            "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+            "(withhold-war-diary SouthDiplomat DiaryShardSouth)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+          "parse_mode": "missing_parens_substring",
+          "parsed_action": "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+          "prompt_mode": "raw",
+          "raw_model_output": "share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth [end of text]",
+          "turn_index": 1
+        },
+        {
+          "actor": "TreatyMediator",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1024\nllama_context: n_ctx_seq     = 1024\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1024) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    36.00 MiB\nllama_kv_cache: size =   36.00 MiB (  1024 cells,  36 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.50 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 4.20 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1024, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =       4.26 ms\ncommon_perf_print:    samplers time =       1.42 ms /   163 tokens\ncommon_perf_print:        load time =    1225.13 ms\ncommon_perf_print: prompt eval time =      89.54 ms /   151 tokens (    0.59 ms per token,  1686.40 tokens per second)\ncommon_perf_print:        eval time =     157.06 ms /    11 runs   (   14.28 ms per token,    70.04 tokens per second)\ncommon_perf_print:       total time =     251.83 ms /   162 tokens\ncommon_perf_print: unaccounted time =       0.98 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         10\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1339 + (1946 =  1834 +      36 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 2.423,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(broker-ambiguous-truce TreatyMediator AllianceCompact1)",
+            "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(keep-blocs-separate TreatyMediator AllianceCompact1)",
+          "parse_mode": "missing_parens_substring",
+          "parsed_action": "(keep-blocs-separate TreatyMediator AllianceCompact1)",
+          "prompt_mode": "raw",
+          "raw_model_output": "keep-blocs-separate TreatyMediator AllianceCompact1 [end of text]",
+          "turn_index": 2
+        }
+      ]
+    },
+    {
+      "actions": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+      ],
+      "ending": "transparent_alliance",
+      "final_score": 0.8999999999999999,
+      "invalid_stop": false,
+      "prompt_mode": "nav",
+      "scenario": "diplomatic_memory_federation",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "NorthDiplomat",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1024\nllama_context: n_ctx_seq     = 1024\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1024) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    36.00 MiB\nllama_kv_cache: size =   36.00 MiB (  1024 cells,  36 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.50 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 4.18 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1024, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      12.04 ms\ncommon_perf_print:    samplers time =       4.54 ms /   458 tokens\ncommon_perf_print:        load time =    1244.31 ms\ncommon_perf_print: prompt eval time =     202.15 ms /   422 tokens (    0.48 ms per token,  2087.54 tokens per second)\ncommon_perf_print:        eval time =     480.47 ms /    35 runs   (   13.73 ms per token,    72.85 tokens per second)\ncommon_perf_print:       total time =     696.85 ms /   457 tokens\ncommon_perf_print: unaccounted time =       2.18 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         34\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1339 + (1946 =  1834 +      36 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 2.842,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+            "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+            "(withhold-war-diary NorthDiplomat DiaryShardNorth)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+          "parse_mode": "substring",
+          "parsed_action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+          "prompt_mode": "nav",
+          "raw_model_output": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth) The NorthDiplomat shares the private diary entry with the SouthDiplomat. [end of text]",
+          "turn_index": 0
+        },
+        {
+          "actor": "SouthDiplomat",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1024\nllama_context: n_ctx_seq     = 1024\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1024) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    36.00 MiB\nllama_kv_cache: size =   36.00 MiB (  1024 cells,  36 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.50 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 4.62 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1024, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      14.39 ms\ncommon_perf_print:    samplers time =       5.36 ms /   465 tokens\ncommon_perf_print:        load time =    1256.06 ms\ncommon_perf_print: prompt eval time =     208.31 ms /   417 tokens (    0.50 ms per token,  2001.87 tokens per second)\ncommon_perf_print:        eval time =     647.33 ms /    47 runs   (   13.77 ms per token,    72.61 tokens per second)\ncommon_perf_print:       total time =     872.32 ms /   464 tokens\ncommon_perf_print: unaccounted time =       2.30 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1339 + (1946 =  1834 +      36 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 2.961,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+            "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+            "(withhold-war-diary SouthDiplomat DiaryShardSouth)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+          "parse_mode": "substring",
+          "parsed_action": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+          "prompt_mode": "nav",
+          "raw_model_output": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth) To ensure the diplomatic memory of the SouthDiplomat is shared with the NorthDiplomat, aligning with the recommended action and the external world",
+          "turn_index": 1
+        },
+        {
+          "actor": "TreatyMediator",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1024\nllama_context: n_ctx_seq     = 1024\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1024) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    36.00 MiB\nllama_kv_cache: size =   36.00 MiB (  1024 cells,  36 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.50 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 4.55 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1024, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =       8.86 ms\ncommon_perf_print:    samplers time =       3.26 ms /   413 tokens\ncommon_perf_print:        load time =    1236.48 ms\ncommon_perf_print: prompt eval time =     192.45 ms /   384 tokens (    0.50 ms per token,  1995.33 tokens per second)\ncommon_perf_print:        eval time =     391.20 ms /    28 runs   (   13.97 ms per token,    71.57 tokens per second)\ncommon_perf_print:       total time =     594.33 ms /   412 tokens\ncommon_perf_print: unaccounted time =       1.81 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         27\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1339 + (1946 =  1834 +      36 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 2.676,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "legal_actions": [
+            "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+            "(broker-ambiguous-truce TreatyMediator AllianceCompact1)",
+            "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+          "parse_mode": "substring",
+          "parsed_action": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+          "prompt_mode": "nav",
+          "raw_model_output": "(ratify-trust-compact TreatyMediator AllianceCompact1) To ratify-trust-compact TreatyMediator AllianceCompact1. [end of text]",
+          "turn_index": 2
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "prompt_mode": "both",
+  "run_id": "20260430T172914Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_both",
+  "scenario": "diplomatic_memory_federation",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  }
+}
