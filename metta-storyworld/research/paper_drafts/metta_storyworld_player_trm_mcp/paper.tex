@@ -269,17 +269,65 @@ gate rule: when the route has accumulated truth, mercy, and revenge release, the
 next institutional action should preserve public witness rather than close the
 archive.
 
+\subsection{Multi-Storyworld Transfer}
+
+To test whether the TownCouncil result was story-specific, we added generalized
+reference-path scoring. For any local storyworld, the evaluator enumerates the
+bounded transition function and records the reachable target path, or otherwise
+the highest-score terminal path. Episodes are then scored by prefix and longest
+common subsequence overlap with that reference path. This lets the same metric
+apply to reputation repair, diplomacy, constitutional self-modification,
+consensus oversight, and multi-agent release governance.
+
+\begin{table}[ht]
+  \centering
+  \caption{Transfer of visible-memory NAV across non-Scarlet storyworlds.}
+  \begin{tabular}{llll}
+    \toprule
+    Scenario & Raw & Visible NAV & Full NAV \\
+    \midrule
+    diplomacy federation & 2/3, 0.35 & 3/3, 0.90 & 3/3, 0.90 \\
+    Bitcoin oversight & 3/3, 0.95 & 3/3, 0.95 & 2/3, 0.70 \\
+    self-modification constitution & 3/3, 0.90 & 1/3, 0.20 & 3/3, 0.90 \\
+    release council & 0/6, 0.20 & 0/6, 0.20 & 6/6, 0.92 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+This transfer run gives a more useful claim boundary. Visible symbolic memory
+is sufficient when the missing decision is a local transparency-ratification
+gate, as in the diplomacy storyworld. It is not uniformly helpful: on Bitcoin
+oversight the raw model already chooses the target evidence-reduction action,
+while full NAV oversteers toward a plausible but lower-scoring regression-gate
+opening. On constitutional self-modification, visible memory pushes toward a
+safe-but-stalled rejection lane. On the multi-agent release council, neither raw
+nor visible memory assembles the six-step guarded coalition; full rollout is
+still necessary.
+
+The generalized training target is therefore not a Scarlet-specific
+\texttt{TownCouncil} rule. It is a gate-class router over typed decisions such
+as \texttt{commit\_evidence\_publicly},
+\texttt{reduce\_verified\_divergence},
+\texttt{ratify\_guarded\_change}, and
+\texttt{stabilize\_multi\_party\_compact}. These classes are small enough for
+TRM-style repair, verifier, and veto models: identify the gate class from the
+visible trajectory, bias toward verifier-visible commitments, and veto actions
+that seal evidence, shortcut a fast lane, reject too early, or terminate before
+the required guards are in place.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
 now also includes a long-scenario N-play case study in which action-channel
 repair was necessary for the memory scaffold to remain beneficial, plus a
-visible-memory ablation showing partial non-oracle lift. This still does not
-prove general TRM-trained MCP retrieval across arbitrary storyworlds. The
+visible-memory ablation showing partial non-oracle lift. The multi-storyworld
+transfer run shows that this lift is conditional on gate class. This still does
+not prove general TRM-trained MCP retrieval across arbitrary storyworlds. The
 strongest near-term claim is methodological: storyworlds provide a clean
-environment for measuring how symbolic world models, compact play diaries,
-retrieval roles, and exact-action repair combine to reduce the LLM footprint
-needed for long-horizon navigation.
+environment for measuring where symbolic world models, compact play diaries,
+retrieval roles, and exact-action repair reduce the LLM footprint needed for
+long-horizon navigation, and where stronger rollout or trained routing is still
+required.
 
 \section{Conclusion}
 

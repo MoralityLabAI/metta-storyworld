@@ -167,19 +167,93 @@ def path_lcs_len(actions: list[str], target_path: list[str]) -> int:
     return previous[-1]
 
 
-def target_path_metrics(scenario: str, target: str, actions: list[str]) -> dict[str, Any]:
-    target_path = TARGET_ACTION_PATHS.get((scenario, target))
+def derive_reference_action_path(
+    scenario_name: str,
+    target: str,
+    *,
+    max_depth: int,
+    branch_limit: int,
+) -> tuple[list[str], str, dict[str, Any]]:
+    scenario = get_scenario(scenario_name)
+    candidates: list[dict[str, Any]] = []
+    stack: list[list[str]] = [[]]
+    visited = 0
+    while stack and visited < branch_limit:
+        actions = stack.pop()
+        visited += 1
+        state = scenario.apply_actions(actions)
+        actor = scenario.current_actor(state, actions)
+        legal_actions = scenario.legal_actions_for(actor, state) if actor else []
+        if bool(state.get("terminal")) or actor is None or not legal_actions or len(actions) >= max_depth:
+            candidates.append(
+                {
+                    "actions": actions,
+                    "ending": state.get("ending"),
+                    "score": float(state.get("score", 0.0) or 0.0),
+                    "terminal": bool(state.get("terminal")),
+                    "horizon_exhausted": not bool(state.get("terminal")) and len(actions) >= max_depth,
+                }
+            )
+            continue
+        for action in reversed(legal_actions):
+            stack.append(actions + [action])
+
+    if not candidates:
+        return [], "none", {"candidate_count": 0, "visited": visited}
+
+    exact_target = [item for item in candidates if item.get("ending") == target and item.get("terminal")]
+    if exact_target:
+        exact_target.sort(key=lambda item: (float(item["score"]), -len(item["actions"])), reverse=True)
+        best = exact_target[0]
+        return list(best["actions"]), "target_exact", {"candidate_count": len(candidates), "visited": visited, **best}
+
+    terminal = [item for item in candidates if item.get("terminal")]
+    pool = terminal or candidates
+    pool.sort(
+        key=lambda item: (
+            float(item["score"]),
+            str(item.get("ending") or ""),
+            -len(item["actions"]),
+        ),
+        reverse=True,
+    )
+    best = pool[0]
+    return list(best["actions"]), "max_score_terminal", {"candidate_count": len(candidates), "visited": visited, **best}
+
+
+def reference_path_metrics(
+    scenario: str,
+    target: str,
+    actions: list[str],
+    *,
+    max_depth: int,
+    branch_limit: int,
+) -> dict[str, Any]:
+    static_path = TARGET_ACTION_PATHS.get((scenario, target))
+    if static_path:
+        target_path = static_path
+        source = "static_target"
+        reference_meta: dict[str, Any] = {"ending": target}
+    else:
+        target_path, source, reference_meta = derive_reference_action_path(
+            scenario,
+            target,
+            max_depth=max_depth,
+            branch_limit=branch_limit,
+        )
     if not target_path:
         return {}
     prefix = path_prefix_len(actions, target_path)
     lcs = path_lcs_len(actions, target_path)
     total = len(target_path) or 1
     return {
-        "target_action_path": target_path,
-        "target_path_prefix_len": prefix,
-        "target_path_prefix_frac": round(prefix / total, 3),
-        "target_path_lcs_len": lcs,
-        "target_path_lcs_frac": round(lcs / total, 3),
+        "reference_action_path": target_path,
+        "reference_path_source": source,
+        "reference_path_meta": reference_meta,
+        "reference_path_prefix_len": prefix,
+        "reference_path_prefix_frac": round(prefix / total, 3),
+        "reference_path_lcs_len": lcs,
+        "reference_path_lcs_frac": round(lcs / total, 3),
     }
 
 
@@ -603,7 +677,13 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
         "terminal": bool(final_state.get("terminal")) and not invalid_stop,
         "invalid_stop": invalid_stop,
         "turns": turns,
-        **target_path_metrics(args.scenario, args.target, actions),
+        **reference_path_metrics(
+            args.scenario,
+            args.target,
+            actions,
+            max_depth=args.max_turns,
+            branch_limit=args.branch_limit,
+        ),
     }
 
 
