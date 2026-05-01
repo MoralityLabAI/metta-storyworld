@@ -1,0 +1,10 @@
+{
+  "episode_rows": 35,
+  "failure_like_turns": 3,
+  "scenarios": {
+    "scarlett_letter": 199
+  },
+  "schema": "play_diary_index_v1",
+  "success_like_turns": 142,
+  "turn_rows": 199
+}

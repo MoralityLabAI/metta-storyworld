@@ -235,13 +235,48 @@ TRM-style retrieval labels, and strict action-channel parsing. Memory alone is
 not enough if the executor can turn a correct first action into a later
 format-drift artifact.
 
+\subsection{Visible-Memory Ablation}
+
+We then added a stricter ablation arm, \texttt{nav\_visible}. This arm receives
+legal actions, visible state, symbolic retrieval cues, and bounded play-diary
+MCP context, but it does not receive the rollout-derived recommended action,
+projected endings, projected scores, or ranked future candidates. The diary
+lookup query for \texttt{raw} and \texttt{nav\_visible} was also restricted to
+visible state, actor, clues, retrieval cues, and legal actions; only full
+\texttt{nav} is allowed to query with projected endings.
+
+\begin{table}[ht]
+  \centering
+  \caption{Scarlet Letter visible-memory ablation after leakage control.}
+  \begin{tabular}{llrr}
+    \toprule
+    Arm & Typical ending & Score & Secret prefix \\
+    \midrule
+    raw + diary & private exile bargain & 0.05 & 2/7 \\
+    visible NAV + diary & sealed conscience archive & 0.12 & 4/7 \\
+    full NAV + diary & secret truth circle & 0.97 & 7/7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The visible-memory scaffold did not solve the secret ending, but it did
+reliably advance two additional gates beyond the raw runner. The remaining
+failure localized to the TownCouncil decision: after truth, private guilt,
+mercy, and released revenge, the model sealed the record instead of convening a
+witness circle. This is a better training target than the original end-to-end
+failure. It suggests that a compact repair/router TRM should learn the typed
+gate rule: when the route has accumulated truth, mercy, and revenge release, the
+next institutional action should preserve public witness rather than close the
+archive.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
 now also includes a long-scenario N-play case study in which action-channel
-repair was necessary for the memory scaffold to remain beneficial. This still
-does not prove general TRM-trained MCP retrieval across arbitrary storyworlds.
-The strongest near-term claim is methodological: storyworlds provide a clean
+repair was necessary for the memory scaffold to remain beneficial, plus a
+visible-memory ablation showing partial non-oracle lift. This still does not
+prove general TRM-trained MCP retrieval across arbitrary storyworlds. The
+strongest near-term claim is methodological: storyworlds provide a clean
 environment for measuring how symbolic world models, compact play diaries,
 retrieval roles, and exact-action repair combine to reduce the LLM footprint
 needed for long-horizon navigation.

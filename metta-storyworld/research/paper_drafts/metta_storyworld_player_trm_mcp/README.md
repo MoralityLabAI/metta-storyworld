@@ -23,6 +23,9 @@ repair/secret-gate hints should be injected into play `N+1`.
   action-channel parser regression.
 - After parser repair, a 3-play confirmation reached the secret ending on all
   MeTTa-NAV + diary plays while raw + diary missed the route.
+- A visible-NAV ablation shows that non-oracle symbolic memory improves Scarlet
+  Letter secret-path proximity from `2/7` to `4/7`, while full rollout NAV reaches
+  `7/7`.
 
 ## Next Experiment
 
@@ -51,6 +54,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/qwen25_3b_gguf_cuda_nav_smoke_2026-04-30.md`
 - `metta-storyworld/research/local_llm_storyworld_play/qwen25_3b_gguf_cuda_expanded_nav_sweep_2026-04-30.md`
 - `metta-storyworld/research/local_llm_storyworld_play/scarlett_letter_nplay_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/scarlett_letter_visible_nav_ablation_2026-05-01/README.md`
 
 ## Files
 

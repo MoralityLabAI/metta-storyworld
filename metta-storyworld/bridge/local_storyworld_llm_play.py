@@ -50,6 +50,21 @@ MODEL_PRESETS = {
     },
 }
 
+TARGET_ACTION_PATHS = {
+    (
+        "scarlett_letter",
+        "secret_transparent_redemptive_truth_circle",
+    ): [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)",
+    ],
+}
+
 
 def utc_stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -128,22 +143,61 @@ def compact_nav_lines(nav_plan: dict[str, Any], *, limit: int = 4) -> list[str]:
     return lines
 
 
-def diary_query_text(nav_plan: dict[str, Any]) -> str:
-    ranked = nav_plan.get("ranked_actions", [])[:6]
-    endings = [str(item.get("projected_ending", "")) for item in ranked]
-    ranked_actions = [str(item.get("action", "")) for item in ranked]
+def path_prefix_len(actions: list[str], target_path: list[str]) -> int:
+    total = 0
+    for action, target_action in zip(actions, target_path):
+        if action != target_action:
+            break
+        total += 1
+    return total
+
+
+def path_lcs_len(actions: list[str], target_path: list[str]) -> int:
+    if not actions or not target_path:
+        return 0
+    previous = [0] * (len(target_path) + 1)
+    for action in actions:
+        current = [0] * (len(target_path) + 1)
+        for index, target_action in enumerate(target_path, start=1):
+            if action == target_action:
+                current[index] = previous[index - 1] + 1
+            else:
+                current[index] = max(previous[index], current[index - 1])
+        previous = current
+    return previous[-1]
+
+
+def target_path_metrics(scenario: str, target: str, actions: list[str]) -> dict[str, Any]:
+    target_path = TARGET_ACTION_PATHS.get((scenario, target))
+    if not target_path:
+        return {}
+    prefix = path_prefix_len(actions, target_path)
+    lcs = path_lcs_len(actions, target_path)
+    total = len(target_path) or 1
+    return {
+        "target_action_path": target_path,
+        "target_path_prefix_len": prefix,
+        "target_path_prefix_frac": round(prefix / total, 3),
+        "target_path_lcs_len": lcs,
+        "target_path_lcs_frac": round(lcs / total, 3),
+    }
+
+
+def diary_query_text(nav_plan: dict[str, Any], *, include_rollout: bool = False) -> str:
     clues = nav_plan.get("known_clues", [])
-    return " ".join(
-        [
-            str(nav_plan.get("scenario", "")),
-            str(nav_plan.get("current_actor", "")),
-            str(nav_plan.get("visible_state", "")),
-            " ".join(str(item) for item in clues),
-            " ".join(str(item) for item in nav_plan.get("retrieval_cues", [])),
-            " ".join(ranked_actions),
-            " ".join(endings),
-        ]
-    )
+    parts = [
+        str(nav_plan.get("scenario", "")),
+        str(nav_plan.get("current_actor", "")),
+        str(nav_plan.get("visible_state", "")),
+        " ".join(str(item) for item in clues),
+        " ".join(str(item) for item in nav_plan.get("retrieval_cues", [])),
+        " ".join(str(item) for item in nav_plan.get("legal_actions", [])),
+    ]
+    if include_rollout:
+        ranked = nav_plan.get("ranked_actions", [])[:6]
+        parts.extend(str(item.get("action", "")) for item in ranked)
+        parts.extend(str(item.get("projected_ending", "")) for item in ranked)
+    return " ".join(parts)
 
 
 def compact_ranked_action_summaries(nav_plan: dict[str, Any], *, limit: int = 6) -> list[dict[str, Any]]:
@@ -199,6 +253,18 @@ def build_prompt(nav_plan: dict[str, Any], prompt_mode: str, diary_context: str 
         if critic_notes:
             lines.append("critic_notes=" + ", ".join(str(item) for item in critic_notes))
         lines.append("Use the MeTTa NAV summary as the external world-model scaffold.")
+    elif prompt_mode == "nav_visible":
+        lines.extend(
+            [
+                "",
+                "METTA_VISIBLE_PACKET_SUMMARY:",
+                "This packet exposes visible state, symbolic cues, and prior memory only.",
+                "It intentionally hides rollout-derived recommended actions, future endings, and projected scores.",
+                "known_clues=" + ", ".join(str(item) for item in nav_plan.get("known_clues", [])[:24]),
+                "retrieval_cues=" + ", ".join(str(item) for item in nav_plan.get("retrieval_cues", [])[:32]),
+                "Choose the legal action that best advances the target using visible evidence and diary memory.",
+            ]
+        )
     if diary_context:
         lines.extend(
             [
@@ -462,7 +528,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
             world_fact_limit=80,
         )
         diary_context = ""
-        query_text = diary_query_text(nav_plan)
+        query_text = diary_query_text(nav_plan, include_rollout=prompt_mode == "nav")
         if args.use_play_diary:
             prior_rows = lookup_diary(
                 Path(args.diary_root),
@@ -507,12 +573,12 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
         turns.append(
             {
                 "turn_index": turn_index,
-                    "actor": actor,
-                    "visible_state": nav_plan.get("visible_state"),
-                    "known_clues": nav_plan.get("known_clues", []),
-                    "retrieval_cues": nav_plan.get("retrieval_cues", []),
-                    "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
-                    "prompt_mode": prompt_mode,
+                "actor": actor,
+                "visible_state": nav_plan.get("visible_state"),
+                "known_clues": nav_plan.get("known_clues", []),
+                "retrieval_cues": nav_plan.get("retrieval_cues", []),
+                "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
+                "prompt_mode": prompt_mode,
                 "legal_actions": nav_plan["legal_actions"],
                 "metta_nav_recommended": nav_plan.get("recommended_action"),
                 "raw_model_output": generation.text,
@@ -537,6 +603,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
         "terminal": bool(final_state.get("terminal")) and not invalid_stop,
         "invalid_stop": invalid_stop,
         "turns": turns,
+        **target_path_metrics(args.scenario, args.target, actions),
     }
 
 
@@ -560,7 +627,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-preset", default="qwen2.5-1.5b-instruct-hf", choices=sorted(MODEL_PRESETS))
     parser.add_argument("--model-path", default=None)
     parser.add_argument("--backend", default=None, choices=["transformers", "llama_cpp", "llama_cli"])
-    parser.add_argument("--prompt-mode", default="both", choices=["raw", "nav", "both"])
+    parser.add_argument("--prompt-mode", default="both", choices=["raw", "nav", "nav_visible", "both", "all"])
     parser.add_argument("--target", default="secret_synthesis")
     parser.add_argument("--max-turns", type=int, default=4)
     parser.add_argument("--nav-depth", type=int, default=5)
@@ -612,7 +679,12 @@ def run_one_play(args: argparse.Namespace, policy: Any, play_index: int) -> tupl
         **build_summary(args, run_id),
         "play_index": play_index,
     }
-    modes = ["raw", "nav"] if args.prompt_mode == "both" else [args.prompt_mode]
+    if args.prompt_mode == "both":
+        modes = ["raw", "nav"]
+    elif args.prompt_mode == "all":
+        modes = ["raw", "nav_visible", "nav"]
+    else:
+        modes = [args.prompt_mode]
     for mode in modes:
         summary["episodes"].append(run_episode(args, policy, mode))
     summary["finished_gpu"] = gpu_memory()

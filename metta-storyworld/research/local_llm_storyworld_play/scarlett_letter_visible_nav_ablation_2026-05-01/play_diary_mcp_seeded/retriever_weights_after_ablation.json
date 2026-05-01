@@ -1,0 +1,18 @@
+{
+  "notes": "Lightweight TRM-MCP retrieval scorer over diary rows; use as a compact trained router/retriever baseline.",
+  "schema": "play_diary_retriever_weights_v1",
+  "trained_on_turns": 199,
+  "weights": {
+    "actor_match": 2.339447,
+    "final_score": 1.037624,
+    "legal_jaccard": 3.339447,
+    "nav_helped_in_pair": 1.385398,
+    "parsed_action_legal": 0.978788,
+    "query_token_jaccard": 3.839447,
+    "query_token_overlap": 0.419447,
+    "repair_lane_preserved": 2.621053,
+    "scenario_match": 6.339447,
+    "secret_gate_progress": 2.926,
+    "shortcut_bias": 1.021429
+  }
+}
