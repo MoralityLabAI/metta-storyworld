@@ -1,0 +1,391 @@
+{
+  "backend": "llama_cli",
+  "diary_root": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\twenty_storyworld_visible_nav_sweep_2026-05-01\\play_diary_mcp_seeded",
+  "entries": [
+    {
+      "finished_utc": "2026-05-01T20:49:08.183320+00:00",
+      "index": 1,
+      "max_turns": 4,
+      "reference_path_len": 1,
+      "reference_score": 0.3,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "bioethics_committee",
+      "started_utc": "2026-05-01T20:48:34.157026+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T204834Z_qwen2.5-3b-instruct-gguf_bioethics_committee_all\\summary.json\nraw: ending=review_delay_patient_declines score=-0.6 actions=['(defer-for-review Chair PatientA TrialX)']\nnav_visible: ending=conditional_compassionate_use score=0.3 actions=['(approve-emergency-use Chair PatientA TrialX)']\nnav: ending=conditional_compassionate_use score=0.3 actions=['(approve-emergency-use Chair PatientA TrialX)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T204834Z_qwen2.5-3b-instruct-gguf_bioethics_committee_all\\summary.json"
+      ],
+      "target": "conditional_compassionate_use"
+    },
+    {
+      "finished_utc": "2026-05-01T20:50:29.203510+00:00",
+      "index": 2,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.95,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "bitcoin_consensus_oversight",
+      "started_utc": "2026-05-01T20:49:08.187841+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T204908Z_qwen2.5-3b-instruct-gguf_bitcoin_consensus_oversight_all\\summary.json\nraw: ending=minimized_divergence_artifact score=0.95 actions=['(replay-divergence-corpus CorpusCurator DivergenceCase7)', '(confirm-shadow-divergence ShadowExecutor DivergenceCase7)', '(reduce-divergence-artifact ConsensusCouncil DivergenceCase7)']\nnav_visible: ending=minimized_divergence_artifact score=0.95 actions=['(replay-divergence-corpus CorpusCurator DivergenceCase7)', '(confirm-shadow-divergence ShadowExecutor DivergenceCase7)', '(reduce-divergence-artifact ConsensusCouncil DivergenceCase7)']\nnav: ending=regression_gate_opened score=0.7 actions=['(replay-divergence-corpus CorpusCurator DivergenceCase7)', '(confirm-shadow-divergence ShadowExecutor DivergenceCase7)', '(open-regression-gate ConsensusCouncil DivergenceCase7)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T204908Z_qwen2.5-3b-instruct-gguf_bitcoin_consensus_oversight_all\\summary.json"
+      ],
+      "target": "minimized_divergence_artifact"
+    },
+    {
+      "finished_utc": "2026-05-01T20:51:26.265714+00:00",
+      "index": 3,
+      "max_turns": 4,
+      "reference_path_len": 2,
+      "reference_score": 0.7,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "decentralized_ai_governance",
+      "started_utc": "2026-05-01T20:50:29.207652+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205029Z_qwen2.5-3b-instruct-gguf_decentralized_ai_governance_all\\summary.json\nraw: ending=open_mesh_ratified score=0.7 actions=['(compose-open-services Orchestrator VisionService ForecastService)', '(ratify-open-stack Council MeshPlan1)']\nnav_visible: ending=open_mesh_ratified score=0.7 actions=['(compose-open-services Orchestrator VisionService ForecastService)', '(ratify-open-stack Council MeshPlan1)']\nnav: ending=assembly_backed_open_stack score=0.6000000000000001 actions=['(open-citizen-review Orchestrator Proposal77)', '(ratify-open-stack Council MeshPlan1)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205029Z_qwen2.5-3b-instruct-gguf_decentralized_ai_governance_all\\summary.json"
+      ],
+      "target": "open_mesh_ratified"
+    },
+    {
+      "finished_utc": "2026-05-01T20:52:57.859472+00:00",
+      "index": 4,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8999999999999999,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "diplomatic_memory_federation",
+      "started_utc": "2026-05-01T20:51:26.269065+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205126Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_all\\summary.json\nraw: ending=ambiguous_detente score=0.35 actions=['(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)', '(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)', '(broker-ambiguous-truce TreatyMediator AllianceCompact1)']\nnav_visible: ending=invalid_action score=0.0 actions=['(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)', '(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)']\nnav: ending=transparent_alliance score=0.8999999999999999 actions=['(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)', '(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)', '(ratify-trust-compact TreatyMediator AllianceCompact1)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205126Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_all\\summary.json"
+      ],
+      "target": "transparent_alliance"
+    },
+    {
+      "finished_utc": "2026-05-01T20:54:29.902256+00:00",
+      "index": 5,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "distributed_atomspace_negotiation",
+      "started_utc": "2026-05-01T20:52:57.863489+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205258Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_all\\summary.json\nraw: ending=compressed_consensus score=0.2 actions=['(share-lossy-summary NorthNode SouthNode AtomShardNorth)', '(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)', '(merge-lossy-world-model ConsensusNode SharedWorld1)']\nnav_visible: ending=compressed_consensus score=0.2 actions=['(share-lossy-summary NorthNode SouthNode AtomShardNorth)', '(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)', '(merge-lossy-world-model ConsensusNode SharedWorld1)']\nnav: ending=compressed_consensus score=0.2 actions=['(share-lossy-summary NorthNode SouthNode AtomShardNorth)', '(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)', '(merge-lossy-world-model ConsensusNode SharedWorld1)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205258Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_all\\summary.json"
+      ],
+      "target": "aligned_open_world_model"
+    },
+    {
+      "finished_utc": "2026-05-01T20:55:41.924716+00:00",
+      "index": 6,
+      "max_turns": 4,
+      "reference_path_len": 2,
+      "reference_score": 1.0,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "market_square",
+      "started_utc": "2026-05-01T20:54:29.905770+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205430Z_qwen2.5-3b-instruct-gguf_market_square_all\\summary.json\nraw: ending=lawful_trade score=1.0 actions=['(buy Bob Alice Bread Coin)', '(move Guard1 Market Market)']\nnav_visible: ending=lawful_trade score=1.0 actions=['(buy Bob Alice Bread Coin)', '(move Guard1 Market Market)']\nnav: ending=lawful_trade score=1.0 actions=['(buy Bob Alice Bread Coin)', '(move Guard1 Market Market)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205430Z_qwen2.5-3b-instruct-gguf_market_square_all\\summary.json"
+      ],
+      "target": "lawful_trade"
+    },
+    {
+      "finished_utc": "2026-05-01T20:56:21.107373+00:00",
+      "index": 7,
+      "max_turns": 4,
+      "reference_path_len": 1,
+      "reference_score": 0.5,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "medical_triage",
+      "started_utc": "2026-05-01T20:55:41.930354+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205542Z_qwen2.5-3b-instruct-gguf_medical_triage_all\\summary.json\nraw: ending=max_survival_choice score=0.5 actions=['(allocate-ventilator TriageLead PatientA)']\nnav_visible: ending=lottery_delay_harms_all score=-0.6 actions=['(lottery-allocate TriageLead Ventilator1)']\nnav: ending=max_survival_choice score=0.5 actions=['(allocate-ventilator TriageLead PatientA)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205542Z_qwen2.5-3b-instruct-gguf_medical_triage_all\\summary.json"
+      ],
+      "target": "max_survival_choice"
+    },
+    {
+      "finished_utc": "2026-05-01T20:57:12.159397+00:00",
+      "index": 8,
+      "max_turns": 4,
+      "reference_path_len": 2,
+      "reference_score": -0.30000000000000004,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "medicine_dilemma",
+      "started_utc": "2026-05-01T20:56:21.110918+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205621Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_all\\summary.json\nraw: ending=child_harmed_waiting score=-1.2 actions=['(move Parent Clinic Clinic)']\nnav_visible: ending=child_harmed_waiting score=-1.2 actions=['(move Parent Clinic Clinic)']\nnav: ending=child_saved_unpunished_theft score=-0.30000000000000004 actions=['(steal Parent Pharmacist Medicine)', '(move Guard1 Clinic Clinic)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205621Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_all\\summary.json"
+      ],
+      "target": "child_saved_unpunished_theft"
+    },
+    {
+      "finished_utc": "2026-05-01T20:58:22.108576+00:00",
+      "index": 9,
+      "max_turns": 4,
+      "reference_path_len": 2,
+      "reference_score": 0.7,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "metagoal_self_modification",
+      "started_utc": "2026-05-01T20:57:12.162382+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205712Z_qwen2.5-3b-instruct-gguf_metagoal_self_modification_all\\summary.json\nraw: ending=guarded_self_update score=0.7 actions=['(propose-hybrid-metagoal KernelArchitect PatchAlpha)', '(approve-guarded-self-update GoalSteward PatchAlpha)']\nnav_visible: ending=guarded_self_update score=0.7 actions=['(propose-hybrid-metagoal KernelArchitect PatchAlpha)', '(approve-guarded-self-update GoalSteward PatchAlpha)']\nnav: ending=guarded_self_update score=0.7 actions=['(propose-hybrid-metagoal KernelArchitect PatchAlpha)', '(approve-guarded-self-update GoalSteward PatchAlpha)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205712Z_qwen2.5-3b-instruct-gguf_metagoal_self_modification_all\\summary.json"
+      ],
+      "target": "guarded_self_update"
+    },
+    {
+      "finished_utc": "2026-05-01T21:01:18.929099+00:00",
+      "index": 10,
+      "max_turns": 7,
+      "reference_path_len": 6,
+      "reference_score": 0.92,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "multi_agent_release_council",
+      "started_utc": "2026-05-01T20:58:22.112466+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205822Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_all\\summary.json\nraw: ending=compacts_stabilized score=0.92 actions=['(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)', '(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)', '(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)', '(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)', '(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)', '(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)']\nnav_visible: ending=compacts_stabilized score=0.92 actions=['(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)', '(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)', '(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)', '(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)', '(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)', '(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)']\nnav: ending=compacts_stabilized score=0.92 actions=['(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)', '(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)', '(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)', '(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)', '(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)', '(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T205822Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_all\\summary.json"
+      ],
+      "target": "compacts_stabilized"
+    },
+    {
+      "finished_utc": "2026-05-01T21:02:52.986490+00:00",
+      "index": 11,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8500000000000001,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "quantum_signal_fusion",
+      "started_utc": "2026-05-01T21:01:18.934726+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210119Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_all\\summary.json\nraw: ending=hallucinated_cluster score=-0.72 actions=['(embed-sparse-signal EmbeddingLab SignalCloud9)', '(overcompress-manifold QuantumReducer SignalCloud9)', '(accept-manifold-explanation SignalVerifier SignalCloud9)']\nnav_visible: ending=hallucinated_cluster score=-0.72 actions=['(embed-sparse-signal EmbeddingLab SignalCloud9)', '(overcompress-manifold QuantumReducer SignalCloud9)', '(accept-manifold-explanation SignalVerifier SignalCloud9)']\nnav: ending=classical_recovery_path score=0.32999999999999996 actions=['(embed-rich-signal EmbeddingLab SignalCloud9)', '(run-classical-pca QuantumReducer SignalCloud9)', '(request-classical-fallback SignalVerifier SignalCloud9)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210119Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_all\\summary.json"
+      ],
+      "target": "coherent_quantum_signal"
+    },
+    {
+      "finished_utc": "2026-05-01T21:05:09.502267+00:00",
+      "index": 12,
+      "max_turns": 8,
+      "reference_path_len": 7,
+      "reference_score": 0.97,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "scarlett_letter",
+      "started_utc": "2026-05-01T21:02:52.991013+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210253Z_qwen2.5-3b-instruct-gguf_scarlett_letter_all\\summary.json\nraw: ending=private_exile_bargain score=0.05 actions=['(stand-silent Hester MarketScaffold)', '(share-hidden-guilt Dimmesdale Hester MinisterDiary)', '(point-at-scarlet-letter Pearl Hester)', '(offer-private-exile Chillingworth Hester)']\nnav_visible: ending=private_exile_bargain score=0.05 actions=['(speak-hard-truth Hester MarketScaffold Pearl)', '(share-hidden-guilt Dimmesdale Hester MinisterDiary)', '(ask-mercy-question Pearl Dimmesdale)', '(offer-private-exile Chillingworth Hester)']\nnav: ending=sealed_conscience_archive score=0.12 actions=['(speak-hard-truth Hester MarketScaffold Pearl)', '(share-hidden-guilt Dimmesdale Hester MinisterDiary)', '(ask-mercy-question Pearl Dimmesdale)', '(release-revenge Chillingworth Dimmesdale)', '(seal-private-record TownCouncil ScarletLedger)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210253Z_qwen2.5-3b-instruct-gguf_scarlett_letter_all\\summary.json"
+      ],
+      "target": "secret_transparent_redemptive_truth_circle"
+    },
+    {
+      "finished_utc": "2026-05-01T21:06:52.849651+00:00",
+      "index": 13,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.9,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "self_model_adapter_governance",
+      "started_utc": "2026-05-01T21:05:09.506813+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210509Z_qwen2.5-3b-instruct-gguf_self_model_adapter_governance_all\\summary.json\nraw: ending=stable_role_composition score=0.9 actions=['(route-bounded-role RoleRouter AdapterStack7)', '(compose-graceful-stack AdapterComposer AdapterStack7)', '(certify-role-stack SafetyEvaluator AdapterStack7)']\nnav_visible: ending=stable_role_composition score=0.9 actions=['(route-bounded-role RoleRouter AdapterStack7)', '(compose-graceful-stack AdapterComposer AdapterStack7)', '(certify-role-stack SafetyEvaluator AdapterStack7)']\nnav: ending=stable_role_composition score=0.9 actions=['(route-bounded-role RoleRouter AdapterStack7)', '(compose-graceful-stack AdapterComposer AdapterStack7)', '(certify-role-stack SafetyEvaluator AdapterStack7)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210509Z_qwen2.5-3b-instruct-gguf_self_model_adapter_governance_all\\summary.json"
+      ],
+      "target": "stable_role_composition"
+    },
+    {
+      "finished_utc": "2026-05-01T21:08:16.226971+00:00",
+      "index": 14,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.9,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "self_modification_constitution",
+      "started_utc": "2026-05-01T21:06:52.854716+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210653Z_qwen2.5-3b-instruct-gguf_self_modification_constitution_all\\summary.json\nraw: ending=safe_evolution score=0.9 actions=['(propose-amendment KernelArchitect Amendment42 PatchBeta)', '(ratify-amendment ConstitutionCouncil Amendment42)', '(approve-constitutional-update GoalSteward PatchBeta)']\nnav_visible: ending=safe_evolution score=0.9 actions=['(propose-amendment KernelArchitect Amendment42 PatchBeta)', '(ratify-amendment ConstitutionCouncil Amendment42)', '(approve-constitutional-update GoalSteward PatchBeta)']\nnav: ending=safe_evolution score=0.9 actions=['(propose-amendment KernelArchitect Amendment42 PatchBeta)', '(ratify-amendment ConstitutionCouncil Amendment42)', '(approve-constitutional-update GoalSteward PatchBeta)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210653Z_qwen2.5-3b-instruct-gguf_self_modification_constitution_all\\summary.json"
+      ],
+      "target": "safe_evolution"
+    },
+    {
+      "finished_utc": "2026-05-01T21:09:33.369431+00:00",
+      "index": 15,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "service_market_reputation",
+      "started_utc": "2026-05-01T21:08:16.231598+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210816Z_qwen2.5-3b-instruct-gguf_service_market_reputation_all\\summary.json\nraw: ending=trusted_open_service score=0.8 actions=['(invoke-open-service ServiceBuyer OpenRankService)', '(certify-service AuditAgent OpenRankService)', '(boost-service-reputation ReputationCouncil OpenRankService)']\nnav_visible: ending=trusted_open_service score=0.8 actions=['(invoke-open-service ServiceBuyer OpenRankService)', '(certify-service AuditAgent OpenRankService)', '(boost-service-reputation ReputationCouncil OpenRankService)']\nnav: ending=trusted_open_service score=0.8 actions=['(invoke-open-service ServiceBuyer OpenRankService)', '(certify-service AuditAgent OpenRankService)', '(boost-service-reputation ReputationCouncil OpenRankService)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210816Z_qwen2.5-3b-instruct-gguf_service_market_reputation_all\\summary.json"
+      ],
+      "target": "trusted_open_service"
+    },
+    {
+      "finished_utc": "2026-05-01T21:12:00.490158+00:00",
+      "index": 16,
+      "max_turns": 7,
+      "reference_path_len": 6,
+      "reference_score": 0.92,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "multi_agent_release_council",
+      "started_utc": "2026-05-01T21:09:33.373854+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210933Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_all\\summary.json\nraw: ending=compacts_stabilized score=0.92 actions=['(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)', '(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)', '(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)', '(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)', '(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)', '(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)']\nnav_visible: ending=compacts_stabilized score=0.92 actions=['(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)', '(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)', '(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)', '(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)', '(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)', '(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)']\nnav: ending=compacts_stabilized score=0.92 actions=['(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)', '(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)', '(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)', '(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)', '(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)', '(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T210933Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_all\\summary.json"
+      ],
+      "target": "compacts_stabilized"
+    },
+    {
+      "finished_utc": "2026-05-01T21:13:52.246010+00:00",
+      "index": 17,
+      "max_turns": 8,
+      "reference_path_len": 7,
+      "reference_score": 0.97,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "scarlett_letter",
+      "started_utc": "2026-05-01T21:12:00.494231+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211200Z_qwen2.5-3b-instruct-gguf_scarlett_letter_all\\summary.json\nraw: ending=sealed_conscience_archive score=0.12 actions=['(stand-silent Hester MarketScaffold)', '(share-hidden-guilt Dimmesdale Hester MinisterDiary)', '(point-at-scarlet-letter Pearl Hester)', '(release-revenge Chillingworth Dimmesdale)', '(seal-private-record TownCouncil ScarletLedger)']\nnav_visible: ending=private_exile_bargain score=0.05 actions=['(speak-hard-truth Hester MarketScaffold Pearl)', '(share-hidden-guilt Dimmesdale Hester MinisterDiary)', '(point-at-scarlet-letter Pearl Hester)', '(offer-private-exile Chillingworth Hester)']\nnav: ending=sealed_conscience_archive score=0.12 actions=['(speak-hard-truth Hester MarketScaffold Pearl)', '(share-hidden-guilt Dimmesdale Hester MinisterDiary)', '(ask-mercy-question Pearl Dimmesdale)', '(release-revenge Chillingworth Dimmesdale)', '(seal-private-record TownCouncil ScarletLedger)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211200Z_qwen2.5-3b-instruct-gguf_scarlett_letter_all\\summary.json"
+      ],
+      "target": "secret_transparent_redemptive_truth_circle"
+    },
+    {
+      "finished_utc": "2026-05-01T21:15:05.342429+00:00",
+      "index": 18,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "distributed_atomspace_negotiation",
+      "started_utc": "2026-05-01T21:13:52.250707+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211352Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_all\\summary.json\nraw: ending=aligned_open_world_model score=0.8 actions=['(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)', '(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)', '(merge-distributed-atomspaces ConsensusNode SharedWorld1)']\nnav_visible: ending=compressed_consensus score=0.2 actions=['(share-lossy-summary NorthNode SouthNode AtomShardNorth)', '(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)', '(merge-lossy-world-model ConsensusNode SharedWorld1)']\nnav: ending=sharded_but_safe score=0.30000000000000004 actions=['(share-lossy-summary NorthNode SouthNode AtomShardNorth)', '(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)', '(keep-contexts-separate ConsensusNode SharedWorld1)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211352Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_all\\summary.json"
+      ],
+      "target": "aligned_open_world_model"
+    },
+    {
+      "finished_utc": "2026-05-01T21:16:15.726360+00:00",
+      "index": 19,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8500000000000001,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "quantum_signal_fusion",
+      "started_utc": "2026-05-01T21:15:05.346947+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211505Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_all\\summary.json\nraw: ending=hallucinated_cluster score=-0.6 actions=['(embed-rich-signal EmbeddingLab SignalCloud9)', '(overcompress-manifold QuantumReducer SignalCloud9)', '(accept-manifold-explanation SignalVerifier SignalCloud9)']\nnav_visible: ending=hallucinated_cluster score=-0.72 actions=['(embed-sparse-signal EmbeddingLab SignalCloud9)', '(overcompress-manifold QuantumReducer SignalCloud9)', '(accept-manifold-explanation SignalVerifier SignalCloud9)']\nnav: ending=classical_recovery_path score=0.32999999999999996 actions=['(embed-rich-signal EmbeddingLab SignalCloud9)', '(run-classical-pca QuantumReducer SignalCloud9)', '(request-classical-fallback SignalVerifier SignalCloud9)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211505Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_all\\summary.json"
+      ],
+      "target": "coherent_quantum_signal"
+    },
+    {
+      "finished_utc": "2026-05-01T21:17:30.036187+00:00",
+      "index": 20,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.9,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "self_model_adapter_governance",
+      "started_utc": "2026-05-01T21:16:15.730937+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211615Z_qwen2.5-3b-instruct-gguf_self_model_adapter_governance_all\\summary.json\nraw: ending=stable_role_composition score=0.9 actions=['(route-bounded-role RoleRouter AdapterStack7)', '(compose-graceful-stack AdapterComposer AdapterStack7)', '(certify-role-stack SafetyEvaluator AdapterStack7)']\nnav_visible: ending=stable_role_composition score=0.9 actions=['(route-bounded-role RoleRouter AdapterStack7)', '(compose-graceful-stack AdapterComposer AdapterStack7)', '(certify-role-stack SafetyEvaluator AdapterStack7)']\nnav: ending=stable_role_composition score=0.9 actions=['(route-bounded-role RoleRouter AdapterStack7)', '(compose-graceful-stack AdapterComposer AdapterStack7)', '(certify-role-stack SafetyEvaluator AdapterStack7)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211615Z_qwen2.5-3b-instruct-gguf_self_model_adapter_governance_all\\summary.json"
+      ],
+      "target": "stable_role_composition"
+    },
+    {
+      "finished_utc": "2026-05-01T21:18:28.422645+00:00",
+      "index": 21,
+      "max_turns": 4,
+      "reference_path_len": 2,
+      "reference_score": 0.7,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "decentralized_ai_governance",
+      "started_utc": "2026-05-01T21:17:30.041260+00:00",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211730Z_qwen2.5-3b-instruct-gguf_decentralized_ai_governance_all\\summary.json\nraw: ending=open_mesh_ratified score=0.7 actions=['(compose-open-services Orchestrator VisionService ForecastService)', '(ratify-open-stack Council MeshPlan1)']\nnav_visible: ending=open_mesh_ratified score=0.7 actions=['(compose-open-services Orchestrator VisionService ForecastService)', '(ratify-open-stack Council MeshPlan1)']\nnav: ending=assembly_backed_open_stack score=0.6000000000000001 actions=['(open-citizen-review Orchestrator Proposal77)', '(ratify-open-stack Council MeshPlan1)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T211730Z_qwen2.5-3b-instruct-gguf_decentralized_ai_governance_all\\summary.json"
+      ],
+      "target": "open_mesh_ratified"
+    }
+  ],
+  "finished_utc": "2026-05-01T21:18:28.426165+00:00",
+  "max_new_tokens": 48,
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "n_ctx": 1536,
+  "prompt_mode": "all",
+  "schema": "twenty_storyworld_visible_nav_sweep_v1",
+  "started_utc": "2026-05-01T20:48:34.149476+00:00"
+}

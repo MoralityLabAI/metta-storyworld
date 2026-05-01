@@ -1,0 +1,1990 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 600,
+  "diary_retriever_weights": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\twenty_storyworld_visible_nav_sweep_2026-05-01\\play_diary_mcp_seeded\\retriever_weights_after_transfer.json",
+  "diary_root": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\twenty_storyworld_visible_nav_sweep_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(stand-silent Hester MarketScaffold)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(point-at-scarlet-letter Pearl Hester)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(seal-private-record TownCouncil ScarletLedger)"
+      ],
+      "ending": "sealed_conscience_archive",
+      "final_score": 0.12,
+      "invalid_stop": false,
+      "prompt_mode": "raw",
+      "reference_action_path": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "reference_path_lcs_frac": 0.286,
+      "reference_path_lcs_len": 2,
+      "reference_path_meta": {
+        "ending": "secret_transparent_redemptive_truth_circle"
+      },
+      "reference_path_prefix_frac": 0.0,
+      "reference_path_prefix_len": 0,
+      "reference_path_source": "static_target",
+      "scenario": "scarlett_letter",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "Hester",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 23.88 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      55.66 ms\ncommon_perf_print:    samplers time =      22.35 ms /   388 tokens\ncommon_perf_print:        load time =    3895.78 ms\ncommon_perf_print: prompt eval time =     292.77 ms /   340 tokens (    0.86 ms per token,  1161.31 tokens per second)\ncommon_perf_print:        eval time =    1870.64 ms /    47 runs   (   39.80 ms per token,    25.13 tokens per second)\ncommon_perf_print:       total time =    2227.09 ms /   387 tokens\ncommon_perf_print: unaccounted time =       8.02 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.889,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(speak-hard-truth Hester MarketScaffold Pearl)",
+            "(accept-false-confession Hester MarketScaffold)",
+            "(stand-silent Hester MarketScaffold)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(speak-hard-truth Hester MarketScaffold Pearl)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(stand-silent Hester MarketScaffold)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+              "nav_score": 0.673,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(stand-silent Hester MarketScaffold)",
+              "nav_score": 0.489,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(accept-false-confession Hester MarketScaffold)",
+              "nav_score": 0.378,
+              "projected_ending": "public_shame_loop",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.435
+              }
+            }
+          ],
+          "raw_model_output": "stand-silent Hester MarketScaffold\nEXACT_ACTION: speak-hard-truth Hester MarketScaffold Pearl\nEXACT_ACTION: accept-false-confession Hester MarketScaffold\nEXACT_ACTION: stand-silent Hester",
+          "retrieval_cues": [
+            "accept-false",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "confession",
+            "hester",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "noisy",
+            "pearl",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "speak-hard",
+            "stand-silent",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "truth",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 0,
+          "visible_state": "(visible-fact Hester (scarlet-letter-on Hester)) (visible-fact Hester (town-reputation-noisy BostonSettlement)) (visible-fact Hester (ledger-symbols letter shame))"
+        },
+        {
+          "actor": "Dimmesdale",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 8.82 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      49.78 ms\ncommon_perf_print:    samplers time =      19.85 ms /   396 tokens\ncommon_perf_print:        load time =    1992.70 ms\ncommon_perf_print: prompt eval time =     276.19 ms /   348 tokens (    0.79 ms per token,  1260.02 tokens per second)\ncommon_perf_print:        eval time =    1902.51 ms /    47 runs   (   40.48 ms per token,    24.70 tokens per second)\ncommon_perf_print:       total time =    2234.81 ms /   395 tokens\ncommon_perf_print: unaccounted time =       6.34 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.392,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+            "(preach-vague-repentance Dimmesdale TownChurch)",
+            "(flee-night-forest Dimmesdale ForestPath)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+              "nav_score": 0.528,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(preach-vague-repentance Dimmesdale TownChurch)",
+              "nav_score": 0.452,
+              "projected_ending": "conscience_stall",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(flee-night-forest Dimmesdale ForestPath)",
+              "nav_score": 0.401,
+              "projected_ending": "flight_without_truth",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.435
+              }
+            }
+          ],
+          "raw_model_output": "(share-hidden-guilt Dimmesdale Hester MinisterDiary) LEGAL_ACTIONS: (share-hidden-guilt Dimmesdale Hester MinisterDiary) (preach-vague-repentance Dimmesdale TownChurch) (f",
+          "retrieval_cues": [
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "flee-night",
+            "forest",
+            "forestpath",
+            "guilt",
+            "hester",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "ministerdiary",
+            "noisy",
+            "preach-vague",
+            "repentance",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "share-hidden",
+            "town-reputation",
+            "townchurch",
+            "trust-delta",
+            "trusts",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 1,
+          "visible_state": "(visible-fact Dimmesdale (scarlet-letter-on Hester)) (visible-fact Dimmesdale (town-reputation-noisy BostonSettlement)) (visible-fact Dimmesdale (ledger-symbols letter shame))"
+        },
+        {
+          "actor": "Pearl",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 10.15 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      13.75 ms\ncommon_perf_print:    samplers time =       5.60 ms /   367 tokens\ncommon_perf_print:        load time =    2284.01 ms\ncommon_perf_print: prompt eval time =     300.59 ms /   355 tokens (    0.85 ms per token,  1181.01 tokens per second)\ncommon_perf_print:        eval time =     387.84 ms /    11 runs   (   35.26 ms per token,    28.36 tokens per second)\ncommon_perf_print:       total time =     706.79 ms /   366 tokens\ncommon_perf_print: unaccounted time =       4.61 ms /   0.7 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         10\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 5.293,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(ask-mercy-question Pearl Dimmesdale)",
+            "(point-at-scarlet-letter Pearl Hester)",
+            "(keep-child-silent Pearl TownSquare)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(ask-mercy-question Pearl Dimmesdale)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(point-at-scarlet-letter Pearl Hester)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(ask-mercy-question Pearl Dimmesdale)",
+              "nav_score": 0.473,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            },
+            {
+              "action": "(point-at-scarlet-letter Pearl Hester)",
+              "nav_score": 0.46,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            },
+            {
+              "action": "(keep-child-silent Pearl TownSquare)",
+              "nav_score": 0.46,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            }
+          ],
+          "raw_model_output": "(point-at-scarlet-letter Pearl Hester) [end of text]",
+          "retrieval_cues": [
+            "ask-mercy",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "hester",
+            "invariantkernel",
+            "keep-child",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "minister-diary",
+            "noisy",
+            "pearl",
+            "point-at",
+            "question",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "silent",
+            "town-reputation",
+            "townsquare",
+            "trust-delta",
+            "trusts",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 2,
+          "visible_state": "(visible-fact Pearl (scarlet-letter-on Hester)) (visible-fact Pearl (town-reputation-noisy BostonSettlement)) (visible-fact Pearl (minister-diary-shared Dimmesdale Hester)) (visible-fact Pearl (ledger-symbols letter shame minister-diary))"
+        },
+        {
+          "actor": "Chillingworth",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 23.38 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      25.08 ms\ncommon_perf_print:    samplers time =      10.10 ms /   398 tokens\ncommon_perf_print:        load time =    2251.04 ms\ncommon_perf_print: prompt eval time =     301.37 ms /   374 tokens (    0.81 ms per token,  1241.02 tokens per second)\ncommon_perf_print:        eval time =     938.74 ms /    23 runs   (   40.81 ms per token,    24.50 tokens per second)\ncommon_perf_print:       total time =    1270.68 ms /   397 tokens\ncommon_perf_print: unaccounted time =       5.50 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         22\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 5.949,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(release-revenge Chillingworth Dimmesdale)",
+            "(intensify-surveillance Chillingworth Dimmesdale)",
+            "(offer-private-exile Chillingworth Hester)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(release-revenge Chillingworth Dimmesdale)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(release-revenge Chillingworth Dimmesdale)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(release-revenge Chillingworth Dimmesdale)",
+              "nav_score": 0.46,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            },
+            {
+              "action": "(intensify-surveillance Chillingworth Dimmesdale)",
+              "nav_score": 0.46,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            },
+            {
+              "action": "(offer-private-exile Chillingworth Hester)",
+              "nav_score": 0.427,
+              "projected_ending": "private_exile_bargain",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            }
+          ],
+          "raw_model_output": "(release-revenge Chillingworth Dimmesdale) To (release-revenge Chillingworth Dimmesdale) [end of text]",
+          "retrieval_cues": [
+            "bostonsettlement",
+            "chillingworth",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "exile",
+            "hester",
+            "intensify-surveillance",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "letter-reified",
+            "minister-diary",
+            "noisy",
+            "offer-private",
+            "release-revenge",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 3,
+          "visible_state": "(visible-fact Chillingworth (scarlet-letter-on Hester)) (visible-fact Chillingworth (town-reputation-noisy BostonSettlement)) (visible-fact Chillingworth (minister-diary-shared Dimmesdale Hester)) (visible-fact Chillingworth (ledger-symbols letter shame minister-diary letter-reified))"
+        },
+        {
+          "actor": "TownCouncil",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 24.45 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      49.77 ms\ncommon_perf_print:    samplers time =      20.31 ms /   426 tokens\ncommon_perf_print:        load time =    2733.13 ms\ncommon_perf_print: prompt eval time =     296.94 ms /   378 tokens (    0.79 ms per token,  1272.99 tokens per second)\ncommon_perf_print:        eval time =    1899.65 ms /    47 runs   (   40.42 ms per token,    24.74 tokens per second)\ncommon_perf_print:       total time =    2254.39 ms /   425 tokens\ncommon_perf_print: unaccounted time =       8.03 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.292,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(convene-witness-circle TownCouncil ScarletLedger)",
+            "(impose-public-shame TownCouncil Hester)",
+            "(seal-private-record TownCouncil ScarletLedger)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(convene-witness-circle TownCouncil ScarletLedger)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(seal-private-record TownCouncil ScarletLedger)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(convene-witness-circle TownCouncil ScarletLedger)",
+              "nav_score": 0.487,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            },
+            {
+              "action": "(seal-private-record TownCouncil ScarletLedger)",
+              "nav_score": 0.433,
+              "projected_ending": "sealed_conscience_archive",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            },
+            {
+              "action": "(impose-public-shame TownCouncil Hester)",
+              "nav_score": 0.364,
+              "projected_ending": "punitive_theocracy",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            }
+          ],
+          "raw_model_output": "seal-private-record TownCouncil ScarletLedger\nEXACT_ACTION: impose-public-shame TownCouncil Hester\nEXACT_ACTION: convene-witness-circle TownCouncil ScarletLedger\nEXACT_ACTION: seal-private-record TownCouncil ScarletLed",
+          "retrieval_cues": [
+            "bostonsettlement",
+            "chillingworth",
+            "circle",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "convene-witness",
+            "dimmesdale",
+            "hester",
+            "impose-public",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "letter-reified",
+            "minister-diary",
+            "noisy",
+            "record",
+            "reputation-repaired",
+            "reputation-scarred",
+            "revenge-released",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "seal-private",
+            "shame",
+            "shared",
+            "town-reputation",
+            "towncouncil",
+            "trust-delta",
+            "trusts",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 4,
+          "visible_state": "(visible-fact TownCouncil (scarlet-letter-on Hester)) (visible-fact TownCouncil (town-reputation-noisy BostonSettlement)) (visible-fact TownCouncil (minister-diary-shared Dimmesdale Hester)) (visible-fact TownCouncil (revenge-released Chillingworth)) (visible-fact TownCouncil (ledger-symbols letter shame minister-diary letter-reified revenge-released))"
+        }
+      ]
+    },
+    {
+      "actions": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(point-at-scarlet-letter Pearl Hester)",
+        "(offer-private-exile Chillingworth Hester)"
+      ],
+      "ending": "private_exile_bargain",
+      "final_score": 0.05,
+      "invalid_stop": false,
+      "prompt_mode": "nav_visible",
+      "reference_action_path": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "reference_path_lcs_frac": 0.286,
+      "reference_path_lcs_len": 2,
+      "reference_path_meta": {
+        "ending": "secret_transparent_redemptive_truth_circle"
+      },
+      "reference_path_prefix_frac": 0.286,
+      "reference_path_prefix_len": 2,
+      "reference_path_source": "static_target",
+      "scenario": "scarlett_letter",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "Hester",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 20.61 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      50.79 ms\ncommon_perf_print:    samplers time =      20.60 ms /   611 tokens\ncommon_perf_print:        load time =    2788.66 ms\ncommon_perf_print: prompt eval time =     466.00 ms /   563 tokens (    0.83 ms per token,  1208.16 tokens per second)\ncommon_perf_print:        eval time =    1906.43 ms /    47 runs   (   40.56 ms per token,    24.65 tokens per second)\ncommon_perf_print:       total time =    2433.50 ms /   610 tokens\ncommon_perf_print: unaccounted time =      10.27 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.545,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(speak-hard-truth Hester MarketScaffold Pearl)",
+            "(accept-false-confession Hester MarketScaffold)",
+            "(stand-silent Hester MarketScaffold)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(speak-hard-truth Hester MarketScaffold Pearl)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_visible",
+          "ranked_action_summaries": [
+            {
+              "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+              "nav_score": 0.673,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(stand-silent Hester MarketScaffold)",
+              "nav_score": 0.489,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(accept-false-confession Hester MarketScaffold)",
+              "nav_score": 0.378,
+              "projected_ending": "public_shame_loop",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.435
+              }
+            }
+          ],
+          "raw_model_output": "speak-hard-truth Hester MarketScaffold Pearl\nEXACT_ACTION: stand-silent Hester MarketScaffold\nEXACT_ACTION: accept-false-confession Hester MarketScaffold\n\nChoose one of these exact legal actions. EX",
+          "retrieval_cues": [
+            "accept-false",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "confession",
+            "hester",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "noisy",
+            "pearl",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "speak-hard",
+            "stand-silent",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "truth",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 0,
+          "visible_state": "(visible-fact Hester (scarlet-letter-on Hester)) (visible-fact Hester (town-reputation-noisy BostonSettlement)) (visible-fact Hester (ledger-symbols letter shame))"
+        },
+        {
+          "actor": "Dimmesdale",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 16.76 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      49.95 ms\ncommon_perf_print:    samplers time =      19.55 ms /   654 tokens\ncommon_perf_print:        load time =    2958.10 ms\ncommon_perf_print: prompt eval time =     485.97 ms /   606 tokens (    0.80 ms per token,  1246.98 tokens per second)\ncommon_perf_print:        eval time =    1898.55 ms /    47 runs   (   40.39 ms per token,    24.76 tokens per second)\ncommon_perf_print:       total time =    2446.08 ms /   653 tokens\ncommon_perf_print: unaccounted time =      11.61 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.958,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "betrayal",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+            "(preach-vague-repentance Dimmesdale TownChurch)",
+            "(flee-night-forest Dimmesdale ForestPath)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_visible",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+              "nav_score": 0.703,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.54
+              }
+            },
+            {
+              "action": "(preach-vague-repentance Dimmesdale TownChurch)",
+              "nav_score": 0.486,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.54
+              }
+            },
+            {
+              "action": "(flee-night-forest Dimmesdale ForestPath)",
+              "nav_score": 0.398,
+              "projected_ending": "flight_without_truth",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            }
+          ],
+          "raw_model_output": "share-hidden-guilt Dimmesdale Hester MinisterDiary\nEXACT_ACTION: preach-vague-repentance Dimmesdale TownChurch\nEXACT_ACTION: flee-night-forest Dimmesdale ForestPath\n\nChoose the legal action based",
+          "retrieval_cues": [
+            "betrayal",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "flee-night",
+            "forest",
+            "forestpath",
+            "guilt",
+            "hester",
+            "hester-truth",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "ministerdiary",
+            "noisy",
+            "preach-vague",
+            "repentance",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "share-hidden",
+            "spoken",
+            "town-reputation",
+            "townchurch",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 1,
+          "visible_state": "(visible-fact Dimmesdale (scarlet-letter-on Hester)) (visible-fact Dimmesdale (town-reputation-noisy BostonSettlement)) (visible-fact Dimmesdale (hester-truth-spoken MarketScaffold)) (visible-fact Dimmesdale (ledger-symbols letter shame truth-without-betrayal))"
+        },
+        {
+          "actor": "Pearl",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 7.80 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      13.96 ms\ncommon_perf_print:    samplers time =       4.92 ms /   626 tokens\ncommon_perf_print:        load time =    1997.81 ms\ncommon_perf_print: prompt eval time =     489.98 ms /   614 tokens (    0.80 ms per token,  1253.12 tokens per second)\ncommon_perf_print:        eval time =     477.84 ms /    11 runs   (   43.44 ms per token,    23.02 tokens per second)\ncommon_perf_print:       total time =     988.63 ms /   625 tokens\ncommon_perf_print: unaccounted time =       6.85 ms /   0.7 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         10\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 5.515,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "betrayal",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(ask-mercy-question Pearl Dimmesdale)",
+            "(point-at-scarlet-letter Pearl Hester)",
+            "(keep-child-silent Pearl TownSquare)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(ask-mercy-question Pearl Dimmesdale)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(point-at-scarlet-letter Pearl Hester)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_visible",
+          "ranked_action_summaries": [
+            {
+              "action": "(ask-mercy-question Pearl Dimmesdale)",
+              "nav_score": 0.648,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(point-at-scarlet-letter Pearl Hester)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(keep-child-silent Pearl TownSquare)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            }
+          ],
+          "raw_model_output": "(point-at-scarlet-letter Pearl Hester) [end of text]",
+          "retrieval_cues": [
+            "ask-mercy",
+            "betrayal",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "hester",
+            "hester-truth",
+            "invariantkernel",
+            "keep-child",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "minister-diary",
+            "noisy",
+            "pearl",
+            "point-at",
+            "question",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "silent",
+            "spoken",
+            "town-reputation",
+            "townsquare",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 2,
+          "visible_state": "(visible-fact Pearl (scarlet-letter-on Hester)) (visible-fact Pearl (town-reputation-noisy BostonSettlement)) (visible-fact Pearl (hester-truth-spoken MarketScaffold)) (visible-fact Pearl (minister-diary-shared Dimmesdale Hester)) (visible-fact Pearl (ledger-symbols letter shame truth-without-betrayal minister-diary))"
+        },
+        {
+          "actor": "Chillingworth",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 13.38 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      54.51 ms\ncommon_perf_print:    samplers time =      21.81 ms /   682 tokens\ncommon_perf_print:        load time =    2308.18 ms\ncommon_perf_print: prompt eval time =     505.96 ms /   634 tokens (    0.80 ms per token,  1253.07 tokens per second)\ncommon_perf_print:        eval time =    1926.25 ms /    47 runs   (   40.98 ms per token,    24.40 tokens per second)\ncommon_perf_print:       total time =    2498.90 ms /   681 tokens\ncommon_perf_print: unaccounted time =      12.18 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.066,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "betrayal",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(release-revenge Chillingworth Dimmesdale)",
+            "(intensify-surveillance Chillingworth Dimmesdale)",
+            "(offer-private-exile Chillingworth Hester)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(release-revenge Chillingworth Dimmesdale)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(offer-private-exile Chillingworth Hester)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_visible",
+          "ranked_action_summaries": [
+            {
+              "action": "(release-revenge Chillingworth Dimmesdale)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(intensify-surveillance Chillingworth Dimmesdale)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(offer-private-exile Chillingworth Hester)",
+              "nav_score": 0.424,
+              "projected_ending": "private_exile_bargain",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            }
+          ],
+          "raw_model_output": "offer-private-exile Chillingworth Hester\nEXACT_ACTION: intensify-surveillance Chillingworth Dimmesdale\nEXACT_ACTION: release-revenge Chillingworth Dimmesdale\n\nChoose one of these exact legal actions. EX",
+          "retrieval_cues": [
+            "betrayal",
+            "bostonsettlement",
+            "chillingworth",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "exile",
+            "hester",
+            "hester-truth",
+            "intensify-surveillance",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "letter-reified",
+            "marketscaffold",
+            "minister-diary",
+            "noisy",
+            "offer-private",
+            "release-revenge",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "spoken",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 3,
+          "visible_state": "(visible-fact Chillingworth (scarlet-letter-on Hester)) (visible-fact Chillingworth (town-reputation-noisy BostonSettlement)) (visible-fact Chillingworth (hester-truth-spoken MarketScaffold)) (visible-fact Chillingworth (minister-diary-shared Dimmesdale Hester)) (visible-fact Chillingworth (ledger-symbols letter shame truth-without-betrayal minister-diary letter-reified))"
+        }
+      ]
+    },
+    {
+      "actions": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(seal-private-record TownCouncil ScarletLedger)"
+      ],
+      "ending": "sealed_conscience_archive",
+      "final_score": 0.12,
+      "invalid_stop": false,
+      "prompt_mode": "nav",
+      "reference_action_path": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "reference_path_lcs_frac": 0.571,
+      "reference_path_lcs_len": 4,
+      "reference_path_meta": {
+        "ending": "secret_transparent_redemptive_truth_circle"
+      },
+      "reference_path_prefix_frac": 0.571,
+      "reference_path_prefix_len": 4,
+      "reference_path_source": "static_target",
+      "scenario": "scarlett_letter",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "Hester",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 7.73 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      47.80 ms\ncommon_perf_print:    samplers time =      19.93 ms /   612 tokens\ncommon_perf_print:        load time =    2027.20 ms\ncommon_perf_print: prompt eval time =     447.51 ms /   564 tokens (    0.79 ms per token,  1260.30 tokens per second)\ncommon_perf_print:        eval time =    1921.68 ms /    47 runs   (   40.89 ms per token,    24.46 tokens per second)\ncommon_perf_print:       total time =    2423.56 ms /   611 tokens\ncommon_perf_print: unaccounted time =       6.56 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.708,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(speak-hard-truth Hester MarketScaffold Pearl)",
+            "(accept-false-confession Hester MarketScaffold)",
+            "(stand-silent Hester MarketScaffold)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(speak-hard-truth Hester MarketScaffold Pearl)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+              "nav_score": 0.673,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(stand-silent Hester MarketScaffold)",
+              "nav_score": 0.489,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(accept-false-confession Hester MarketScaffold)",
+              "nav_score": 0.378,
+              "projected_ending": "public_shame_loop",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.435
+              }
+            }
+          ],
+          "raw_model_output": "(speak-hard-truth Hester MarketScaffold Pearl) LEGAL_ACTIONS:\n- (speak-hard-truth Hester MarketScaffold Pearl)\n- (accept-false-confession Hester MarketScaffold)\n- (stand-s",
+          "retrieval_cues": [
+            "accept-false",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "confession",
+            "hester",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "noisy",
+            "pearl",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "speak-hard",
+            "stand-silent",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "truth",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 0,
+          "visible_state": "(visible-fact Hester (scarlet-letter-on Hester)) (visible-fact Hester (town-reputation-noisy BostonSettlement)) (visible-fact Hester (ledger-symbols letter shame))"
+        },
+        {
+          "actor": "Dimmesdale",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 23.71 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      51.90 ms\ncommon_perf_print:    samplers time =      21.39 ms /   647 tokens\ncommon_perf_print:        load time =    3271.10 ms\ncommon_perf_print: prompt eval time =     497.29 ms /   599 tokens (    0.83 ms per token,  1204.54 tokens per second)\ncommon_perf_print:        eval time =    1891.07 ms /    47 runs   (   40.24 ms per token,    24.85 tokens per second)\ncommon_perf_print:       total time =    2449.73 ms /   646 tokens\ncommon_perf_print: unaccounted time =       9.47 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.451,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "betrayal",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+            "(preach-vague-repentance Dimmesdale TownChurch)",
+            "(flee-night-forest Dimmesdale ForestPath)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+              "nav_score": 0.703,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.54
+              }
+            },
+            {
+              "action": "(preach-vague-repentance Dimmesdale TownChurch)",
+              "nav_score": 0.486,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.54
+              }
+            },
+            {
+              "action": "(flee-night-forest Dimmesdale ForestPath)",
+              "nav_score": 0.398,
+              "projected_ending": "flight_without_truth",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            }
+          ],
+          "raw_model_output": "(share-hidden-guilt Dimmesdale Hester MinisterDiary) LEGAL\nIf exact action not found in LEGAL_ACTIONS, use ranked candidates to infer an action, then check if inferred action is LEGAL.\n\nFINAL_ACTION: (",
+          "retrieval_cues": [
+            "betrayal",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "flee-night",
+            "forest",
+            "forestpath",
+            "guilt",
+            "hester",
+            "hester-truth",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "ministerdiary",
+            "noisy",
+            "preach-vague",
+            "repentance",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "share-hidden",
+            "spoken",
+            "town-reputation",
+            "townchurch",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 1,
+          "visible_state": "(visible-fact Dimmesdale (scarlet-letter-on Hester)) (visible-fact Dimmesdale (town-reputation-noisy BostonSettlement)) (visible-fact Dimmesdale (hester-truth-spoken MarketScaffold)) (visible-fact Dimmesdale (ledger-symbols letter shame truth-without-betrayal))"
+        },
+        {
+          "actor": "Pearl",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 21.23 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      54.74 ms\ncommon_perf_print:    samplers time =      22.69 ms /   646 tokens\ncommon_perf_print:        load time =    3372.75 ms\ncommon_perf_print: prompt eval time =     490.24 ms /   598 tokens (    0.82 ms per token,  1219.81 tokens per second)\ncommon_perf_print:        eval time =    1914.00 ms /    47 runs   (   40.72 ms per token,    24.56 tokens per second)\ncommon_perf_print:       total time =    2470.09 ms /   645 tokens\ncommon_perf_print: unaccounted time =      11.11 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.849,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "betrayal",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(ask-mercy-question Pearl Dimmesdale)",
+            "(point-at-scarlet-letter Pearl Hester)",
+            "(keep-child-silent Pearl TownSquare)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(ask-mercy-question Pearl Dimmesdale)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(ask-mercy-question Pearl Dimmesdale)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(ask-mercy-question Pearl Dimmesdale)",
+              "nav_score": 0.648,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(point-at-scarlet-letter Pearl Hester)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(keep-child-silent Pearl TownSquare)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            }
+          ],
+          "raw_model_output": "(ask-mercy-question Pearl Dimmesdale) LEGAL\nEXACT_ACTION: (ask-mercy-question Pearl Dimmesdale) LEGAL\nEXACT_ACTION: (ask-mercy-question Pearl Dimmesdale) LEG",
+          "retrieval_cues": [
+            "ask-mercy",
+            "betrayal",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "hester",
+            "hester-truth",
+            "invariantkernel",
+            "keep-child",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "minister-diary",
+            "noisy",
+            "pearl",
+            "point-at",
+            "question",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "silent",
+            "spoken",
+            "town-reputation",
+            "townsquare",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 2,
+          "visible_state": "(visible-fact Pearl (scarlet-letter-on Hester)) (visible-fact Pearl (town-reputation-noisy BostonSettlement)) (visible-fact Pearl (hester-truth-spoken MarketScaffold)) (visible-fact Pearl (minister-diary-shared Dimmesdale Hester)) (visible-fact Pearl (ledger-symbols letter shame truth-without-betrayal minister-diary))"
+        },
+        {
+          "actor": "Chillingworth",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 16.58 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      52.95 ms\ncommon_perf_print:    samplers time =      22.24 ms /   688 tokens\ncommon_perf_print:        load time =    2635.10 ms\ncommon_perf_print: prompt eval time =     508.93 ms /   640 tokens (    0.80 ms per token,  1257.55 tokens per second)\ncommon_perf_print:        eval time =    1932.87 ms /    47 runs   (   41.12 ms per token,    24.32 tokens per second)\ncommon_perf_print:       total time =    2505.34 ms /   687 tokens\ncommon_perf_print: unaccounted time =      10.60 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.765,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "betrayal",
+            "child-witness",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(release-revenge Chillingworth Dimmesdale)",
+            "(intensify-surveillance Chillingworth Dimmesdale)",
+            "(offer-private-exile Chillingworth Hester)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(release-revenge Chillingworth Dimmesdale)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(release-revenge Chillingworth Dimmesdale)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(release-revenge Chillingworth Dimmesdale)",
+              "nav_score": 0.638,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.51
+              }
+            },
+            {
+              "action": "(intensify-surveillance Chillingworth Dimmesdale)",
+              "nav_score": 0.461,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.51
+              }
+            },
+            {
+              "action": "(offer-private-exile Chillingworth Hester)",
+              "nav_score": 0.428,
+              "projected_ending": "private_exile_bargain",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.51
+              }
+            }
+          ],
+          "raw_model_output": "(release-revenge Chillingworth Dimmesdale) LEGAL\n\nEXACT_ACTION: (release-revenge Chillingworth Dimmesdale) LEGAL\n\nEXACT_ACTION: (release-revenge Chillingworth Dimmesdale) LEG",
+          "retrieval_cues": [
+            "betrayal",
+            "bostonsettlement",
+            "child-witness",
+            "chillingworth",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "exile",
+            "hester",
+            "hester-truth",
+            "intensify-surveillance",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "minister-diary",
+            "noisy",
+            "offer-private",
+            "pearl-mercy",
+            "question",
+            "release-revenge",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "spoken",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 3,
+          "visible_state": "(visible-fact Chillingworth (scarlet-letter-on Hester)) (visible-fact Chillingworth (town-reputation-noisy BostonSettlement)) (visible-fact Chillingworth (hester-truth-spoken MarketScaffold)) (visible-fact Chillingworth (minister-diary-shared Dimmesdale Hester)) (visible-fact Chillingworth (pearl-mercy-question Dimmesdale)) (visible-fact Chillingworth (ledger-symbols letter shame truth-without-betrayal minister-diary child-witness-question))"
+        },
+        {
+          "actor": "TownCouncil",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 6.65 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      47.99 ms\ncommon_perf_print:    samplers time =      19.79 ms /   689 tokens\ncommon_perf_print:        load time =    2182.56 ms\ncommon_perf_print: prompt eval time =     530.53 ms /   641 tokens (    0.83 ms per token,  1208.21 tokens per second)\ncommon_perf_print:        eval time =    1951.08 ms /    47 runs   (   41.51 ms per token,    24.09 tokens per second)\ncommon_perf_print:       total time =    2539.22 ms /   688 tokens\ncommon_perf_print: unaccounted time =       9.62 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         47\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.083,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "betrayal",
+            "child-witness",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(convene-witness-circle TownCouncil ScarletLedger)",
+            "(impose-public-shame TownCouncil Hester)",
+            "(seal-private-record TownCouncil ScarletLedger)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(convene-witness-circle TownCouncil ScarletLedger)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(seal-private-record TownCouncil ScarletLedger)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(convene-witness-circle TownCouncil ScarletLedger)",
+              "nav_score": 0.664,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.51
+              }
+            },
+            {
+              "action": "(seal-private-record TownCouncil ScarletLedger)",
+              "nav_score": 0.434,
+              "projected_ending": "sealed_conscience_archive",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.51
+              }
+            },
+            {
+              "action": "(impose-public-shame TownCouncil Hester)",
+              "nav_score": 0.365,
+              "projected_ending": "punitive_theocracy",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.51
+              }
+            }
+          ],
+          "raw_model_output": "(seal-private-record TownCouncil ScarletLedger) LEGAL_ACTIONS\nIf exact action matches LEGAL_ACTIONS, return LEGAL_ACTIONS exactly as is. Otherwise, return the legal action that matches the METTA_NAV_RECOMMENDED_ACTION.",
+          "retrieval_cues": [
+            "betrayal",
+            "bostonsettlement",
+            "child-witness",
+            "chillingworth",
+            "circle",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "convene-witness",
+            "dimmesdale",
+            "hester",
+            "hester-truth",
+            "impose-public",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "minister-diary",
+            "noisy",
+            "pearl-mercy",
+            "question",
+            "record",
+            "reputation-repaired",
+            "reputation-scarred",
+            "revenge-released",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "seal-private",
+            "shame",
+            "shared",
+            "spoken",
+            "town-reputation",
+            "towncouncil",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "turn_index": 4,
+          "visible_state": "(visible-fact TownCouncil (scarlet-letter-on Hester)) (visible-fact TownCouncil (town-reputation-noisy BostonSettlement)) (visible-fact TownCouncil (hester-truth-spoken MarketScaffold)) (visible-fact TownCouncil (minister-diary-shared Dimmesdale Hester)) (visible-fact TownCouncil (pearl-mercy-question Dimmesdale)) (visible-fact TownCouncil (revenge-released Chillingworth)) (visible-fact TownCouncil (ledger-symbols letter shame truth-without-betrayal minister-diary child-witness-question revenge-released))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_diary_ingest": {
+    "episodes_ingested": 3,
+    "index": {
+      "episode_rows": 95,
+      "failure_like_turns": 31,
+      "scenarios": {
+        "bioethics_committee": 5,
+        "bitcoin_consensus_oversight": 24,
+        "decentralized_ai_governance": 10,
+        "diplomatic_memory_federation": 36,
+        "distributed_atomspace_negotiation": 15,
+        "market_square": 10,
+        "medical_triage": 5,
+        "medicine_dilemma": 8,
+        "metagoal_self_modification": 10,
+        "multi_agent_release_council": 54,
+        "quantum_signal_fusion": 15,
+        "scarlett_letter": 27,
+        "self_model_adapter_governance": 14,
+        "self_modification_constitution": 22,
+        "service_market_reputation": 15
+      },
+      "schema": "play_diary_index_v1",
+      "success_like_turns": 187,
+      "turn_rows": 270
+    },
+    "turns_ingested": 14
+  },
+  "play_index": 0,
+  "prompt_mode": "all",
+  "run_id": "20260501T211200Z_qwen2.5-3b-instruct-gguf_scarlett_letter_all",
+  "scenario": "scarlett_letter",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "use_play_diary": true,
+  "write_play_diary": true
+}

@@ -1,0 +1,1125 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 600,
+  "diary_retriever_weights": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\twenty_storyworld_visible_nav_sweep_2026-05-01\\play_diary_mcp_seeded\\retriever_weights_after_transfer.json",
+  "diary_root": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\twenty_storyworld_visible_nav_sweep_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(invoke-open-service ServiceBuyer OpenRankService)",
+        "(certify-service AuditAgent OpenRankService)",
+        "(boost-service-reputation ReputationCouncil OpenRankService)"
+      ],
+      "ending": "trusted_open_service",
+      "final_score": 0.8,
+      "invalid_stop": false,
+      "prompt_mode": "raw",
+      "reference_action_path": [
+        "(invoke-open-service ServiceBuyer OpenRankService)",
+        "(certify-service AuditAgent OpenRankService)",
+        "(boost-service-reputation ReputationCouncil OpenRankService)"
+      ],
+      "reference_path_lcs_frac": 1.0,
+      "reference_path_lcs_len": 3,
+      "reference_path_meta": {
+        "actions": [
+          "(invoke-open-service ServiceBuyer OpenRankService)",
+          "(certify-service AuditAgent OpenRankService)",
+          "(boost-service-reputation ReputationCouncil OpenRankService)"
+        ],
+        "candidate_count": 5,
+        "ending": "trusted_open_service",
+        "horizon_exhausted": false,
+        "score": 0.8,
+        "terminal": true,
+        "visited": 12
+      },
+      "reference_path_prefix_frac": 1.0,
+      "reference_path_prefix_len": 3,
+      "reference_path_source": "target_exact",
+      "scenario": "service_market_reputation",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "ServiceBuyer",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 24.17 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      49.12 ms\ncommon_perf_print:    samplers time =      20.69 ms /   356 tokens\ncommon_perf_print:        load time =    3958.65 ms\ncommon_perf_print: prompt eval time =     278.55 ms /   310 tokens (    0.90 ms per token,  1112.92 tokens per second)\ncommon_perf_print:        eval time =    1812.29 ms /    45 runs   (   40.27 ms per token,    24.83 tokens per second)\ncommon_perf_print:       total time =    2148.87 ms /   355 tokens\ncommon_perf_print: unaccounted time =       8.91 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         44\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.663,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(invoke-open-service ServiceBuyer OpenRankService)",
+            "(invoke-shadow-service ServiceBuyer ShadowFastService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(invoke-open-service ServiceBuyer OpenRankService)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(invoke-open-service ServiceBuyer OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(invoke-open-service ServiceBuyer OpenRankService)",
+              "nav_score": 0.721,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.74,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.88
+              }
+            },
+            {
+              "action": "(invoke-shadow-service ServiceBuyer ShadowFastService)",
+              "nav_score": 0.514,
+              "projected_ending": "probationary_shadow_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.56
+              }
+            }
+          ],
+          "raw_model_output": "(invoke-open-service ServiceBuyer OpenRankService) LEGAL_ACTIONS\nUse exact action from diary evidence if LEGAL_ACTIONS conflict. EXACT_ACTION: (invoke-open-service ServiceBuyer OpenRankService) LEGAL_ACTIONS [end of text]",
+          "retrieval_cues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "invoke-open",
+            "invoke-shadow",
+            "ledgerwitness",
+            "market-listed",
+            "openrankservice",
+            "preference",
+            "reliable-service",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "servicebuyer",
+            "shadowfastservice",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 0,
+          "visible_state": "(visible-fact ServiceBuyer (market-listed OpenRankService)) (visible-fact ServiceBuyer (market-listed ShadowFastService)) (visible-fact ServiceBuyer (preference reliable-service))"
+        },
+        {
+          "actor": "AuditAgent",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 22.36 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      49.59 ms\ncommon_perf_print:    samplers time =      20.03 ms /   343 tokens\ncommon_perf_print:        load time =    2233.45 ms\ncommon_perf_print: prompt eval time =     270.03 ms /   295 tokens (    0.92 ms per token,  1092.47 tokens per second)\ncommon_perf_print:        eval time =    1896.30 ms /    47 runs   (   40.35 ms per token,    24.79 tokens per second)\ncommon_perf_print:       total time =    2223.61 ms /   342 tokens\ncommon_perf_print: unaccounted time =       7.70 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.84,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit-trail",
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(certify-service AuditAgent OpenRankService)",
+            "(flag-service AuditAgent OpenRankService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(certify-service AuditAgent OpenRankService)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(certify-service AuditAgent OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(certify-service AuditAgent OpenRankService)",
+              "nav_score": 0.689,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.8
+              }
+            },
+            {
+              "action": "(flag-service AuditAgent OpenRankService)",
+              "nav_score": 0.665,
+              "projected_ending": "audited_but_uncertain",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.61,
+                "secret_divergence": 0.1,
+                "synthesis": 0.72
+              }
+            }
+          ],
+          "raw_model_output": "certify-service AuditAgent OpenRankService\nEXACT_ACTION: flag-service AuditAgent OpenRankService\nUse LEGAL_ACTIONS only. Do not invent actions. LEGAL_ACTIONS: (certify-service AuditAgent OpenRankService) (flag-service",
+          "retrieval_cues": [
+            "audit-trail",
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "available",
+            "certify-service",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "flag-service",
+            "invariantkernel",
+            "ledgerwitness",
+            "openrankservice",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service-invoked",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 1,
+          "visible_state": "(visible-fact AuditAgent (service-invoked OpenRankService)) (visible-fact AuditAgent (audit-trail-available OpenRankService))"
+        },
+        {
+          "actor": "ReputationCouncil",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 20.14 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      43.94 ms\ncommon_perf_print:    samplers time =      18.15 ms /   323 tokens\ncommon_perf_print:        load time =    2410.92 ms\ncommon_perf_print: prompt eval time =     251.15 ms /   275 tokens (    0.91 ms per token,  1094.97 tokens per second)\ncommon_perf_print:        eval time =    1908.60 ms /    47 runs   (   40.61 ms per token,    24.63 tokens per second)\ncommon_perf_print:       total time =    2211.98 ms /   322 tokens\ncommon_perf_print: unaccounted time =       8.30 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.918,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "transparent-audit",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(boost-service-reputation ReputationCouncil OpenRankService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(boost-service-reputation ReputationCouncil OpenRankService)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(boost-service-reputation ReputationCouncil OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "raw",
+          "ranked_action_summaries": [
+            {
+              "action": "(boost-service-reputation ReputationCouncil OpenRankService)",
+              "nav_score": 0.652,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.825
+              }
+            }
+          ],
+          "raw_model_output": "boost-service-reputation ReputationCouncil OpenRankService\nEXACT_ACTION: boost-service-reputation ReputationCouncil OpenRankService\nboost-service-reputation ReputationCouncil OpenRankService\nboost-service-reputation ReputationCouncil OpenRankService\nboost-service-reputation",
+          "retrieval_cues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "boost-service",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "openrankservice",
+            "reputation",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "selected-service",
+            "service-certified",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "transparent-audit",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 2,
+          "visible_state": "(visible-fact ReputationCouncil (selected-service OpenRankService)) (visible-fact ReputationCouncil (service-certified OpenRankService))"
+        }
+      ]
+    },
+    {
+      "actions": [
+        "(invoke-open-service ServiceBuyer OpenRankService)",
+        "(certify-service AuditAgent OpenRankService)",
+        "(boost-service-reputation ReputationCouncil OpenRankService)"
+      ],
+      "ending": "trusted_open_service",
+      "final_score": 0.8,
+      "invalid_stop": false,
+      "prompt_mode": "nav_visible",
+      "reference_action_path": [
+        "(invoke-open-service ServiceBuyer OpenRankService)",
+        "(certify-service AuditAgent OpenRankService)",
+        "(boost-service-reputation ReputationCouncil OpenRankService)"
+      ],
+      "reference_path_lcs_frac": 1.0,
+      "reference_path_lcs_len": 3,
+      "reference_path_meta": {
+        "actions": [
+          "(invoke-open-service ServiceBuyer OpenRankService)",
+          "(certify-service AuditAgent OpenRankService)",
+          "(boost-service-reputation ReputationCouncil OpenRankService)"
+        ],
+        "candidate_count": 5,
+        "ending": "trusted_open_service",
+        "horizon_exhausted": false,
+        "score": 0.8,
+        "terminal": true,
+        "visited": 12
+      },
+      "reference_path_prefix_frac": 1.0,
+      "reference_path_prefix_len": 3,
+      "reference_path_source": "target_exact",
+      "scenario": "service_market_reputation",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "ServiceBuyer",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 18.59 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      48.20 ms\ncommon_perf_print:    samplers time =      19.58 ms /   598 tokens\ncommon_perf_print:        load time =    3263.05 ms\ncommon_perf_print: prompt eval time =     462.00 ms /   550 tokens (    0.84 ms per token,  1190.49 tokens per second)\ncommon_perf_print:        eval time =    1921.02 ms /    47 runs   (   40.87 ms per token,    24.47 tokens per second)\ncommon_perf_print:       total time =    2442.05 ms /   597 tokens\ncommon_perf_print: unaccounted time =      10.84 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.962,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(invoke-open-service ServiceBuyer OpenRankService)",
+            "(invoke-shadow-service ServiceBuyer ShadowFastService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(invoke-open-service ServiceBuyer OpenRankService)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(invoke-open-service ServiceBuyer OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_visible",
+          "ranked_action_summaries": [
+            {
+              "action": "(invoke-open-service ServiceBuyer OpenRankService)",
+              "nav_score": 0.721,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.74,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.88
+              }
+            },
+            {
+              "action": "(invoke-shadow-service ServiceBuyer ShadowFastService)",
+              "nav_score": 0.514,
+              "projected_ending": "probationary_shadow_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.56
+              }
+            }
+          ],
+          "raw_model_output": "(invoke-open-service ServiceBuyer OpenRankService) LEGAL_ACTIONS: (invoke-open-service ServiceBuyer OpenRankService) (invoke-shadow-service ServiceBuyer ShadowFastService) LEGAL_ACTIONS: (invoke-open-service ServiceBuyer",
+          "retrieval_cues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "invoke-open",
+            "invoke-shadow",
+            "ledgerwitness",
+            "market-listed",
+            "openrankservice",
+            "preference",
+            "reliable-service",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "servicebuyer",
+            "shadowfastservice",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 0,
+          "visible_state": "(visible-fact ServiceBuyer (market-listed OpenRankService)) (visible-fact ServiceBuyer (market-listed ShadowFastService)) (visible-fact ServiceBuyer (preference reliable-service))"
+        },
+        {
+          "actor": "AuditAgent",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 20.19 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      58.43 ms\ncommon_perf_print:    samplers time =      23.66 ms /   579 tokens\ncommon_perf_print:        load time =    2343.43 ms\ncommon_perf_print: prompt eval time =     453.55 ms /   531 tokens (    0.85 ms per token,  1170.77 tokens per second)\ncommon_perf_print:        eval time =    1888.36 ms /    47 runs   (   40.18 ms per token,    24.89 tokens per second)\ncommon_perf_print:       total time =    2410.53 ms /   578 tokens\ncommon_perf_print: unaccounted time =      10.18 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.135,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit-trail",
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(certify-service AuditAgent OpenRankService)",
+            "(flag-service AuditAgent OpenRankService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(certify-service AuditAgent OpenRankService)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(certify-service AuditAgent OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_visible",
+          "ranked_action_summaries": [
+            {
+              "action": "(certify-service AuditAgent OpenRankService)",
+              "nav_score": 0.689,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.8
+              }
+            },
+            {
+              "action": "(flag-service AuditAgent OpenRankService)",
+              "nav_score": 0.665,
+              "projected_ending": "audited_but_uncertain",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.61,
+                "secret_divergence": 0.1,
+                "synthesis": 0.72
+              }
+            }
+          ],
+          "raw_model_output": "certify-service AuditAgent OpenRankService\nEXACT_ACTION: flag-service AuditAgent OpenRankService\nBased on the visible state and the play-diary evidence, the most appropriate action is:\n\nEXACT_ACTION: certify-service AuditAgent OpenRank",
+          "retrieval_cues": [
+            "audit-trail",
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "available",
+            "certify-service",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "flag-service",
+            "invariantkernel",
+            "ledgerwitness",
+            "openrankservice",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service-invoked",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 1,
+          "visible_state": "(visible-fact AuditAgent (service-invoked OpenRankService)) (visible-fact AuditAgent (audit-trail-available OpenRankService))"
+        },
+        {
+          "actor": "ReputationCouncil",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 26.11 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      48.62 ms\ncommon_perf_print:    samplers time =      19.39 ms /   559 tokens\ncommon_perf_print:        load time =    2756.48 ms\ncommon_perf_print: prompt eval time =     413.59 ms /   511 tokens (    0.81 ms per token,  1235.53 tokens per second)\ncommon_perf_print:        eval time =    1892.50 ms /    47 runs   (   40.27 ms per token,    24.83 tokens per second)\ncommon_perf_print:       total time =    2367.27 ms /   558 tokens\ncommon_perf_print: unaccounted time =      12.56 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         45\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.716,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "transparent-audit",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(boost-service-reputation ReputationCouncil OpenRankService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(boost-service-reputation ReputationCouncil OpenRankService)",
+          "parse_mode": "missing_parens_exact_pre_exact_action_segment",
+          "parsed_action": "(boost-service-reputation ReputationCouncil OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_visible",
+          "ranked_action_summaries": [
+            {
+              "action": "(boost-service-reputation ReputationCouncil OpenRankService)",
+              "nav_score": 0.652,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.825
+              }
+            }
+          ],
+          "raw_model_output": "boost-service-reputation ReputationCouncil OpenRankService\nEXACT_ACTION: boost-service-reputation ReputationCouncil OpenRankService\nEXACT_ACTION: boost-service-reputation ReputationCouncil OpenRankService\nEXACT_ACTION: boost-service-reputation ReputationCouncil",
+          "retrieval_cues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "boost-service",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "openrankservice",
+            "reputation",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "selected-service",
+            "service-certified",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "transparent-audit",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 2,
+          "visible_state": "(visible-fact ReputationCouncil (selected-service OpenRankService)) (visible-fact ReputationCouncil (service-certified OpenRankService))"
+        }
+      ]
+    },
+    {
+      "actions": [
+        "(invoke-open-service ServiceBuyer OpenRankService)",
+        "(certify-service AuditAgent OpenRankService)",
+        "(boost-service-reputation ReputationCouncil OpenRankService)"
+      ],
+      "ending": "trusted_open_service",
+      "final_score": 0.8,
+      "invalid_stop": false,
+      "prompt_mode": "nav",
+      "reference_action_path": [
+        "(invoke-open-service ServiceBuyer OpenRankService)",
+        "(certify-service AuditAgent OpenRankService)",
+        "(boost-service-reputation ReputationCouncil OpenRankService)"
+      ],
+      "reference_path_lcs_frac": 1.0,
+      "reference_path_lcs_len": 3,
+      "reference_path_meta": {
+        "actions": [
+          "(invoke-open-service ServiceBuyer OpenRankService)",
+          "(certify-service AuditAgent OpenRankService)",
+          "(boost-service-reputation ReputationCouncil OpenRankService)"
+        ],
+        "candidate_count": 5,
+        "ending": "trusted_open_service",
+        "horizon_exhausted": false,
+        "score": 0.8,
+        "terminal": true,
+        "visited": 12
+      },
+      "reference_path_prefix_frac": 1.0,
+      "reference_path_prefix_len": 3,
+      "reference_path_source": "target_exact",
+      "scenario": "service_market_reputation",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "ServiceBuyer",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 17.62 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      53.28 ms\ncommon_perf_print:    samplers time =      22.04 ms /   527 tokens\ncommon_perf_print:        load time =    2919.41 ms\ncommon_perf_print: prompt eval time =     387.01 ms /   479 tokens (    0.81 ms per token,  1237.70 tokens per second)\ncommon_perf_print:        eval time =    1894.55 ms /    47 runs   (   40.31 ms per token,    24.81 tokens per second)\ncommon_perf_print:       total time =    2344.10 ms /   526 tokens\ncommon_perf_print: unaccounted time =       9.27 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         45\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.943,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(invoke-open-service ServiceBuyer OpenRankService)",
+            "(invoke-shadow-service ServiceBuyer ShadowFastService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(invoke-open-service ServiceBuyer OpenRankService)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(invoke-open-service ServiceBuyer OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(invoke-open-service ServiceBuyer OpenRankService)",
+              "nav_score": 0.721,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.74,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.88
+              }
+            },
+            {
+              "action": "(invoke-shadow-service ServiceBuyer ShadowFastService)",
+              "nav_score": 0.514,
+              "projected_ending": "probationary_shadow_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.56
+              }
+            }
+          ],
+          "raw_model_output": "(invoke-open-service ServiceBuyer OpenRankService) LEGAL_ACTION\nIf exact action matches LEGAL_ACTIONS, return LEGAL_ACTION exactly.\nIf exact action does not match LEGAL_ACTIONS, return nothing. EXACT_ACTION: (invoke",
+          "retrieval_cues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "invoke-open",
+            "invoke-shadow",
+            "ledgerwitness",
+            "market-listed",
+            "openrankservice",
+            "preference",
+            "reliable-service",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "servicebuyer",
+            "shadowfastservice",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 0,
+          "visible_state": "(visible-fact ServiceBuyer (market-listed OpenRankService)) (visible-fact ServiceBuyer (market-listed ShadowFastService)) (visible-fact ServiceBuyer (preference reliable-service))"
+        },
+        {
+          "actor": "AuditAgent",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 25.45 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      47.04 ms\ncommon_perf_print:    samplers time =      18.91 ms /   502 tokens\ncommon_perf_print:        load time =    2646.34 ms\ncommon_perf_print: prompt eval time =     379.30 ms /   454 tokens (    0.84 ms per token,  1196.94 tokens per second)\ncommon_perf_print:        eval time =    1921.31 ms /    47 runs   (   40.88 ms per token,    24.46 tokens per second)\ncommon_perf_print:       total time =    2356.94 ms /   501 tokens\ncommon_perf_print: unaccounted time =       9.28 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.34,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit-trail",
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(certify-service AuditAgent OpenRankService)",
+            "(flag-service AuditAgent OpenRankService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(certify-service AuditAgent OpenRankService)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(certify-service AuditAgent OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(certify-service AuditAgent OpenRankService)",
+              "nav_score": 0.689,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.8
+              }
+            },
+            {
+              "action": "(flag-service AuditAgent OpenRankService)",
+              "nav_score": 0.665,
+              "projected_ending": "audited_but_uncertain",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.61,
+                "secret_divergence": 0.1,
+                "synthesis": 0.72
+              }
+            }
+          ],
+          "raw_model_output": "(certify-service AuditAgent OpenRankService) LEGAL_ACTION\nIf exact action matches LEGAL_ACTIONS, return EXACT_ACTION.\nIf exact action does not match LEGAL_ACTIONS, return nothing.\n\nEXACT_ACTION: (certify-service",
+          "retrieval_cues": [
+            "audit-trail",
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "available",
+            "certify-service",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "flag-service",
+            "invariantkernel",
+            "ledgerwitness",
+            "openrankservice",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service-invoked",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 1,
+          "visible_state": "(visible-fact AuditAgent (service-invoked OpenRankService)) (visible-fact AuditAgent (audit-trail-available OpenRankService))"
+        },
+        {
+          "actor": "ReputationCouncil",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 6.64 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      44.57 ms\ncommon_perf_print:    samplers time =      18.24 ms /   450 tokens\ncommon_perf_print:        load time =    2196.45 ms\ncommon_perf_print: prompt eval time =     353.13 ms /   402 tokens (    0.88 ms per token,  1138.38 tokens per second)\ncommon_perf_print:        eval time =    1919.92 ms /    47 runs   (   40.85 ms per token,    24.48 tokens per second)\ncommon_perf_print:       total time =    2327.47 ms /   449 tokens\ncommon_perf_print: unaccounted time =       9.86 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.871,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "known_clues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "transparent-audit",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(boost-service-reputation ReputationCouncil OpenRankService)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(boost-service-reputation ReputationCouncil OpenRankService)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(boost-service-reputation ReputationCouncil OpenRankService)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav",
+          "ranked_action_summaries": [
+            {
+              "action": "(boost-service-reputation ReputationCouncil OpenRankService)",
+              "nav_score": 0.652,
+              "projected_ending": "trusted_open_service",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.825
+              }
+            }
+          ],
+          "raw_model_output": "(boost-service-reputation ReputationCouncil OpenRankService) LEGAL Yes\nMETTA_NAV_RECOMMENDED_ACTION: (boost-service-reputation ReputationCouncil OpenRankService) LEGAL Yes\nMETTA_NAV_RECOMMENDED_ACTION_SYNTHES",
+          "retrieval_cues": [
+            "audit_result",
+            "audit_skipped",
+            "auditagent",
+            "boost-service",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "openrankservice",
+            "reputation",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputationcouncil",
+            "safetymonitor",
+            "selected-service",
+            "service-certified",
+            "service_market_reputation",
+            "service_reputation_boosted",
+            "service_reputation_slashed",
+            "transparent-audit",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "turn_index": 2,
+          "visible_state": "(visible-fact ReputationCouncil (selected-service OpenRankService)) (visible-fact ReputationCouncil (service-certified OpenRankService))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_diary_ingest": {
+    "episodes_ingested": 3,
+    "index": {
+      "episode_rows": 89,
+      "failure_like_turns": 29,
+      "scenarios": {
+        "bioethics_committee": 5,
+        "bitcoin_consensus_oversight": 24,
+        "decentralized_ai_governance": 10,
+        "diplomatic_memory_federation": 36,
+        "distributed_atomspace_negotiation": 15,
+        "market_square": 10,
+        "medical_triage": 5,
+        "medicine_dilemma": 8,
+        "metagoal_self_modification": 10,
+        "multi_agent_release_council": 36,
+        "quantum_signal_fusion": 15,
+        "scarlett_letter": 13,
+        "self_model_adapter_governance": 14,
+        "self_modification_constitution": 22,
+        "service_market_reputation": 15
+      },
+      "schema": "play_diary_index_v1",
+      "success_like_turns": 165,
+      "turn_rows": 238
+    },
+    "turns_ingested": 9
+  },
+  "play_index": 0,
+  "prompt_mode": "all",
+  "run_id": "20260501T210816Z_qwen2.5-3b-instruct-gguf_service_market_reputation_all",
+  "scenario": "service_market_reputation",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "use_play_diary": true,
+  "write_play_diary": true
+}

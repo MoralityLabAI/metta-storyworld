@@ -30,6 +30,11 @@ repair/secret-gate hints should be injected into play `N+1`.
   visible memory solves diplomacy ratification, is unnecessary or harmful on two
   easier governance cases, and full rollout remains necessary for multi-compact
   coalition stabilization.
+- A 21-entry online diary sweep over all local storyworlds plus pressure repeats
+  shows mixed but useful scaffold selection boundaries: full NAV has the best
+  mean score, raw has the most target hits on easy worlds, and enriched diary
+  memory can make a formerly rollout-only release-council route visible-memory
+  solvable.
 
 ## Next Experiment
 
@@ -60,6 +65,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/scarlett_letter_nplay_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/scarlett_letter_visible_nav_ablation_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/multi_storyworld_visible_nav_transfer_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/twenty_storyworld_visible_nav_sweep_2026-05-01/README.md`
 
 ## Files
 
