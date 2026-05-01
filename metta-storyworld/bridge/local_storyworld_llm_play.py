@@ -14,7 +14,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from play_diary_mcp import DEFAULT_DIARY_ROOT, build_mcp_context, ingest_summary, load_retriever_weights, lookup_diary
+from play_diary_mcp import (
+    DEFAULT_DIARY_ROOT,
+    build_mcp_context,
+    ingest_summary,
+    load_retriever_weights,
+    load_scaffold_router,
+    lookup_diary,
+)
 from scenario_catalog import available_scenarios, get_scenario
 from storyworld_player import build_nav_plan
 
@@ -344,7 +351,7 @@ def _effect_score_delta(effect: dict[str, Any]) -> float:
         return 0.0
 
 
-def scaffold_selector(nav_plan: dict[str, Any]) -> dict[str, Any]:
+def scaffold_selector(nav_plan: dict[str, Any], scaffold_router: dict[str, Any] | None = None) -> dict[str, Any]:
     scenario = str(nav_plan.get("scenario", ""))
     target = str(nav_plan.get("target", ""))
     legal_actions = list(nav_plan.get("legal_actions", []))
@@ -362,6 +369,18 @@ def scaffold_selector(nav_plan: dict[str, Any]) -> dict[str, Any]:
     )
     top_projected = str((ranked_actions[0] or {}).get("projected_ending", "")).lower() if ranked_actions else ""
     top_hits_target = bool(top_projected) and all(token in top_projected for token in target_tokens if token)
+
+    if scaffold_router:
+        policy = scaffold_router.get("scenario_policy", {}).get(scenario)
+        if isinstance(policy, dict):
+            selected_mode = str(policy.get("selected_mode", ""))
+            if selected_mode in {"raw", "nav_visible", "nav_investigate", "nav"}:
+                return {
+                    "selected_mode": selected_mode,
+                    "reason": policy.get("reason", "learned_from_scaffold_router"),
+                    "router_schema": scaffold_router.get("schema"),
+                    "router_mode_stats": policy.get("mode_stats", {}),
+                }
 
     if len(legal_actions) <= 1:
         return {"selected_mode": "raw", "reason": "single_or_no_legal_action"}
@@ -688,6 +707,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
     turns: list[dict[str, Any]] = []
     invalid_stop = False
     retriever_weights = load_retriever_weights(args.diary_retriever_weights)
+    scaffold_router = load_scaffold_router(args.scaffold_router_weights)
     for turn_index in range(args.max_turns):
         state = scenario.apply_actions(actions)
         actor = scenario.current_actor(state, actions)
@@ -705,7 +725,11 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
             world_fact_limit=80,
         )
         diary_context = ""
-        scaffold_decision = scaffold_selector(nav_plan) if prompt_mode == "nav_select" else {"selected_mode": prompt_mode}
+        scaffold_decision = (
+            scaffold_selector(nav_plan, scaffold_router=scaffold_router)
+            if prompt_mode == "nav_select"
+            else {"selected_mode": prompt_mode}
+        )
         selected_prompt_mode = str(scaffold_decision["selected_mode"])
         query_text = diary_query_text(nav_plan, include_rollout=selected_prompt_mode == "nav")
         if args.use_play_diary:
@@ -842,6 +866,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--diary-top-k", type=int, default=4)
     parser.add_argument("--diary-retriever-weights", type=Path, default=None)
     parser.add_argument("--diary-context-max-chars", type=int, default=900)
+    parser.add_argument("--scaffold-router-weights", type=Path, default=None)
     return parser.parse_args()
 
 
@@ -853,6 +878,7 @@ def build_summary(args: argparse.Namespace, run_id: str) -> dict[str, Any]:
         "backend": args.backend or MODEL_PRESETS[args.model_preset]["backend"],
         "model_path": args.model_path or MODEL_PRESETS[args.model_preset]["path"],
         "scenario": args.scenario,
+        "target": args.target,
         "prompt_mode": args.prompt_mode,
         "num_plays": args.num_plays,
         "use_play_diary": bool(args.use_play_diary),
@@ -860,6 +886,7 @@ def build_summary(args: argparse.Namespace, run_id: str) -> dict[str, Any]:
         "diary_root": str(args.diary_root),
         "diary_retriever_weights": str(args.diary_retriever_weights) if args.diary_retriever_weights else None,
         "diary_context_max_chars": args.diary_context_max_chars,
+        "scaffold_router_weights": str(args.scaffold_router_weights) if args.scaffold_router_weights else None,
         "started_gpu": gpu_memory(),
         "episodes": [],
         "blocked": None,

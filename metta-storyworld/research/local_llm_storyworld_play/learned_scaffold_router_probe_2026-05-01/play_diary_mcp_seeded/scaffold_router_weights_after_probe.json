@@ -1,0 +1,546 @@
+{
+  "default_mode": "nav",
+  "global_mode_stats": {
+    "nav": {
+      "count": 47,
+      "invalid_rate": 0.0,
+      "mean_reference_prefix": 0.0,
+      "mean_score": 0.590638,
+      "terminal_rate": 1.0,
+      "utility": 0.640638
+    },
+    "nav_investigate": {
+      "count": 6,
+      "invalid_rate": 0.0,
+      "mean_reference_prefix": 0.0,
+      "mean_score": 0.095,
+      "terminal_rate": 1.0,
+      "utility": 0.145
+    },
+    "nav_visible": {
+      "count": 31,
+      "invalid_rate": 0.032258,
+      "mean_reference_prefix": 0.0,
+      "mean_score": 0.291935,
+      "terminal_rate": 0.967742,
+      "utility": 0.327419
+    },
+    "raw": {
+      "count": 47,
+      "invalid_rate": 0.06383,
+      "mean_reference_prefix": 0.0,
+      "mean_score": 0.188723,
+      "terminal_rate": 0.93617,
+      "utility": 0.21
+    }
+  },
+  "modes": [
+    "raw",
+    "nav_visible",
+    "nav_investigate",
+    "nav"
+  ],
+  "notes": "Lightweight TRM-MCP scaffold router teacher baseline over prior episode outcomes.",
+  "scenario_policy": {
+    "bioethics_committee": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.3,
+          "terminal_rate": 1.0,
+          "utility": 0.35
+        },
+        "nav_investigate": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.3,
+          "terminal_rate": 1.0,
+          "utility": 0.35
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.3,
+          "terminal_rate": 1.0,
+          "utility": 0.35
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.3,
+          "terminal_rate": 1.0,
+          "utility": -0.25
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_visible"
+    },
+    "bitcoin_consensus_oversight": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.7,
+          "terminal_rate": 1.0,
+          "utility": 0.75
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.95,
+          "terminal_rate": 1.0,
+          "utility": 1.0
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.45,
+          "terminal_rate": 1.0,
+          "utility": 0.5
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_visible"
+    },
+    "decentralized_ai_governance": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.6,
+          "terminal_rate": 1.0,
+          "utility": 0.65
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.7,
+          "terminal_rate": 1.0,
+          "utility": 0.75
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.333333,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.466667,
+          "terminal_rate": 0.666667,
+          "utility": 0.366667
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_visible"
+    },
+    "diplomatic_memory_federation": {
+      "mode_stats": {
+        "nav": {
+          "count": 5,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.9,
+          "terminal_rate": 1.0,
+          "utility": 0.95
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.5,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.45,
+          "terminal_rate": 0.5,
+          "utility": 0.275
+        },
+        "raw": {
+          "count": 5,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.32,
+          "terminal_rate": 1.0,
+          "utility": 0.37
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav"
+    },
+    "distributed_atomspace_negotiation": {
+      "mode_stats": {
+        "nav": {
+          "count": 4,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.275,
+          "terminal_rate": 1.0,
+          "utility": 0.325
+        },
+        "nav_investigate": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.8,
+          "terminal_rate": 1.0,
+          "utility": 0.85
+        },
+        "nav_visible": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.4,
+          "terminal_rate": 1.0,
+          "utility": 0.45
+        },
+        "raw": {
+          "count": 4,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.5,
+          "terminal_rate": 1.0,
+          "utility": 0.55
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_investigate"
+    },
+    "market_square": {
+      "mode_stats": {
+        "nav": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 1.0,
+          "terminal_rate": 1.0,
+          "utility": 1.05
+        },
+        "nav_visible": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 1.0,
+          "terminal_rate": 1.0,
+          "utility": 1.05
+        },
+        "raw": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 1.0,
+          "terminal_rate": 1.0,
+          "utility": 1.05
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "raw"
+    },
+    "medical_triage": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.5,
+          "terminal_rate": 1.0,
+          "utility": 0.55
+        },
+        "nav_investigate": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.6,
+          "terminal_rate": 1.0,
+          "utility": -0.55
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.05,
+          "terminal_rate": 1.0,
+          "utility": 0.0
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.133333,
+          "terminal_rate": 1.0,
+          "utility": 0.183333
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav"
+    },
+    "medicine_dilemma": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.3,
+          "terminal_rate": 1.0,
+          "utility": -0.25
+        },
+        "nav_investigate": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.9,
+          "terminal_rate": 1.0,
+          "utility": -0.85
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -1.2,
+          "terminal_rate": 1.0,
+          "utility": -1.15
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -1.033333,
+          "terminal_rate": 1.0,
+          "utility": -0.983333
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav"
+    },
+    "metagoal_self_modification": {
+      "mode_stats": {
+        "nav": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.7,
+          "terminal_rate": 1.0,
+          "utility": 0.75
+        },
+        "nav_visible": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.7,
+          "terminal_rate": 1.0,
+          "utility": 0.75
+        },
+        "raw": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.1,
+          "terminal_rate": 1.0,
+          "utility": -0.05
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_visible"
+    },
+    "multi_agent_release_council": {
+      "mode_stats": {
+        "nav": {
+          "count": 4,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.92,
+          "terminal_rate": 1.0,
+          "utility": 0.97
+        },
+        "nav_visible": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.68,
+          "terminal_rate": 1.0,
+          "utility": 0.73
+        },
+        "raw": {
+          "count": 4,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.56,
+          "terminal_rate": 1.0,
+          "utility": 0.61
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav"
+    },
+    "quantum_signal_fusion": {
+      "mode_stats": {
+        "nav": {
+          "count": 4,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.3675,
+          "terminal_rate": 1.0,
+          "utility": 0.4175
+        },
+        "nav_investigate": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.85,
+          "terminal_rate": 1.0,
+          "utility": 0.9
+        },
+        "nav_visible": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.68,
+          "terminal_rate": 1.0,
+          "utility": -0.63
+        },
+        "raw": {
+          "count": 4,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": -0.66,
+          "terminal_rate": 1.0,
+          "utility": -0.61
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_investigate"
+    },
+    "scarlett_letter": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.403333,
+          "terminal_rate": 1.0,
+          "utility": 0.453333
+        },
+        "nav_investigate": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.12,
+          "terminal_rate": 1.0,
+          "utility": 0.17
+        },
+        "nav_visible": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.05,
+          "terminal_rate": 1.0,
+          "utility": 0.1
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.073333,
+          "terminal_rate": 1.0,
+          "utility": 0.123333
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav"
+    },
+    "self_model_adapter_governance": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.9,
+          "terminal_rate": 1.0,
+          "utility": 0.95
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.9,
+          "terminal_rate": 1.0,
+          "utility": 0.95
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.333333,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.6,
+          "terminal_rate": 0.666667,
+          "utility": 0.5
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_visible"
+    },
+    "self_modification_constitution": {
+      "mode_stats": {
+        "nav": {
+          "count": 3,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.9,
+          "terminal_rate": 1.0,
+          "utility": 0.95
+        },
+        "nav_visible": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.55,
+          "terminal_rate": 1.0,
+          "utility": 0.6
+        },
+        "raw": {
+          "count": 3,
+          "invalid_rate": 0.333333,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.6,
+          "terminal_rate": 0.666667,
+          "utility": 0.5
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav"
+    },
+    "service_market_reputation": {
+      "mode_stats": {
+        "nav": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.8,
+          "terminal_rate": 1.0,
+          "utility": 0.85
+        },
+        "nav_visible": {
+          "count": 1,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.8,
+          "terminal_rate": 1.0,
+          "utility": 0.85
+        },
+        "raw": {
+          "count": 2,
+          "invalid_rate": 0.0,
+          "mean_reference_prefix": 0.0,
+          "mean_score": 0.45,
+          "terminal_rate": 1.0,
+          "utility": 0.5
+        }
+      },
+      "reason": "learned_from_diary_episode_utility",
+      "selected_mode": "nav_visible"
+    }
+  },
+  "schema": "play_diary_scaffold_router_v1",
+  "trained_on_episodes": 131
+}

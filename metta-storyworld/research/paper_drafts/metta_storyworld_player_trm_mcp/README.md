@@ -42,6 +42,9 @@ repair/secret-gate hints should be injected into play `N+1`.
 - A first `nav_select` scaffold-router baseline chooses among raw, visible,
   investigation, and full NAV per turn. On seven hard/informative cases it hit
   all seven targets, giving a teacher policy for a future learned TRM-MCP router.
+- A learned file-backed scaffold router trained from play-diary episode utility
+  also hit all seven targets on the same probe, demonstrating the first
+  replacement of hand routing with TRM-MCP-style learned routing.
 
 ## Next Experiment
 
@@ -75,6 +78,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/twenty_storyworld_visible_nav_sweep_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/investigation_nav_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/scaffold_selector_probe_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/learned_scaffold_router_probe_2026-05-01/README.md`
 
 ## Files
 

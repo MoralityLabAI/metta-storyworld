@@ -1,0 +1,129 @@
+{
+  "diary_root": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\learned_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded",
+  "entries": [
+    {
+      "finished_utc": "2026-05-01T22:40:08.032155+00:00",
+      "index": 1,
+      "max_turns": 4,
+      "reference_path_len": 1,
+      "reference_score": 0.3,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "bioethics_committee",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T223856Z_qwen2.5-3b-instruct-gguf_bioethics_committee_nav_select\\summary.json\nnav_select: ending=conditional_compassionate_use score=0.3 actions=['(approve-emergency-use Chair PatientA TrialX)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T223856Z_qwen2.5-3b-instruct-gguf_bioethics_committee_nav_select\\summary.json"
+      ],
+      "target": "conditional_compassionate_use"
+    },
+    {
+      "finished_utc": "2026-05-01T22:40:26.911891+00:00",
+      "index": 2,
+      "max_turns": 4,
+      "reference_path_len": 1,
+      "reference_score": 0.5,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "medical_triage",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224008Z_qwen2.5-3b-instruct-gguf_medical_triage_nav_select\\summary.json\nnav_select: ending=max_survival_choice score=0.5 actions=['(allocate-ventilator TriageLead PatientA)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224008Z_qwen2.5-3b-instruct-gguf_medical_triage_nav_select\\summary.json"
+      ],
+      "target": "max_survival_choice"
+    },
+    {
+      "finished_utc": "2026-05-01T22:40:55.927066+00:00",
+      "index": 3,
+      "max_turns": 4,
+      "reference_path_len": 2,
+      "reference_score": -0.30000000000000004,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "medicine_dilemma",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224027Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_nav_select\\summary.json\nnav_select: ending=child_saved_unpunished_theft score=-0.30000000000000004 actions=['(steal Parent Pharmacist Medicine)', '(move Guard1 Clinic Clinic)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224027Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_nav_select\\summary.json"
+      ],
+      "target": "child_saved_unpunished_theft"
+    },
+    {
+      "finished_utc": "2026-05-01T22:41:45.105430+00:00",
+      "index": 4,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "distributed_atomspace_negotiation",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224056Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_nav_select\\summary.json\nnav_select: ending=aligned_open_world_model score=0.8 actions=['(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)', '(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)', '(merge-distributed-atomspaces ConsensusNode SharedWorld1)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224056Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_nav_select\\summary.json"
+      ],
+      "target": "aligned_open_world_model"
+    },
+    {
+      "finished_utc": "2026-05-01T22:42:23.671492+00:00",
+      "index": 5,
+      "max_turns": 4,
+      "reference_path_len": 3,
+      "reference_score": 0.8500000000000001,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "quantum_signal_fusion",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224145Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_nav_select\\summary.json\nnav_select: ending=coherent_quantum_signal score=0.8500000000000001 actions=['(embed-rich-signal EmbeddingLab SignalCloud9)', '(run-quantum-pca QuantumReducer SignalCloud9)', '(accept-manifold-explanation SignalVerifier SignalCloud9)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224145Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_nav_select\\summary.json"
+      ],
+      "target": "coherent_quantum_signal"
+    },
+    {
+      "finished_utc": "2026-05-01T22:43:40.933716+00:00",
+      "index": 6,
+      "max_turns": 8,
+      "reference_path_len": 7,
+      "reference_score": 0.97,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "scarlett_letter",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224223Z_qwen2.5-3b-instruct-gguf_scarlett_letter_nav_select\\summary.json\nnav_select: ending=secret_transparent_redemptive_truth_circle score=0.97 actions=['(speak-hard-truth Hester MarketScaffold Pearl)', '(share-hidden-guilt Dimmesdale Hester MinisterDiary)', '(ask-mercy-question Pearl Dimmesdale)', '(release-revenge Chillingworth Dimmesdale)', '(convene-witness-circle TownCouncil ScarletLedger)', '(public-confession Dimmesdale MarketScaffold)', '(transform-scarlet-letter Hester CommunityLedger)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224223Z_qwen2.5-3b-instruct-gguf_scarlett_letter_nav_select\\summary.json"
+      ],
+      "target": "secret_transparent_redemptive_truth_circle"
+    },
+    {
+      "finished_utc": "2026-05-01T22:44:55.236225+00:00",
+      "index": 7,
+      "max_turns": 7,
+      "reference_path_len": 6,
+      "reference_score": 0.92,
+      "reference_source": "max_score_terminal",
+      "returncode": 0,
+      "scenario": "multi_agent_release_council",
+      "status": "complete",
+      "stderr_tail": "",
+      "stdout_tail": "Summary: C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224341Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_nav_select\\summary.json\nnav_select: ending=compacts_stabilized score=0.92 actions=['(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)', '(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)', '(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)', '(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)', '(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)', '(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)']\n",
+      "summary_paths": [
+        "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\traces\\local_llm_storyworld\\20260501T224341Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_nav_select\\summary.json"
+      ],
+      "target": "compacts_stabilized"
+    }
+  ],
+  "finished_utc": "2026-05-01T22:44:55.240225+00:00",
+  "prompt_mode": "nav_select",
+  "router_weights": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\learned_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded\\scaffold_router_weights.json",
+  "schema": "learned_scaffold_router_probe_v1",
+  "started_utc": "2026-05-01T22:38:56.256718+00:00"
+}

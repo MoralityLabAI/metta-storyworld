@@ -86,6 +86,8 @@ DEFAULT_RETRIEVER_WEIGHTS = {
     "final_score": 0.25,
 }
 
+SCAFFOLD_MODES = ["raw", "nav_visible", "nav_investigate", "nav"]
+
 
 def ensure_ascii_json(data: Any) -> str:
     return json.dumps(data, ensure_ascii=True, sort_keys=True)
@@ -241,6 +243,7 @@ def flatten_summary(summary: dict[str, Any], source_path: Path | None = None) ->
             "model_preset": summary.get("model_preset"),
             "backend": summary.get("backend"),
             "scenario": scenario,
+            "target": summary.get("target"),
             "prompt_mode": prompt_mode,
             "actions": episode.get("actions", []),
             "ending": episode.get("ending"),
@@ -248,6 +251,13 @@ def flatten_summary(summary: dict[str, Any], source_path: Path | None = None) ->
             "terminal": bool(episode.get("terminal")),
             "invalid_stop": bool(episode.get("invalid_stop")),
             "paired_nav_delta": comparison.get("nav_delta"),
+            "reference_action_path": episode.get("reference_action_path", []),
+            "reference_path_source": episode.get("reference_path_source"),
+            "reference_path_meta": episode.get("reference_path_meta", {}),
+            "reference_path_prefix_len": episode.get("reference_path_prefix_len"),
+            "reference_path_prefix_frac": episode.get("reference_path_prefix_frac"),
+            "reference_path_lcs_len": episode.get("reference_path_lcs_len"),
+            "reference_path_lcs_frac": episode.get("reference_path_lcs_frac"),
         }
         episode_rows.append(episode_row)
 
@@ -563,6 +573,122 @@ def train_retriever_weights(diary_root: Path, out_path: Path) -> dict[str, Any]:
     return {"trained_on_turns": trained_on, "out": str(out_path), "weights": weights}
 
 
+def _mean(values: list[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
+def _episode_prefix(row: dict[str, Any]) -> float:
+    try:
+        return float(row.get("reference_path_prefix_frac", 0.0) or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _mode_priority(mode: str) -> int:
+    priority = {
+        "raw": 4,
+        "nav_visible": 3,
+        "nav_investigate": 2,
+        "nav": 1,
+    }
+    return priority.get(mode, 0)
+
+
+def train_scaffold_router(diary_root: Path, out_path: Path) -> dict[str, Any]:
+    episodes = [
+        row
+        for row in load_jsonl(diary_root / "episodes.jsonl")
+        if str(row.get("prompt_mode")) in SCAFFOLD_MODES
+    ]
+    grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for row in episodes:
+        scenario = str(row.get("scenario", "unknown"))
+        mode = str(row.get("prompt_mode"))
+        grouped.setdefault(scenario, {}).setdefault(mode, []).append(row)
+
+    scenario_policy: dict[str, dict[str, Any]] = {}
+    global_rows: dict[str, list[dict[str, Any]]] = {mode: [] for mode in SCAFFOLD_MODES}
+    for modes in grouped.values():
+        for mode, rows in modes.items():
+            global_rows.setdefault(mode, []).extend(rows)
+
+    def stats_for(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        scores = [float(row.get("final_score", 0.0) or 0.0) for row in rows]
+        prefixes = [_episode_prefix(row) for row in rows]
+        invalid_rate = _mean([1.0 if row.get("invalid_stop") else 0.0 for row in rows])
+        terminal_rate = _mean([1.0 if row.get("terminal") else 0.0 for row in rows])
+        mean_score = _mean(scores)
+        mean_prefix = _mean(prefixes)
+        utility = mean_score + (0.20 * mean_prefix) + (0.05 * terminal_rate) - (0.40 * invalid_rate)
+        return {
+            "count": len(rows),
+            "mean_score": round(mean_score, 6),
+            "mean_reference_prefix": round(mean_prefix, 6),
+            "terminal_rate": round(terminal_rate, 6),
+            "invalid_rate": round(invalid_rate, 6),
+            "utility": round(utility, 6),
+        }
+
+    global_mode_stats = {
+        mode: stats_for(rows)
+        for mode, rows in sorted(global_rows.items())
+        if rows
+    }
+    default_mode = max(
+        global_mode_stats,
+        key=lambda mode: (global_mode_stats[mode]["utility"], _mode_priority(mode)),
+        default="raw",
+    )
+
+    for scenario, modes in sorted(grouped.items()):
+        mode_stats = {mode: stats_for(rows) for mode, rows in sorted(modes.items())}
+        eligible = {
+            mode: stats
+            for mode, stats in mode_stats.items()
+            if int(stats["count"]) >= 1
+        }
+        if not eligible:
+            continue
+        selected = max(
+            eligible,
+            key=lambda mode: (eligible[mode]["utility"], _mode_priority(mode)),
+        )
+        scenario_policy[scenario] = {
+            "selected_mode": selected,
+            "reason": "learned_from_diary_episode_utility",
+            "mode_stats": mode_stats,
+        }
+
+    artifact = {
+        "schema": "play_diary_scaffold_router_v1",
+        "trained_on_episodes": len(episodes),
+        "modes": SCAFFOLD_MODES,
+        "default_mode": default_mode,
+        "global_mode_stats": global_mode_stats,
+        "scenario_policy": scenario_policy,
+        "notes": "Lightweight TRM-MCP scaffold router teacher baseline over prior episode outcomes.",
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(artifact, ensure_ascii=True, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    return {
+        "trained_on_episodes": len(episodes),
+        "out": str(out_path),
+        "default_mode": default_mode,
+        "scenario_policies": len(scenario_policy),
+    }
+
+
+def load_scaffold_router(path: Path | None) -> dict[str, Any]:
+    if path is None:
+        return {}
+    if not path.exists():
+        raise FileNotFoundError(f"Scaffold router weights not found: {path}")
+    artifact = load_json(path)
+    if artifact.get("schema") != "play_diary_scaffold_router_v1":
+        raise ValueError(f"Unsupported scaffold router schema: {artifact.get('schema')}")
+    return artifact
+
+
 def parse_json_list_arg(value: str) -> list[str]:
     try:
         loaded = json.loads(value)
@@ -597,6 +723,9 @@ def parse_args() -> argparse.Namespace:
     train = sub.add_parser("train-retriever")
     train.add_argument("--out", type=Path, required=True)
 
+    train_router = sub.add_parser("train-scaffold-router")
+    train_router.add_argument("--out", type=Path, required=True)
+
     sub.add_parser("stats")
     return parser.parse_args()
 
@@ -624,6 +753,9 @@ def main() -> None:
         return
     if args.command == "train-retriever":
         print(json.dumps(train_retriever_weights(args.diary_root, args.out), ensure_ascii=True, sort_keys=True, indent=2))
+        return
+    if args.command == "train-scaffold-router":
+        print(json.dumps(train_scaffold_router(args.diary_root, args.out), ensure_ascii=True, sort_keys=True, indent=2))
         return
     if args.command == "stats":
         print(json.dumps(rebuild_index(args.diary_root), ensure_ascii=True, sort_keys=True, indent=2))

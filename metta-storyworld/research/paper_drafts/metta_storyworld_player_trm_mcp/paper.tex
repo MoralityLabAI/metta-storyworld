@@ -334,6 +334,19 @@ tokens, legal action forms, immediate feedback deltas, bad terminal-effect
 flags, diary useful-hit features, and prior comparable rows where one scaffold
 beat the others.
 
+\subsection{Learned Router Baseline}
+
+We then replaced the hand-coded selector with a file-backed learned scaffold
+router trained from play-diary episode outcomes. The router estimates utility for
+each scaffold mode within each scenario using mean score, reference-path
+proximity, terminal rate, and invalid-action rate. On the same seven-case probe,
+the learned router also reached all seven target endings. It did not always
+select the cheapest scaffold: for example, it preferred full NAV on medical
+triage and multi-agent release council because prior episode utility favored
+that mode. This is a useful baseline rather than a final result. It shows that
+the scaffold choice itself can be externalized into the MCP/TRM layer, and that
+future routers should add explicit scaffold cost and turn-level features.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
