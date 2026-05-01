@@ -177,6 +177,35 @@ def _token_set(*values: Any) -> set[str]:
     return result
 
 
+def _retrieval_cues(
+    *,
+    scenario_name: str,
+    actor: str | None,
+    visible_state: Any,
+    legal_actions: list[str],
+    known_clues: set[str],
+    limit: int = 48,
+) -> list[str]:
+    cue_terms = _token_set(scenario_name, actor or "", visible_state)
+    for action in legal_actions:
+        cue_terms.update(_tokens(action))
+    cue_terms.update(str(clue).lower() for clue in known_clues)
+    stop_terms = {
+        "action",
+        "actor",
+        "current",
+        "ending",
+        "false",
+        "legal",
+        "none",
+        "scenario",
+        "state",
+        "true",
+        "turn",
+    }
+    return sorted(token for token in cue_terms if len(token) > 2 and token not in stop_terms)[:limit]
+
+
 def _metta_atom(value: Any) -> str:
     atom = re.sub(r"[^A-Za-z0-9_-]+", "-", str(value).strip()).strip("-")
     if not atom:
@@ -601,6 +630,13 @@ def build_nav_plan(
     legal_actions = scenario.legal_actions_for(actor, current_state) if actor else []
     world_facts = collect_world_facts(scenario_name, fact_limit=world_fact_limit)
     known_clues = _visible_clues(visible_state, current_state, scoped_records, world_facts)
+    retrieval_cues = _retrieval_cues(
+        scenario_name=scenario_name,
+        actor=actor,
+        visible_state=visible_state,
+        legal_actions=legal_actions,
+        known_clues=known_clues,
+    )
     baseline = _policy_rollout(scenario, actions, memory, max_depth=max_depth)
     baseline_ending = baseline["state"].get("ending")
 
@@ -691,6 +727,7 @@ def build_nav_plan(
         "ranked_actions": candidates,
         "ending_hypotheses": _ending_hypotheses(candidates),
         "known_clues": sorted(known_clues),
+        "retrieval_cues": retrieval_cues,
         "state_summary": _flatten_state(current_state),
         "source_files": sorted({item["source"] for item in world_facts}),
         "world_facts_sample": world_facts[:40],
@@ -717,6 +754,8 @@ def generate_metta_packet(nav_plan: dict[str, Any]) -> str:
         lines.append(f"(player-legal-action {packet_id} {index} {action})")
     for index, clue in enumerate(nav_plan.get("known_clues", [])[:30], start=1):
         lines.append(f"(player-known-clue {packet_id} {index} {_metta_atom(clue)})")
+    for index, cue in enumerate(nav_plan.get("retrieval_cues", [])[:48], start=1):
+        lines.append(f"(player-retrieval-cue {packet_id} {index} {_metta_atom(cue)})")
     for index, summary in enumerate(nav_plan.get("state_summary", [])[:50], start=1):
         lines.append(f"(player-state-summary {packet_id} {index} {_metta_string(summary)})")
 

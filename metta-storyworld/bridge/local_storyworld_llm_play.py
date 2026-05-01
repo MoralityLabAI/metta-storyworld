@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from play_diary_mcp import DEFAULT_DIARY_ROOT, build_mcp_context, ingest_summary, lookup_diary
+from play_diary_mcp import DEFAULT_DIARY_ROOT, build_mcp_context, ingest_summary, load_retriever_weights, lookup_diary
 from scenario_catalog import available_scenarios, get_scenario
 from storyworld_player import build_nav_plan
 
@@ -113,6 +113,45 @@ def compact_nav_lines(nav_plan: dict[str, Any], *, limit: int = 4) -> list[str]:
             f"clue={signals.get('clue_gain')}"
         )
     return lines
+
+
+def diary_query_text(nav_plan: dict[str, Any]) -> str:
+    ranked = nav_plan.get("ranked_actions", [])[:6]
+    endings = [str(item.get("projected_ending", "")) for item in ranked]
+    ranked_actions = [str(item.get("action", "")) for item in ranked]
+    clues = nav_plan.get("known_clues", [])
+    return " ".join(
+        [
+            str(nav_plan.get("scenario", "")),
+            str(nav_plan.get("current_actor", "")),
+            str(nav_plan.get("visible_state", "")),
+            " ".join(str(item) for item in clues),
+            " ".join(str(item) for item in nav_plan.get("retrieval_cues", [])),
+            " ".join(ranked_actions),
+            " ".join(endings),
+        ]
+    )
+
+
+def compact_ranked_action_summaries(nav_plan: dict[str, Any], *, limit: int = 6) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for item in nav_plan.get("ranked_actions", [])[:limit]:
+        signals = item.get("signals", {})
+        rows.append(
+            {
+                "action": item.get("action"),
+                "nav_score": item.get("nav_score"),
+                "projected_ending": item.get("projected_ending"),
+                "signals": {
+                    "gate_progress": signals.get("gate_progress"),
+                    "clue_gain": signals.get("clue_gain"),
+                    "synthesis": signals.get("synthesis"),
+                    "repairability": signals.get("repairability"),
+                    "secret_divergence": signals.get("secret_divergence"),
+                },
+            }
+        )
+    return rows
 
 
 def build_prompt(nav_plan: dict[str, Any], prompt_mode: str, diary_context: str = "") -> str:
@@ -392,6 +431,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
     actions: list[str] = []
     turns: list[dict[str, Any]] = []
     invalid_stop = False
+    retriever_weights = load_retriever_weights(args.diary_retriever_weights)
     for turn_index in range(args.max_turns):
         state = scenario.apply_actions(actions)
         actor = scenario.current_actor(state, actions)
@@ -409,15 +449,18 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
             world_fact_limit=80,
         )
         diary_context = ""
+        query_text = diary_query_text(nav_plan)
         if args.use_play_diary:
             prior_rows = lookup_diary(
                 Path(args.diary_root),
                 scenario=args.scenario,
                 actor=actor,
                 legal_actions=nav_plan["legal_actions"],
+                query_text=query_text,
                 top_k=args.diary_top_k,
+                retriever_weights=retriever_weights,
             )
-            diary_context = build_mcp_context(prior_rows)
+            diary_context = build_mcp_context(prior_rows, max_chars=args.diary_context_max_chars)
         prompt = build_prompt(nav_plan, prompt_mode, diary_context=diary_context)
         before_gpu = gpu_memory()
         generation = policy.generate(prompt)
@@ -429,6 +472,10 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                 {
                     "turn_index": turn_index,
                     "actor": actor,
+                    "visible_state": nav_plan.get("visible_state"),
+                    "known_clues": nav_plan.get("known_clues", []),
+                    "retrieval_cues": nav_plan.get("retrieval_cues", []),
+                    "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
                     "prompt_mode": prompt_mode,
                     "legal_actions": nav_plan["legal_actions"],
                     "metta_nav_recommended": nav_plan.get("recommended_action"),
@@ -447,8 +494,12 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
         turns.append(
             {
                 "turn_index": turn_index,
-                "actor": actor,
-                "prompt_mode": prompt_mode,
+                    "actor": actor,
+                    "visible_state": nav_plan.get("visible_state"),
+                    "known_clues": nav_plan.get("known_clues", []),
+                    "retrieval_cues": nav_plan.get("retrieval_cues", []),
+                    "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
+                    "prompt_mode": prompt_mode,
                 "legal_actions": nav_plan["legal_actions"],
                 "metta_nav_recommended": nav_plan.get("recommended_action"),
                 "raw_model_output": generation.text,
@@ -514,6 +565,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--write-play-diary", action="store_true")
     parser.add_argument("--diary-root", type=Path, default=DEFAULT_DIARY_ROOT)
     parser.add_argument("--diary-top-k", type=int, default=4)
+    parser.add_argument("--diary-retriever-weights", type=Path, default=None)
+    parser.add_argument("--diary-context-max-chars", type=int, default=900)
     return parser.parse_args()
 
 
@@ -530,6 +583,8 @@ def build_summary(args: argparse.Namespace, run_id: str) -> dict[str, Any]:
         "use_play_diary": bool(args.use_play_diary),
         "write_play_diary": bool(args.write_play_diary),
         "diary_root": str(args.diary_root),
+        "diary_retriever_weights": str(args.diary_retriever_weights) if args.diary_retriever_weights else None,
+        "diary_context_max_chars": args.diary_context_max_chars,
         "started_gpu": gpu_memory(),
         "episodes": [],
         "blocked": None,

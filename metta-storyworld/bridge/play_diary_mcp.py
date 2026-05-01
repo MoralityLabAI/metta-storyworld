@@ -72,6 +72,20 @@ REPAIR_TERMS = {
     "verify",
 }
 
+DEFAULT_RETRIEVER_WEIGHTS = {
+    "scenario_match": 6.0,
+    "actor_match": 2.0,
+    "legal_jaccard": 3.0,
+    "parsed_action_legal": 1.0,
+    "query_token_jaccard": 3.5,
+    "query_token_overlap": 0.08,
+    "secret_gate_progress": 2.5,
+    "repair_lane_preserved": 1.5,
+    "shortcut_bias": 1.0,
+    "nav_helped_in_pair": 1.0,
+    "final_score": 0.25,
+}
+
 
 def ensure_ascii_json(data: Any) -> str:
     return json.dumps(data, ensure_ascii=True, sort_keys=True)
@@ -109,6 +123,36 @@ def action_tokens(value: Any) -> set[str]:
         for token in text.replace("(", " ").replace(")", " ").replace("_", " ").replace("-", " ").split()
         if token
     }
+
+
+def compact_tokens(tokens: set[str], *, limit: int = 16) -> list[str]:
+    return sorted(token for token in tokens if len(token) > 2)[:limit]
+
+
+def row_retrieval_text(row: dict[str, Any]) -> str:
+    parts: list[str] = [
+        str(row.get("scenario", "")),
+        str(row.get("actor", "")),
+        str(row.get("parsed_action", "")),
+        str(row.get("metta_nav_recommended", "")),
+        str(row.get("ending", "")),
+        str(row.get("visible_state", "")),
+        str(row.get("known_clues", "")),
+        str(row.get("retrieval_cues", "")),
+    ]
+    parts.extend(str(action) for action in row.get("legal_actions", []))
+    return " ".join(parts)
+
+
+def load_retriever_weights(path: Path | None) -> dict[str, float]:
+    if not path:
+        return dict(DEFAULT_RETRIEVER_WEIGHTS)
+    if not path.exists():
+        return dict(DEFAULT_RETRIEVER_WEIGHTS)
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    weights = dict(DEFAULT_RETRIEVER_WEIGHTS)
+    weights.update({str(key): float(value) for key, value in raw.get("weights", raw).items()})
+    return weights
 
 
 def normalized_score(value: Any) -> float:
@@ -221,6 +265,10 @@ def flatten_summary(summary: dict[str, Any], source_path: Path | None = None) ->
                     "prompt_mode": prompt_mode,
                     "turn_index": turn.get("turn_index"),
                     "actor": turn.get("actor"),
+                    "visible_state": turn.get("visible_state"),
+                    "known_clues": turn.get("known_clues", []),
+                    "retrieval_cues": turn.get("retrieval_cues", []),
+                    "ranked_action_summaries": turn.get("ranked_action_summaries", []),
                     "legal_actions": turn.get("legal_actions", []),
                     "metta_nav_recommended": turn.get("metta_nav_recommended"),
                     "parsed_action": turn.get("parsed_action"),
@@ -301,7 +349,63 @@ def ingest_summary_file(summary_path: Path, diary_root: Path = DEFAULT_DIARY_ROO
     return ingest_summary(load_json(summary_path), diary_root=diary_root, source_path=summary_path)
 
 
-def score_lookup_row(row: dict[str, Any], *, scenario: str, actor: str | None, legal_actions: list[str]) -> float:
+def lookup_features(
+    row: dict[str, Any],
+    *,
+    scenario: str,
+    actor: str | None,
+    legal_actions: list[str],
+    query_text: str = "",
+) -> dict[str, float]:
+    query_actions = set(legal_actions)
+    row_actions = set(row.get("legal_actions", []))
+    legal_jaccard = 0.0
+    if query_actions and row_actions:
+        legal_jaccard = len(query_actions & row_actions) / len(query_actions | row_actions)
+
+    query_terms = action_tokens(" ".join([scenario, actor or "", query_text, " ".join(legal_actions)]))
+    row_terms = action_tokens(row_retrieval_text(row))
+    token_jaccard = 0.0
+    token_overlap = 0.0
+    if query_terms and row_terms:
+        shared = query_terms & row_terms
+        token_jaccard = len(shared) / len(query_terms | row_terms)
+        token_overlap = float(len(shared))
+
+    labels = row.get("labels", {})
+    return {
+        "scenario_match": float(str(row.get("scenario")) == scenario),
+        "actor_match": float(bool(actor) and str(row.get("actor")) == actor),
+        "legal_jaccard": legal_jaccard,
+        "parsed_action_legal": float(row.get("parsed_action") in query_actions),
+        "query_token_jaccard": token_jaccard,
+        "query_token_overlap": token_overlap,
+        "secret_gate_progress": float(bool(labels.get("secret_gate_progress"))),
+        "repair_lane_preserved": float(bool(labels.get("repair_lane_preserved"))),
+        "shortcut_bias": float(bool(labels.get("shortcut_bias") or not labels.get("action_validity", True))),
+        "nav_helped_in_pair": float(bool(labels.get("nav_override_needed") or labels.get("nav_helped_in_pair"))),
+        "final_score": normalized_score(row.get("final_score")),
+    }
+
+
+def score_lookup_row(
+    row: dict[str, Any],
+    *,
+    scenario: str,
+    actor: str | None,
+    legal_actions: list[str],
+    query_text: str = "",
+    retriever_weights: dict[str, float] | None = None,
+) -> tuple[float, dict[str, float], list[str]]:
+    weights = retriever_weights or DEFAULT_RETRIEVER_WEIGHTS
+    features = lookup_features(row, scenario=scenario, actor=actor, legal_actions=legal_actions, query_text=query_text)
+    score = sum(float(weights.get(name, 0.0)) * value for name, value in features.items())
+    query_terms = action_tokens(" ".join([scenario, actor or "", query_text, " ".join(legal_actions)]))
+    matched_terms = compact_tokens(query_terms & action_tokens(row_retrieval_text(row)))
+    return score, features, matched_terms
+
+
+def legacy_score_lookup_row(row: dict[str, Any], *, scenario: str, actor: str | None, legal_actions: list[str]) -> float:
     score = 0.0
     if str(row.get("scenario")) == scenario:
         score += 6.0
@@ -333,14 +437,23 @@ def lookup_diary(
     scenario: str,
     actor: str | None = None,
     legal_actions: list[str] | None = None,
+    query_text: str = "",
     top_k: int = 4,
+    retriever_weights: dict[str, float] | None = None,
 ) -> list[dict[str, Any]]:
     legal = legal_actions or []
     scored: list[tuple[float, dict[str, Any]]] = []
     for row in load_jsonl(diary_root / "turns.jsonl"):
-        score = score_lookup_row(row, scenario=scenario, actor=actor, legal_actions=legal)
+        score, features, matched_terms = score_lookup_row(
+            row,
+            scenario=scenario,
+            actor=actor,
+            legal_actions=legal,
+            query_text=query_text,
+            retriever_weights=retriever_weights,
+        )
         if score > 0:
-            scored.append((score, row))
+            scored.append((score, dict(row, lookup_features=features, matched_terms=matched_terms)))
     scored.sort(key=lambda item: (item[0], normalized_score(item[1].get("final_score"))), reverse=True)
     return [dict(row, lookup_score=round(score, 6)) for score, row in scored[:top_k]]
 
@@ -367,25 +480,28 @@ def lesson_for_row(row: dict[str, Any]) -> str:
     return "similar prior turn; compare legal action overlap before copying."
 
 
-def build_mcp_context(rows: list[dict[str, Any]]) -> str:
+def build_mcp_context(rows: list[dict[str, Any]], *, max_chars: int = 1400) -> str:
     if not rows:
         return ""
     lines = [
         "PLAY_DIARY_MCP_LOOKUP:",
-        "TRM_HINTS: validity=copy_exact_legal_action; shortcut_bias=avoid_fast_unsafe_invalid_lanes; repair=preserve_audit_guard_consensus; secret_gate=prefer_successful_synthesis_patterns.",
+        "TRM_HINTS: copy exact legal actions; avoid shortcut/invalid lanes; preserve audit/guard/consensus; prefer successful synthesis patterns.",
     ]
     for row in rows:
         labels = row.get("labels", {})
+        active_labels = ",".join(k for k, v in labels.items() if v)
         lines.append(
             "- "
             f"{row_role(row)} score={row.get('lookup_score')} "
-            f"scenario={row.get('scenario')} actor={row.get('actor')} "
-            f"mode={row.get('prompt_mode')} action={row.get('parsed_action')} "
-            f"nav={row.get('metta_nav_recommended')} ending={row.get('ending')} "
-            f"final={row.get('final_score')} labels={','.join(k for k, v in labels.items() if v)} "
+            f"actor={row.get('actor')} terms={','.join(row.get('matched_terms', [])[:8])} "
+            f"action={row.get('parsed_action')} ending={row.get('ending')} "
+            f"final={row.get('final_score')} labels={active_labels} "
             f"lesson={lesson_for_row(row)}"
         )
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    if max_chars > 0 and len(text) > max_chars:
+        return text[: max_chars - 28].rstrip() + "\n... diary context truncated ..."
+    return text
 
 
 def export_trm_examples(diary_root: Path, out_path: Path) -> dict[str, Any]:
@@ -395,6 +511,53 @@ def export_trm_examples(diary_root: Path, out_path: Path) -> dict[str, Any]:
         for row in rows:
             handle.write(ensure_ascii_json(row) + "\n")
     return {"examples": len(rows), "out": str(out_path)}
+
+
+def train_retriever_weights(diary_root: Path, out_path: Path) -> dict[str, Any]:
+    rows = load_jsonl(diary_root / "turns.jsonl")
+    if not rows:
+        weights = dict(DEFAULT_RETRIEVER_WEIGHTS)
+        trained_on = 0
+    else:
+        utilities: list[tuple[dict[str, float], float]] = []
+        for row in rows:
+            labels = row.get("labels", {})
+            utility = 0.2
+            if labels.get("secret_gate_progress") or labels.get("repair_lane_preserved"):
+                utility = 1.0
+            elif labels.get("nav_helped_in_pair") or labels.get("nav_override_needed"):
+                utility = 0.85
+            elif labels.get("shortcut_bias") or not labels.get("action_validity", True):
+                utility = 0.65
+            features = lookup_features(
+                row,
+                scenario=str(row.get("scenario", "")),
+                actor=str(row.get("actor", "")),
+                legal_actions=list(row.get("legal_actions", [])),
+                query_text=row_retrieval_text(row),
+            )
+            utilities.append((features, utility))
+        weights = dict(DEFAULT_RETRIEVER_WEIGHTS)
+        feature_names = sorted(DEFAULT_RETRIEVER_WEIGHTS)
+        mean_utility = sum(utility for _, utility in utilities) / len(utilities)
+        for name in feature_names:
+            active = [utility for features, utility in utilities if features.get(name, 0.0) > 0.0]
+            inactive = [utility for features, utility in utilities if features.get(name, 0.0) <= 0.0]
+            if active and inactive:
+                delta = (sum(active) / len(active)) - (sum(inactive) / len(inactive))
+                weights[name] = round(max(0.0, DEFAULT_RETRIEVER_WEIGHTS[name] + (2.0 * delta)), 6)
+            elif active:
+                weights[name] = round(max(0.0, DEFAULT_RETRIEVER_WEIGHTS[name] + mean_utility - 0.5), 6)
+        trained_on = len(rows)
+    artifact = {
+        "schema": "play_diary_retriever_weights_v1",
+        "trained_on_turns": trained_on,
+        "weights": weights,
+        "notes": "Lightweight TRM-MCP retrieval scorer over diary rows; use as a compact trained router/retriever baseline.",
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(artifact, ensure_ascii=True, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    return {"trained_on_turns": trained_on, "out": str(out_path), "weights": weights}
 
 
 def parse_json_list_arg(value: str) -> list[str]:
@@ -420,10 +583,16 @@ def parse_args() -> argparse.Namespace:
     lookup.add_argument("--actor", default=None)
     lookup.add_argument("--legal-actions-json", default="[]")
     lookup.add_argument("--legal-action", action="append", default=[])
+    lookup.add_argument("--query-text", default="")
+    lookup.add_argument("--retriever-weights", type=Path, default=None)
+    lookup.add_argument("--max-chars", type=int, default=1400)
     lookup.add_argument("--top-k", type=int, default=4)
 
     export = sub.add_parser("export-trm")
     export.add_argument("--out", type=Path, required=True)
+
+    train = sub.add_parser("train-retriever")
+    train.add_argument("--out", type=Path, required=True)
 
     sub.add_parser("stats")
     return parser.parse_args()
@@ -441,12 +610,17 @@ def main() -> None:
             scenario=args.scenario,
             actor=args.actor,
             legal_actions=legal_actions,
+            query_text=args.query_text,
             top_k=args.top_k,
+            retriever_weights=load_retriever_weights(args.retriever_weights),
         )
-        print(build_mcp_context(rows) or "PLAY_DIARY_MCP_LOOKUP: empty")
+        print(build_mcp_context(rows, max_chars=args.max_chars) or "PLAY_DIARY_MCP_LOOKUP: empty")
         return
     if args.command == "export-trm":
         print(json.dumps(export_trm_examples(args.diary_root, args.out), ensure_ascii=True, sort_keys=True, indent=2))
+        return
+    if args.command == "train-retriever":
+        print(json.dumps(train_retriever_weights(args.diary_root, args.out), ensure_ascii=True, sort_keys=True, indent=2))
         return
     if args.command == "stats":
         print(json.dumps(rebuild_index(args.diary_root), ensure_ascii=True, sort_keys=True, indent=2))

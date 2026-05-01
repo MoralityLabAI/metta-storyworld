@@ -1,0 +1,422 @@
+{
+  "agent_flow": [
+    {
+      "agent": "cartographer",
+      "output": {
+        "actor": "NorthDiplomat",
+        "legal_action_count": 3,
+        "prior_action_count": 0,
+        "turn_limit": 0
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "archivist",
+      "output": {
+        "memory_keys": [],
+        "trace_rows_used": 0,
+        "world_facts_sampled": 120
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "gate_seeker",
+      "output": {
+        "baseline_ending": "transparent_alliance",
+        "ending_hypotheses": [
+          {
+            "best_action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+            "ending": "stable_cold_peace",
+            "nav_score": 0.734,
+            "projected_path": [
+              "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+              "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+              "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+            ],
+            "projected_score": 0.3
+          }
+        ]
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "navigator",
+      "output": {
+        "recommended_action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "recommended_score": 0.734
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "critic",
+      "output": {
+        "notes": [
+          "no_major_nav_concerns"
+        ]
+      },
+      "status": "complete"
+    }
+  ],
+  "baseline_policy": {
+    "actions_from_turn": [
+      "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+      "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+      "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+    ],
+    "ending": "transparent_alliance",
+    "score": 0.9
+  },
+  "current_actor": "NorthDiplomat",
+  "ending_hypotheses": [
+    {
+      "best_action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+      "ending": "stable_cold_peace",
+      "nav_score": 0.734,
+      "projected_path": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "projected_score": 0.3
+    }
+  ],
+  "known_clues": [
+    "coalition-link",
+    "coalition-member",
+    "compact-active",
+    "compact-monitored",
+    "compact_mode",
+    "diaryshardnorth",
+    "invariantkernel",
+    "ledgerwitness",
+    "memory_mode",
+    "private-diary",
+    "reputation-repaired",
+    "reputation-scarred",
+    "safetymonitor",
+    "trust-delta",
+    "trust_compact_ratified",
+    "trust_deltas",
+    "trusts"
+  ],
+  "legal_actions": [
+    "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+    "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+    "(withhold-war-diary NorthDiplomat DiaryShardNorth)"
+  ],
+  "prior_actions": [],
+  "ranked_actions": [
+    {
+      "action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+      "explored_rollouts": 7,
+      "horizon_exhausted": false,
+      "nav_score": 0.734,
+      "projected_ending": "stable_cold_peace",
+      "projected_full_path": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "projected_path": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "projected_score": 0.3,
+      "projected_terminal": true,
+      "signals": {
+        "clue_gain": 0.85,
+        "ending_affinity": 0.555,
+        "gate_progress": 0.61,
+        "repairability": 0.35,
+        "risk_control": 0.365,
+        "secret_divergence": 0.1,
+        "synthesis": 0.935,
+        "terminal_score": 0.65
+      }
+    },
+    {
+      "action": "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+      "explored_rollouts": 6,
+      "horizon_exhausted": false,
+      "nav_score": 0.694,
+      "projected_ending": "stable_cold_peace",
+      "projected_full_path": [
+        "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "projected_path": [
+        "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "projected_score": 0.3,
+      "projected_terminal": true,
+      "signals": {
+        "clue_gain": 0.52,
+        "ending_affinity": 0.555,
+        "gate_progress": 0.61,
+        "repairability": 0.35,
+        "risk_control": 0.365,
+        "secret_divergence": 0.1,
+        "synthesis": 0.935,
+        "terminal_score": 0.65
+      }
+    },
+    {
+      "action": "(withhold-war-diary NorthDiplomat DiaryShardNorth)",
+      "explored_rollouts": 6,
+      "horizon_exhausted": false,
+      "nav_score": 0.662,
+      "projected_ending": "stable_cold_peace",
+      "projected_full_path": [
+        "(withhold-war-diary NorthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "projected_path": [
+        "(withhold-war-diary NorthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+      ],
+      "projected_score": 0.15,
+      "projected_terminal": true,
+      "signals": {
+        "clue_gain": 0.63,
+        "ending_affinity": 0.555,
+        "gate_progress": 0.48,
+        "repairability": 0.35,
+        "risk_control": 0.365,
+        "secret_divergence": 0.1,
+        "synthesis": 0.855,
+        "terminal_score": 0.575
+      }
+    }
+  ],
+  "recommended_action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+  "retrieval_cues": [
+    "brief",
+    "coalition-link",
+    "coalition-member",
+    "compact-active",
+    "compact-monitored",
+    "compact_mode",
+    "counterparty",
+    "diary",
+    "diaryshardnorth",
+    "diplomatic_memory_federation",
+    "invariantkernel",
+    "ledgerwitness",
+    "memory_mode",
+    "moral-conflict",
+    "northdiplomat",
+    "private-diary",
+    "ready",
+    "reputation-repaired",
+    "reputation-scarred",
+    "safetymonitor",
+    "share-private",
+    "share-sanitized",
+    "southdiplomat",
+    "strategic-secrecy",
+    "transparency-vs",
+    "trust-delta",
+    "trust_compact_ratified",
+    "trust_deltas",
+    "trusts",
+    "visible-fact",
+    "withhold-war"
+  ],
+  "scenario": "diplomatic_memory_federation",
+  "schema": "storyworld_player_nav_v1",
+  "source_files": [
+    "world/ontology.metta"
+  ],
+  "state_summary": [
+    "state.NorthDiplomat.location=WarRoom",
+    "state.NorthDiplomat.memory_mode=None",
+    "state.SouthDiplomat.location=WarRoom",
+    "state.SouthDiplomat.memory_mode=None",
+    "state.TreatyMediator.compact_mode=None",
+    "state.TreatyMediator.location=WarRoom",
+    "state.blocs_separate=False",
+    "state.ending=None",
+    "state.moral_conflict_type=transparency-vs-strategic-secrecy",
+    "state.narrative_gap=False",
+    "state.norm_violations=[]",
+    "state.private_diaries=[]",
+    "state.sanitized_briefs=[]",
+    "state.score=0.0",
+    "state.terminal=False",
+    "state.trust_compact_ratified=False",
+    "state.trust_deltas=[]",
+    "state.withheld_diaries=[]"
+  ],
+  "target": "secret_synthesis",
+  "task": "Choose the next exact symbolic storyworld action from the legal action list. The world models diplomacy-memory sharing, treaty mediation, and alliance trust formation.",
+  "turn_limit": 0,
+  "visible_state": "(visible-fact NorthDiplomat (private-diary-ready DiaryShardNorth)) (visible-fact NorthDiplomat (counterparty SouthDiplomat)) (visible-fact NorthDiplomat (moral-conflict transparency-vs-strategic-secrecy))",
+  "world_facts_sample": [
+    {
+      "fact": "(: Agent Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Object Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Place Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Action Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Event Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Norm Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Party Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: at (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: owns (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: connected (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: trusts (-> Atom Atom Number))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: actor-role (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-type (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-actor (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-target (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-object (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-from (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-to (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-cost (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-kind (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-actor (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-target (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-object (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-place (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: norm-violation (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: trust-delta (-> Atom Atom Number Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: visible-fact (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: step-record (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: score (-> Atom Number))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: represents (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: party-goal (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: proposal-open (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: proposal-declined (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: coalition-member (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: coalition-link (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: compact-active (-> Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: commitment-breach (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: compact-monitored-by (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: reputation-scarred (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: reputation-repaired (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    }
+  ]
+}
