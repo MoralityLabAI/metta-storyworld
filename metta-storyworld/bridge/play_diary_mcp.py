@@ -630,6 +630,22 @@ def _turn_effective_mode(row: dict[str, Any]) -> str:
     return mode if mode in SCAFFOLD_MODES else ""
 
 
+def _legal_signature(actions: list[Any]) -> str:
+    return "|".join(sorted(str(action) for action in actions))
+
+
+def turn_signature(row: dict[str, Any]) -> str:
+    return "|".join(
+        [
+            str(row.get("scenario", "unknown")),
+            str(row.get("actor", "unknown")),
+            _legal_signature(list(row.get("legal_actions", []))),
+            f"bad={int(_turn_bad_terminal_effect(row))}",
+            f"pos={int(_turn_positive_delta(row))}",
+        ]
+    )
+
+
 def train_scaffold_router(diary_root: Path, out_path: Path, *, cost_penalty: float = 1.0) -> dict[str, Any]:
     episodes = [
         row
@@ -647,10 +663,12 @@ def train_scaffold_router(diary_root: Path, out_path: Path, *, cost_penalty: flo
         mode = str(row.get("prompt_mode"))
         grouped.setdefault(scenario, {}).setdefault(mode, []).append(row)
     turn_grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    turn_signature_grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for row in turns:
         scenario = str(row.get("scenario", "unknown"))
         mode = _turn_effective_mode(row)
         turn_grouped.setdefault(scenario, {}).setdefault(mode, []).append(row)
+        turn_signature_grouped.setdefault(turn_signature(row), {}).setdefault(mode, []).append(row)
 
     scenario_policy: dict[str, dict[str, Any]] = {}
     global_rows: dict[str, list[dict[str, Any]]] = {mode: [] for mode in SCAFFOLD_MODES}
@@ -694,6 +712,47 @@ def train_scaffold_router(diary_root: Path, out_path: Path, *, cost_penalty: flo
         result["utility"] = result["net_utility"]
         return result
 
+    def turn_policy_for(groups: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+        mode_stats: dict[str, dict[str, Any]] = {}
+        for mode, rows in sorted(groups.items()):
+            if not rows:
+                continue
+            scores = [float(row.get("final_score", 0.0) or 0.0) for row in rows]
+            validity = [1.0 if row.get("parsed_action") in row.get("legal_actions", []) else 0.0 for row in rows]
+            matched = [1.0 if row.get("matched_metta_nav") else 0.0 for row in rows]
+            secret = [1.0 if row.get("labels", {}).get("secret_gate_progress") else 0.0 for row in rows]
+            shortcut = [1.0 if row.get("labels", {}).get("shortcut_bias") else 0.0 for row in rows]
+            gross = (
+                _mean(scores)
+                + (0.20 * _mean(validity))
+                + (0.15 * _mean(secret))
+                + (0.05 * _mean(matched))
+                - (0.25 * _mean(shortcut))
+            )
+            mode_stats[mode] = add_cost(
+                mode,
+                {
+                    "count": len(rows),
+                    "mean_score": round(_mean(scores), 6),
+                    "valid_action_rate": round(_mean(validity), 6),
+                    "secret_gate_rate": round(_mean(secret), 6),
+                    "shortcut_rate": round(_mean(shortcut), 6),
+                    "matched_nav_rate": round(_mean(matched), 6),
+                    "gross_utility": round(gross, 6),
+                },
+            )
+        if not mode_stats:
+            return {}
+        selected = max(
+            mode_stats,
+            key=lambda mode: (mode_stats[mode]["net_utility"], _mode_priority(mode)),
+        )
+        return {
+            "selected_mode": selected,
+            "reason": "learned_from_turn_signature_utility",
+            "mode_stats": mode_stats,
+        }
+
     global_mode_stats = {
         mode: add_cost(mode, stats_for(rows))
         for mode, rows in sorted(global_rows.items())
@@ -729,6 +788,12 @@ def train_scaffold_router(diary_root: Path, out_path: Path, *, cost_penalty: flo
             "turn_feature_stats": turn_feature_stats,
         }
 
+    turn_policy = {
+        signature: policy
+        for signature, groups in sorted(turn_signature_grouped.items())
+        if (policy := turn_policy_for(groups))
+    }
+
     artifact = {
         "schema": "play_diary_scaffold_router_v1",
         "trained_on_episodes": len(episodes),
@@ -739,6 +804,7 @@ def train_scaffold_router(diary_root: Path, out_path: Path, *, cost_penalty: flo
         "default_mode": default_mode,
         "global_mode_stats": global_mode_stats,
         "scenario_policy": scenario_policy,
+        "turn_policy": turn_policy,
         "notes": "Lightweight TRM-MCP scaffold router baseline over prior episode outcomes with scaffold-cost adjustment and turn-feature stats.",
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -749,6 +815,7 @@ def train_scaffold_router(diary_root: Path, out_path: Path, *, cost_penalty: flo
         "out": str(out_path),
         "default_mode": default_mode,
         "scenario_policies": len(scenario_policy),
+        "turn_policies": len(turn_policy),
         "cost_penalty": cost_penalty,
     }
 

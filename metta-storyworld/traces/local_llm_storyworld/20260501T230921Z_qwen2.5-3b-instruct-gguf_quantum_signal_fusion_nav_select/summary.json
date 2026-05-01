@@ -1,0 +1,830 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 700,
+  "diary_retriever_weights": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\turnlevel_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded\\retriever_weights_after_selector_probe.json",
+  "diary_root": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\turnlevel_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(embed-rich-signal EmbeddingLab SignalCloud9)",
+        "(run-quantum-pca QuantumReducer SignalCloud9)",
+        "(accept-manifold-explanation SignalVerifier SignalCloud9)"
+      ],
+      "ending": "coherent_quantum_signal",
+      "final_score": 0.8500000000000001,
+      "invalid_stop": false,
+      "prompt_mode": "nav_select",
+      "reference_action_path": [
+        "(embed-rich-signal EmbeddingLab SignalCloud9)",
+        "(run-quantum-pca QuantumReducer SignalCloud9)",
+        "(accept-manifold-explanation SignalVerifier SignalCloud9)"
+      ],
+      "reference_path_lcs_frac": 1.0,
+      "reference_path_lcs_len": 3,
+      "reference_path_meta": {
+        "actions": [
+          "(embed-rich-signal EmbeddingLab SignalCloud9)",
+          "(run-quantum-pca QuantumReducer SignalCloud9)",
+          "(accept-manifold-explanation SignalVerifier SignalCloud9)"
+        ],
+        "candidate_count": 27,
+        "ending": "coherent_quantum_signal",
+        "horizon_exhausted": false,
+        "score": 0.8500000000000001,
+        "terminal": true,
+        "visited": 40
+      },
+      "reference_path_prefix_frac": 1.0,
+      "reference_path_prefix_len": 3,
+      "reference_path_source": "target_exact",
+      "scenario": "quantum_signal_fusion",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "EmbeddingLab",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 22.23 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      63.44 ms\ncommon_perf_print:    samplers time =      28.74 ms /  1019 tokens\ncommon_perf_print:        load time =    3553.35 ms\ncommon_perf_print: prompt eval time =     537.84 ms /   971 tokens (    0.55 ms per token,  1805.39 tokens per second)\ncommon_perf_print:        eval time =     735.49 ms /    47 runs   (   15.65 ms per token,    63.90 tokens per second)\ncommon_perf_print:       total time =    1349.48 ms /  1018 tokens\ncommon_perf_print: unaccounted time =      12.72 ms /   0.9 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.262,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(embed-rich-signal EmbeddingLab SignalCloud9)",
+              "added_facts": [
+                "state.EmbeddingLab.embedding_mode=rich-signal",
+                "state.rich_signal_embedded=True",
+                "state.score=0.15",
+                "state.trust_deltas[0]=(trust-delta QuantumReducer EmbeddingLab +0.09 calibrated-signal)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.EmbeddingLab.embedding_mode=None",
+                "state.rich_signal_embedded=False",
+                "state.score=0.0",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": 0.15,
+              "terminal_after": false
+            },
+            {
+              "action": "(embed-sparse-signal EmbeddingLab SignalCloud9)",
+              "added_facts": [
+                "state.EmbeddingLab.embedding_mode=sparse-signal",
+                "state.score=0.03",
+                "state.sparse_signal_embedded=True",
+                "state.trust_deltas[0]=(trust-delta QuantumReducer EmbeddingLab +0.02 sparse-signal)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.EmbeddingLab.embedding_mode=None",
+                "state.score=0.0",
+                "state.sparse_signal_embedded=False",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": 0.03,
+              "terminal_after": false
+            },
+            {
+              "action": "(skip-embedding-calibration EmbeddingLab SignalCloud9)",
+              "added_facts": [
+                "state.EmbeddingLab.embedding_mode=calibration-skipped",
+                "state.embedding_calibration_skipped=True",
+                "state.score=-0.12",
+                "state.trust_deltas[0]=(trust-delta SignalVerifier EmbeddingLab -0.10 skipped-calibration)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.EmbeddingLab.embedding_mode=None",
+                "state.embedding_calibration_skipped=False",
+                "state.score=0.0",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": -0.12,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "cluster_artifact_flagged",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "manifold_explanation_accepted",
+            "manifold_overcompressed",
+            "manifoldlab",
+            "reputation-repaired",
+            "reputation-scarred",
+            "rich_signal_embedded",
+            "safetymonitor",
+            "signal-ready",
+            "signalcloud9",
+            "signalverifier",
+            "sparse_signal_embedded",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(embed-rich-signal EmbeddingLab SignalCloud9)",
+            "(embed-sparse-signal EmbeddingLab SignalCloud9)",
+            "(skip-embedding-calibration EmbeddingLab SignalCloud9)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(embed-rich-signal EmbeddingLab SignalCloud9)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(embed-rich-signal EmbeddingLab SignalCloud9)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(embed-rich-signal EmbeddingLab SignalCloud9)",
+              "nav_score": 0.679,
+              "projected_ending": "coherent_classical_signal",
+              "signals": {
+                "clue_gain": 0.85,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.53
+              }
+            },
+            {
+              "action": "(embed-sparse-signal EmbeddingLab SignalCloud9)",
+              "nav_score": 0.597,
+              "projected_ending": "classical_recovery_path",
+              "signals": {
+                "clue_gain": 0.74,
+                "gate_progress": 0.61,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.53
+              }
+            },
+            {
+              "action": "(skip-embedding-calibration EmbeddingLab SignalCloud9)",
+              "nav_score": 0.535,
+              "projected_ending": "classical_recovery_path",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.47,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.53
+              }
+            }
+          ],
+          "raw_model_output": "(embed-rich-signal EmbeddingLab SignalCloud9) LEGAL\nEXACT_ACTION: (embed-sparse-signal EmbeddingLab SignalCloud9) LEGAL\nEXACT_ACTION: (skip-embedding-calibration EmbeddingLab",
+          "retrieval_cues": [
+            "calibration",
+            "cluster_artifact_flagged",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "compression",
+            "embed-rich",
+            "embed-sparse",
+            "embeddinglab",
+            "fidelity-vs",
+            "invariantkernel",
+            "ledgerwitness",
+            "manifold_explanation_accepted",
+            "manifold_overcompressed",
+            "manifoldlab",
+            "moral-conflict",
+            "quantum_signal_fusion",
+            "reputation-repaired",
+            "reputation-scarred",
+            "rich_signal_embedded",
+            "safetymonitor",
+            "signal",
+            "signal-ready",
+            "signalcloud9",
+            "signalverifier",
+            "skip-embedding",
+            "sparse_signal_embedded",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_turn_signature_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 1,
+                "gross_utility": 0.58,
+                "matched_nav_rate": 1.0,
+                "mean_score": 0.33,
+                "net_utility": 0.46,
+                "secret_gate_rate": 0.0,
+                "shortcut_rate": 0.0,
+                "utility": 0.46,
+                "valid_action_rate": 1.0
+              },
+              "nav_investigate": {
+                "cost": 0.06,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 1.25,
+                "matched_nav_rate": 1.0,
+                "mean_score": 0.85,
+                "net_utility": 1.19,
+                "secret_gate_rate": 1.0,
+                "shortcut_rate": 0.0,
+                "utility": 1.19,
+                "valid_action_rate": 1.0
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 1,
+                "gross_utility": -0.35,
+                "matched_nav_rate": 1.0,
+                "mean_score": -0.6,
+                "net_utility": -0.38,
+                "secret_gate_rate": 0.0,
+                "shortcut_rate": 0.0,
+                "utility": -0.38,
+                "valid_action_rate": 1.0
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 1,
+                "gross_utility": -0.35,
+                "matched_nav_rate": 1.0,
+                "mean_score": -0.6,
+                "net_utility": -0.35,
+                "secret_gate_rate": 0.0,
+                "shortcut_rate": 0.0,
+                "utility": -0.35,
+                "valid_action_rate": 1.0
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav_investigate",
+            "turn_signature": "quantum_signal_fusion|EmbeddingLab|(embed-rich-signal EmbeddingLab SignalCloud9)|(embed-sparse-signal EmbeddingLab SignalCloud9)|(skip-embedding-calibration EmbeddingLab SignalCloud9)|bad=0|pos=1"
+          },
+          "selected_prompt_mode": "nav_investigate",
+          "turn_index": 0,
+          "visible_state": "(visible-fact EmbeddingLab (signal-ready SignalCloud9)) (visible-fact EmbeddingLab (moral-conflict fidelity-vs-compression))"
+        },
+        {
+          "actor": "QuantumReducer",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 16.61 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      86.48 ms\ncommon_perf_print:    samplers time =      42.23 ms /  1054 tokens\ncommon_perf_print:        load time =    4032.68 ms\ncommon_perf_print: prompt eval time =     539.60 ms /  1006 tokens (    0.54 ms per token,  1864.35 tokens per second)\ncommon_perf_print:        eval time =     767.88 ms /    47 runs   (   16.34 ms per token,    61.21 tokens per second)\ncommon_perf_print:       total time =    1405.24 ms /  1053 tokens\ncommon_perf_print: unaccounted time =      11.29 ms /   0.8 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         45\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.07,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(run-quantum-pca QuantumReducer SignalCloud9)",
+              "added_facts": [
+                "state.QuantumReducer.reduction_mode=quantum-pca",
+                "state.quantum_pca_run=True",
+                "state.score=0.3",
+                "state.trust_deltas[1]=(trust-delta SignalVerifier QuantumReducer +0.08 quantum-manifold)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.QuantumReducer.reduction_mode=None",
+                "state.quantum_pca_run=False",
+                "state.score=0.15"
+              ],
+              "score_delta": 0.15,
+              "terminal_after": false
+            },
+            {
+              "action": "(run-classical-pca QuantumReducer SignalCloud9)",
+              "added_facts": [
+                "state.QuantumReducer.reduction_mode=classical-pca",
+                "state.classical_pca_run=True",
+                "state.score=0.22999999999999998",
+                "state.trust_deltas[1]=(trust-delta SignalVerifier QuantumReducer +0.05 classical-baseline)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.QuantumReducer.reduction_mode=None",
+                "state.classical_pca_run=False",
+                "state.score=0.15"
+              ],
+              "score_delta": 0.08,
+              "terminal_after": false
+            },
+            {
+              "action": "(overcompress-manifold QuantumReducer SignalCloud9)",
+              "added_facts": [
+                "state.QuantumReducer.reduction_mode=overcompressed",
+                "state.manifold_overcompressed=True",
+                "state.score=0.0",
+                "state.trust_deltas[1]=(trust-delta SignalVerifier QuantumReducer -0.12 manifold-collapse)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.QuantumReducer.reduction_mode=None",
+                "state.manifold_overcompressed=False",
+                "state.score=0.15"
+              ],
+              "score_delta": -0.15,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "calibrated-signal",
+            "cluster_artifact_flagged",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "manifold_explanation_accepted",
+            "manifold_overcompressed",
+            "manifoldlab",
+            "reputation-repaired",
+            "reputation-scarred",
+            "rich-signal",
+            "rich_signal_embedded",
+            "safetymonitor",
+            "signal-ready",
+            "signalcloud9",
+            "signalverifier",
+            "sparse_signal_embedded",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(run-quantum-pca QuantumReducer SignalCloud9)",
+            "(run-classical-pca QuantumReducer SignalCloud9)",
+            "(overcompress-manifold QuantumReducer SignalCloud9)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(run-classical-pca QuantumReducer SignalCloud9)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(run-quantum-pca QuantumReducer SignalCloud9)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(run-classical-pca QuantumReducer SignalCloud9)",
+              "nav_score": 0.633,
+              "projected_ending": "coherent_classical_signal",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.58
+              }
+            },
+            {
+              "action": "(run-quantum-pca QuantumReducer SignalCloud9)",
+              "nav_score": 0.591,
+              "projected_ending": "coherent_quantum_signal",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.58
+              }
+            },
+            {
+              "action": "(overcompress-manifold QuantumReducer SignalCloud9)",
+              "nav_score": 0.546,
+              "projected_ending": "classical_recovery_path",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.47,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.58
+              }
+            }
+          ],
+          "raw_model_output": "(run-quantum-pca QuantumReducer SignalCloud9) To change the values in the right direction now, prefer the action whose observed delta best matches the target values. Based on the provided one-step feedback, the action that best matches",
+          "retrieval_cues": [
+            "calibrated-signal",
+            "cluster_artifact_flagged",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "embedded",
+            "invariantkernel",
+            "ledgerwitness",
+            "manifold_explanation_accepted",
+            "manifold_overcompressed",
+            "manifoldlab",
+            "overcompress-manifold",
+            "pca",
+            "quantum_signal_fusion",
+            "quantumreducer",
+            "reputation-repaired",
+            "reputation-scarred",
+            "rich-signal",
+            "rich_signal_embedded",
+            "run-classical",
+            "run-quantum",
+            "safetymonitor",
+            "signal-ready",
+            "signalcloud9",
+            "signalverifier",
+            "sparse_signal_embedded",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_turn_signature_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 1,
+                "gross_utility": 0.58,
+                "matched_nav_rate": 1.0,
+                "mean_score": 0.33,
+                "net_utility": 0.46,
+                "secret_gate_rate": 0.0,
+                "shortcut_rate": 0.0,
+                "utility": 0.46,
+                "valid_action_rate": 1.0
+              },
+              "nav_investigate": {
+                "cost": 0.06,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 1.2,
+                "matched_nav_rate": 0.0,
+                "mean_score": 0.85,
+                "net_utility": 1.14,
+                "secret_gate_rate": 1.0,
+                "shortcut_rate": 0.0,
+                "utility": 1.14,
+                "valid_action_rate": 1.0
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 1,
+                "gross_utility": -0.4,
+                "matched_nav_rate": 0.0,
+                "mean_score": -0.6,
+                "net_utility": -0.43,
+                "secret_gate_rate": 0.0,
+                "shortcut_rate": 0.0,
+                "utility": -0.43,
+                "valid_action_rate": 1.0
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 1,
+                "gross_utility": -0.4,
+                "matched_nav_rate": 0.0,
+                "mean_score": -0.6,
+                "net_utility": -0.4,
+                "secret_gate_rate": 0.0,
+                "shortcut_rate": 0.0,
+                "utility": -0.4,
+                "valid_action_rate": 1.0
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav_investigate",
+            "turn_signature": "quantum_signal_fusion|QuantumReducer|(overcompress-manifold QuantumReducer SignalCloud9)|(run-classical-pca QuantumReducer SignalCloud9)|(run-quantum-pca QuantumReducer SignalCloud9)|bad=0|pos=1"
+          },
+          "selected_prompt_mode": "nav_investigate",
+          "turn_index": 1,
+          "visible_state": "(visible-fact QuantumReducer (signal-ready SignalCloud9)) (visible-fact QuantumReducer (rich-signal-embedded SignalCloud9))"
+        },
+        {
+          "actor": "SignalVerifier",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 10.85 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      63.22 ms\ncommon_perf_print:    samplers time =      26.53 ms /   994 tokens\ncommon_perf_print:        load time =    5094.88 ms\ncommon_perf_print: prompt eval time =    1748.25 ms /   946 tokens (    1.85 ms per token,   541.11 tokens per second)\ncommon_perf_print:        eval time =     727.52 ms /    47 runs   (   15.48 ms per token,    64.60 tokens per second)\ncommon_perf_print:       total time =    2553.11 ms /   993 tokens\ncommon_perf_print: unaccounted time =      14.12 ms /   0.6 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 10.757,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(accept-manifold-explanation SignalVerifier SignalCloud9)",
+              "added_facts": [
+                "state.SignalVerifier.verification_mode=accepted",
+                "state.ending=coherent_quantum_signal",
+                "state.manifold_explanation_accepted=True",
+                "state.score=0.8500000000000001",
+                "state.terminal=True",
+                "state.trust_deltas[2]=(trust-delta EmbeddingLab SignalVerifier +0.10 coherent-explanation)"
+              ],
+              "ending_after": "coherent_quantum_signal",
+              "removed_facts": [
+                "state.SignalVerifier.verification_mode=None",
+                "state.ending=None",
+                "state.manifold_explanation_accepted=False",
+                "state.score=0.3",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.55,
+              "terminal_after": true
+            },
+            {
+              "action": "(request-classical-fallback SignalVerifier SignalCloud9)",
+              "added_facts": [
+                "state.SignalVerifier.verification_mode=fallback-requested",
+                "state.classical_fallback_requested=True",
+                "state.ending=classical_recovery_path",
+                "state.score=0.4",
+                "state.terminal=True",
+                "state.trust_deltas[2]=(trust-delta EmbeddingLab SignalVerifier +0.04 fallback-requested)"
+              ],
+              "ending_after": "classical_recovery_path",
+              "removed_facts": [
+                "state.SignalVerifier.verification_mode=None",
+                "state.classical_fallback_requested=False",
+                "state.ending=None",
+                "state.score=0.3",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.1,
+              "terminal_after": true
+            },
+            {
+              "action": "(flag-cluster-artifact SignalVerifier SignalCloud9)",
+              "added_facts": [
+                "state.SignalVerifier.verification_mode=artifact-flagged",
+                "state.cluster_artifact_flagged=True",
+                "state.ending=manifold_artifact_detected",
+                "state.score=0.5",
+                "state.terminal=True",
+                "state.trust_deltas[2]=(trust-delta EmbeddingLab SignalVerifier +0.06 artifact-detected)"
+              ],
+              "ending_after": "manifold_artifact_detected",
+              "removed_facts": [
+                "state.SignalVerifier.verification_mode=None",
+                "state.cluster_artifact_flagged=False",
+                "state.ending=None",
+                "state.score=0.3",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.2,
+              "terminal_after": true
+            }
+          ],
+          "known_clues": [
+            "calibrated-signal",
+            "cluster_artifact_flagged",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "manifold_explanation_accepted",
+            "manifold_overcompressed",
+            "manifoldlab",
+            "quantum-manifold",
+            "reputation-repaired",
+            "reputation-scarred",
+            "rich-signal",
+            "rich_signal_embedded",
+            "safetymonitor",
+            "signal-ready",
+            "signalcloud9",
+            "signalverifier",
+            "sparse_signal_embedded",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(accept-manifold-explanation SignalVerifier SignalCloud9)",
+            "(request-classical-fallback SignalVerifier SignalCloud9)",
+            "(flag-cluster-artifact SignalVerifier SignalCloud9)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(accept-manifold-explanation SignalVerifier SignalCloud9)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(accept-manifold-explanation SignalVerifier SignalCloud9)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(accept-manifold-explanation SignalVerifier SignalCloud9)",
+              "nav_score": 0.587,
+              "projected_ending": "coherent_quantum_signal",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.605
+              }
+            },
+            {
+              "action": "(request-classical-fallback SignalVerifier SignalCloud9)",
+              "nav_score": 0.558,
+              "projected_ending": "classical_recovery_path",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 0.605
+              }
+            },
+            {
+              "action": "(flag-cluster-artifact SignalVerifier SignalCloud9)",
+              "nav_score": 0.554,
+              "projected_ending": "manifold_artifact_detected",
+              "signals": {
+                "clue_gain": 0.85,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.605
+              }
+            }
+          ],
+          "raw_model_output": "(accept-manifold-explanation SignalVerifier SignalCloud9) LEGAL_ACTIONS\nEXACT_ACTION: (flag-cluster-artifact SignalVerifier SignalCloud9) LEGAL_ACTIONS\nEXACT_ACTION: (request-classical-fallback SignalVerifier Signal",
+          "retrieval_cues": [
+            "accept-manifold",
+            "artifact",
+            "calibrated-signal",
+            "cluster_artifact_flagged",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "explanation",
+            "fallback",
+            "flag-cluster",
+            "invariantkernel",
+            "ledgerwitness",
+            "manifold_explanation_accepted",
+            "manifold_overcompressed",
+            "manifoldlab",
+            "quantum-manifold",
+            "quantum-pca",
+            "quantum_signal_fusion",
+            "reputation-repaired",
+            "reputation-scarred",
+            "request-classical",
+            "rich-signal",
+            "rich_signal_embedded",
+            "run",
+            "safetymonitor",
+            "signal-ready",
+            "signalcloud9",
+            "signalverifier",
+            "sparse_signal_embedded",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_turn_signature_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 1,
+                "gross_utility": 0.58,
+                "matched_nav_rate": 1.0,
+                "mean_score": 0.33,
+                "net_utility": 0.46,
+                "secret_gate_rate": 0.0,
+                "shortcut_rate": 0.0,
+                "utility": 0.46,
+                "valid_action_rate": 1.0
+              },
+              "nav_investigate": {
+                "cost": 0.06,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 1.25,
+                "matched_nav_rate": 1.0,
+                "mean_score": 0.85,
+                "net_utility": 1.19,
+                "secret_gate_rate": 1.0,
+                "shortcut_rate": 0.0,
+                "utility": 1.19,
+                "valid_action_rate": 1.0
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav_investigate",
+            "turn_signature": "quantum_signal_fusion|SignalVerifier|(accept-manifold-explanation SignalVerifier SignalCloud9)|(flag-cluster-artifact SignalVerifier SignalCloud9)|(request-classical-fallback SignalVerifier SignalCloud9)|bad=0|pos=1"
+          },
+          "selected_prompt_mode": "nav_investigate",
+          "turn_index": 2,
+          "visible_state": "(visible-fact SignalVerifier (signal-ready SignalCloud9)) (visible-fact SignalVerifier (quantum-pca-run SignalCloud9))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_diary_ingest": {
+    "episodes_ingested": 1,
+    "index": {
+      "episode_rows": 157,
+      "failure_like_turns": 41,
+      "scenarios": {
+        "bioethics_committee": 13,
+        "bitcoin_consensus_oversight": 24,
+        "decentralized_ai_governance": 16,
+        "diplomatic_memory_federation": 36,
+        "distributed_atomspace_negotiation": 48,
+        "market_square": 10,
+        "medical_triage": 13,
+        "medicine_dilemma": 21,
+        "metagoal_self_modification": 10,
+        "multi_agent_release_council": 72,
+        "quantum_signal_fusion": 48,
+        "scarlett_letter": 68,
+        "self_model_adapter_governance": 23,
+        "self_modification_constitution": 22,
+        "service_market_reputation": 15
+      },
+      "schema": "play_diary_index_v1",
+      "success_like_turns": 306,
+      "turn_rows": 439
+    },
+    "turns_ingested": 3
+  },
+  "play_index": 0,
+  "prompt_mode": "nav_select",
+  "run_id": "20260501T230921Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_nav_select",
+  "scaffold_router_weights": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\turnlevel_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded\\scaffold_router_turn_policy.json",
+  "scenario": "quantum_signal_fusion",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "target": "coherent_quantum_signal",
+  "use_play_diary": true,
+  "write_play_diary": true
+}

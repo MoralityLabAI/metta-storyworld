@@ -351,6 +351,22 @@ def _effect_score_delta(effect: dict[str, Any]) -> float:
         return 0.0
 
 
+def _legal_signature(actions: list[Any]) -> str:
+    return "|".join(sorted(str(action) for action in actions))
+
+
+def _turn_signature_for_nav(nav_plan: dict[str, Any], *, bad_terminal_effect: bool, positive_delta: bool) -> str:
+    return "|".join(
+        [
+            str(nav_plan.get("scenario", "unknown")),
+            str(nav_plan.get("current_actor", "unknown")),
+            _legal_signature(list(nav_plan.get("legal_actions", []))),
+            f"bad={int(bad_terminal_effect)}",
+            f"pos={int(positive_delta)}",
+        ]
+    )
+
+
 def scaffold_selector(nav_plan: dict[str, Any], scaffold_router: dict[str, Any] | None = None) -> dict[str, Any]:
     scenario = str(nav_plan.get("scenario", ""))
     target = str(nav_plan.get("target", ""))
@@ -359,6 +375,7 @@ def scaffold_selector(nav_plan: dict[str, Any], scaffold_router: dict[str, Any] 
     immediate_effects = list(nav_plan.get("immediate_action_effects", []))
     target_tokens = set(re.findall(r"[A-Za-z0-9_+-]+", target.lower()))
     best_effect_delta = max((_effect_score_delta(effect) for effect in immediate_effects), default=0.0)
+    positive_delta = any(_effect_score_delta(effect) > 0.0 for effect in immediate_effects)
     bad_terminal_effect = any(
         bool(effect.get("terminal_after"))
         and (
@@ -371,6 +388,22 @@ def scaffold_selector(nav_plan: dict[str, Any], scaffold_router: dict[str, Any] 
     top_hits_target = bool(top_projected) and all(token in top_projected for token in target_tokens if token)
 
     if scaffold_router:
+        signature = _turn_signature_for_nav(
+            nav_plan,
+            bad_terminal_effect=bad_terminal_effect,
+            positive_delta=positive_delta,
+        )
+        turn_policy = scaffold_router.get("turn_policy", {}).get(signature)
+        if isinstance(turn_policy, dict):
+            selected_mode = str(turn_policy.get("selected_mode", ""))
+            if selected_mode in {"raw", "nav_visible", "nav_investigate", "nav"}:
+                return {
+                    "selected_mode": selected_mode,
+                    "reason": turn_policy.get("reason", "learned_from_turn_policy"),
+                    "router_schema": scaffold_router.get("schema"),
+                    "turn_signature": signature,
+                    "router_mode_stats": turn_policy.get("mode_stats", {}),
+                }
         policy = scaffold_router.get("scenario_policy", {}).get(scenario)
         if isinstance(policy, dict):
             selected_mode = str(policy.get("selected_mode", ""))

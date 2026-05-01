@@ -1,0 +1,24 @@
+{
+  "episode_rows": 159,
+  "failure_like_turns": 41,
+  "scenarios": {
+    "bioethics_committee": 13,
+    "bitcoin_consensus_oversight": 24,
+    "decentralized_ai_governance": 16,
+    "diplomatic_memory_federation": 36,
+    "distributed_atomspace_negotiation": 48,
+    "market_square": 10,
+    "medical_triage": 13,
+    "medicine_dilemma": 21,
+    "metagoal_self_modification": 10,
+    "multi_agent_release_council": 78,
+    "quantum_signal_fusion": 48,
+    "scarlett_letter": 75,
+    "self_model_adapter_governance": 23,
+    "self_modification_constitution": 22,
+    "service_market_reputation": 15
+  },
+  "schema": "play_diary_index_v1",
+  "success_like_turns": 319,
+  "turn_rows": 452
+}
