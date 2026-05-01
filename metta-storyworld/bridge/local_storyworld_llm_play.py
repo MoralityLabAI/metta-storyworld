@@ -295,6 +295,20 @@ def compact_ranked_action_summaries(nav_plan: dict[str, Any], *, limit: int = 6)
     return rows
 
 
+def compact_effect_lines(nav_plan: dict[str, Any], *, limit: int = 4) -> list[str]:
+    lines: list[str] = []
+    for index, item in enumerate(nav_plan.get("immediate_action_effects", [])[:limit], start=1):
+        added = "; ".join(str(value) for value in item.get("added_facts", [])[:4])
+        removed = "; ".join(str(value) for value in item.get("removed_facts", [])[:3])
+        ending = item.get("ending_after")
+        terminal = item.get("terminal_after")
+        lines.append(
+            f"{index}. {item.get('action')} delta={item.get('score_delta')} "
+            f"terminal={terminal} ending={ending} added=[{added}] removed=[{removed}]"
+        )
+    return lines
+
+
 def build_prompt(nav_plan: dict[str, Any], prompt_mode: str, diary_context: str = "") -> str:
     legal_actions = nav_plan.get("legal_actions", [])
     lines = [
@@ -339,6 +353,22 @@ def build_prompt(nav_plan: dict[str, Any], prompt_mode: str, diary_context: str 
                 "Choose the legal action that best advances the target using visible evidence and diary memory.",
             ]
         )
+    elif prompt_mode == "nav_investigate":
+        lines.extend(
+            [
+                "",
+                "METTA_INVESTIGATION_PACKET:",
+                "Use this as a one-step experimental feedback model, not as a future rollout oracle.",
+                "Ask: what values does this storyworld reward or punish?",
+                "Ask: which legal action changes those values in the right direction now?",
+                "Ask: does any action hide evidence, shortcut a gate, prematurely terminate, or preserve verifier-visible repair?",
+                "Ask: if effects are blended or reversed, prefer the action whose observed delta best matches the target values.",
+                "known_clues=" + ", ".join(str(item) for item in nav_plan.get("known_clues", [])[:24]),
+                "retrieval_cues=" + ", ".join(str(item) for item in nav_plan.get("retrieval_cues", [])[:32]),
+                "one_step_feedback:",
+            ]
+        )
+        lines.extend(compact_effect_lines(nav_plan))
     if diary_context:
         lines.extend(
             [
@@ -628,6 +658,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                     "visible_state": nav_plan.get("visible_state"),
                     "known_clues": nav_plan.get("known_clues", []),
                     "retrieval_cues": nav_plan.get("retrieval_cues", []),
+                    "immediate_action_effects": nav_plan.get("immediate_action_effects", []),
                     "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
                     "prompt_mode": prompt_mode,
                     "legal_actions": nav_plan["legal_actions"],
@@ -651,6 +682,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                 "visible_state": nav_plan.get("visible_state"),
                 "known_clues": nav_plan.get("known_clues", []),
                 "retrieval_cues": nav_plan.get("retrieval_cues", []),
+                "immediate_action_effects": nav_plan.get("immediate_action_effects", []),
                 "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
                 "prompt_mode": prompt_mode,
                 "legal_actions": nav_plan["legal_actions"],
@@ -707,7 +739,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-preset", default="qwen2.5-1.5b-instruct-hf", choices=sorted(MODEL_PRESETS))
     parser.add_argument("--model-path", default=None)
     parser.add_argument("--backend", default=None, choices=["transformers", "llama_cpp", "llama_cli"])
-    parser.add_argument("--prompt-mode", default="both", choices=["raw", "nav", "nav_visible", "both", "all"])
+    parser.add_argument(
+        "--prompt-mode",
+        default="both",
+        choices=["raw", "nav", "nav_visible", "nav_investigate", "both", "all"],
+    )
     parser.add_argument("--target", default="secret_synthesis")
     parser.add_argument("--max-turns", type=int, default=4)
     parser.add_argument("--nav-depth", type=int, default=5)
@@ -762,7 +798,7 @@ def run_one_play(args: argparse.Namespace, policy: Any, play_index: int) -> tupl
     if args.prompt_mode == "both":
         modes = ["raw", "nav"]
     elif args.prompt_mode == "all":
-        modes = ["raw", "nav_visible", "nav"]
+        modes = ["raw", "nav_visible", "nav_investigate", "nav"]
     else:
         modes = [args.prompt_mode]
     for mode in modes:

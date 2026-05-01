@@ -304,6 +304,37 @@ def _flatten_state(value: Any, prefix: str = "state", limit: int = 80) -> list[s
     return rows[:limit]
 
 
+def _immediate_action_effects(
+    scenario: Any,
+    prior_actions: list[str],
+    episode_memory: dict[str, Any],
+    current_state: dict[str, Any],
+    legal_actions: list[str],
+    *,
+    limit_per_action: int = 8,
+) -> list[dict[str, Any]]:
+    before_rows = set(_flatten_state(current_state, limit=160))
+    before_score = float(current_state.get("score", 0.0) or 0.0)
+    effects: list[dict[str, Any]] = []
+    for action in legal_actions:
+        after_state = _state_with_memory(scenario, prior_actions + [action], episode_memory)
+        after_rows = set(_flatten_state(after_state, limit=160))
+        after_score = float(after_state.get("score", 0.0) or 0.0)
+        added = sorted(after_rows - before_rows)
+        removed = sorted(before_rows - after_rows)
+        effects.append(
+            {
+                "action": action,
+                "score_delta": _round(after_score - before_score),
+                "terminal_after": bool(after_state.get("terminal")),
+                "ending_after": after_state.get("ending"),
+                "added_facts": added[:limit_per_action],
+                "removed_facts": removed[:limit_per_action],
+            }
+        )
+    return effects
+
+
 def collect_world_facts(scenario_name: str, *, fact_limit: int = 120) -> list[dict[str, str]]:
     facts: list[dict[str, str]] = []
     for rel_path in world_files_for_scenario(scenario_name):
@@ -728,6 +759,13 @@ def build_nav_plan(
         "ending_hypotheses": _ending_hypotheses(candidates),
         "known_clues": sorted(known_clues),
         "retrieval_cues": retrieval_cues,
+        "immediate_action_effects": _immediate_action_effects(
+            scenario,
+            actions,
+            memory,
+            current_state,
+            legal_actions,
+        ),
         "state_summary": _flatten_state(current_state),
         "source_files": sorted({item["source"] for item in world_facts}),
         "world_facts_sample": world_facts[:40],

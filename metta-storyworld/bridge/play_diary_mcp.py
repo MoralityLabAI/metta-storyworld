@@ -268,6 +268,7 @@ def flatten_summary(summary: dict[str, Any], source_path: Path | None = None) ->
                     "visible_state": turn.get("visible_state"),
                     "known_clues": turn.get("known_clues", []),
                     "retrieval_cues": turn.get("retrieval_cues", []),
+                    "immediate_action_effects": turn.get("immediate_action_effects", []),
                     "ranked_action_summaries": turn.get("ranked_action_summaries", []),
                     "legal_actions": turn.get("legal_actions", []),
                     "metta_nav_recommended": turn.get("metta_nav_recommended"),

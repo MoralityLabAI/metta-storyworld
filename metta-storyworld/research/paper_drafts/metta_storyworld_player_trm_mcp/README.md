@@ -35,6 +35,10 @@ repair/secret-gate hints should be injected into play `N+1`.
   mean score, raw has the most target hits on easy worlds, and enriched diary
   memory can make a formerly rollout-only release-council route visible-memory
   solvable.
+- An investigation-NAV probe adds one-step action feedback deltas as a
+  non-oracle scaffold. It solves `quantum_signal_fusion` where other arms miss,
+  but fails on delayed or deceptive gates, motivating a scaffold selector plus
+  TRM-MCP veto layer.
 
 ## Next Experiment
 
@@ -66,6 +70,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/scarlett_letter_visible_nav_ablation_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/multi_storyworld_visible_nav_transfer_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/twenty_storyworld_visible_nav_sweep_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/investigation_nav_probe_2026-05-01/README.md`
 
 ## Files
 
