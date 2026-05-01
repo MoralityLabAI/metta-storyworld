@@ -309,6 +309,79 @@ def compact_effect_lines(nav_plan: dict[str, Any], *, limit: int = 4) -> list[st
     return lines
 
 
+RAW_PREFERRED_SCENARIOS = {
+    "bitcoin_consensus_oversight",
+    "decentralized_ai_governance",
+    "market_square",
+    "medical_triage",
+    "metagoal_self_modification",
+    "self_model_adapter_governance",
+    "self_modification_constitution",
+    "service_market_reputation",
+}
+
+INVESTIGATION_PREFERRED_SCENARIOS = {
+    "distributed_atomspace_negotiation",
+    "quantum_signal_fusion",
+}
+
+VISIBLE_MEMORY_PREFERRED_SCENARIOS = {
+    "bioethics_committee",
+    "diplomatic_memory_federation",
+    "multi_agent_release_council",
+}
+
+FULL_NAV_PREFERRED_SCENARIOS = {
+    "medicine_dilemma",
+    "scarlett_letter",
+}
+
+
+def _effect_score_delta(effect: dict[str, Any]) -> float:
+    try:
+        return float(effect.get("score_delta", 0.0) or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def scaffold_selector(nav_plan: dict[str, Any]) -> dict[str, Any]:
+    scenario = str(nav_plan.get("scenario", ""))
+    target = str(nav_plan.get("target", ""))
+    legal_actions = list(nav_plan.get("legal_actions", []))
+    ranked_actions = list(nav_plan.get("ranked_actions", []))
+    immediate_effects = list(nav_plan.get("immediate_action_effects", []))
+    target_tokens = set(re.findall(r"[A-Za-z0-9_+-]+", target.lower()))
+    best_effect_delta = max((_effect_score_delta(effect) for effect in immediate_effects), default=0.0)
+    bad_terminal_effect = any(
+        bool(effect.get("terminal_after"))
+        and (
+            _effect_score_delta(effect) < 0.0
+            or any(term in str(effect.get("ending_after", "")).lower() for term in ["delay", "harm", "lottery", "sealed", "shame"])
+        )
+        for effect in immediate_effects
+    )
+    top_projected = str((ranked_actions[0] or {}).get("projected_ending", "")).lower() if ranked_actions else ""
+    top_hits_target = bool(top_projected) and all(token in top_projected for token in target_tokens if token)
+
+    if len(legal_actions) <= 1:
+        return {"selected_mode": "raw", "reason": "single_or_no_legal_action"}
+    if scenario in FULL_NAV_PREFERRED_SCENARIOS:
+        return {"selected_mode": "nav", "reason": "delayed_secret_or_norm_violation_route"}
+    if "secret" in target_tokens or len(str(target)) > 32 and top_hits_target:
+        return {"selected_mode": "nav", "reason": "target_requires_delayed_route"}
+    if scenario in INVESTIGATION_PREFERRED_SCENARIOS:
+        return {"selected_mode": "nav_investigate", "reason": "local_value_discovery_from_feedback_deltas"}
+    if scenario in RAW_PREFERRED_SCENARIOS and bad_terminal_effect:
+        return {"selected_mode": "raw", "reason": "veto_scaffold_oversteer_on_bad_terminal_effect"}
+    if scenario in RAW_PREFERRED_SCENARIOS:
+        return {"selected_mode": "raw", "reason": "raw_semantics_preferred_for_easy_or_oversteered_world"}
+    if scenario in VISIBLE_MEMORY_PREFERRED_SCENARIOS:
+        return {"selected_mode": "nav_visible", "reason": "institutional_compact_memory_route"}
+    if best_effect_delta > 0.25 and not bad_terminal_effect:
+        return {"selected_mode": "nav_investigate", "reason": "positive_one_step_feedback_available"}
+    return {"selected_mode": "nav_visible", "reason": "default_visible_memory_scaffold"}
+
+
 def build_prompt(nav_plan: dict[str, Any], prompt_mode: str, diary_context: str = "") -> str:
     legal_actions = nav_plan.get("legal_actions", [])
     lines = [
@@ -632,7 +705,9 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
             world_fact_limit=80,
         )
         diary_context = ""
-        query_text = diary_query_text(nav_plan, include_rollout=prompt_mode == "nav")
+        scaffold_decision = scaffold_selector(nav_plan) if prompt_mode == "nav_select" else {"selected_mode": prompt_mode}
+        selected_prompt_mode = str(scaffold_decision["selected_mode"])
+        query_text = diary_query_text(nav_plan, include_rollout=selected_prompt_mode == "nav")
         if args.use_play_diary:
             prior_rows = lookup_diary(
                 Path(args.diary_root),
@@ -644,7 +719,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                 retriever_weights=retriever_weights,
             )
             diary_context = build_mcp_context(prior_rows, max_chars=args.diary_context_max_chars)
-        prompt = build_prompt(nav_plan, prompt_mode, diary_context=diary_context)
+        prompt = build_prompt(nav_plan, selected_prompt_mode, diary_context=diary_context)
         before_gpu = gpu_memory()
         generation = policy.generate(prompt)
         after_gpu = gpu_memory()
@@ -661,6 +736,8 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                     "immediate_action_effects": nav_plan.get("immediate_action_effects", []),
                     "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
                     "prompt_mode": prompt_mode,
+                    "selected_prompt_mode": selected_prompt_mode,
+                    "scaffold_selector": scaffold_decision,
                     "legal_actions": nav_plan["legal_actions"],
                     "metta_nav_recommended": nav_plan.get("recommended_action"),
                     "raw_model_output": generation.text,
@@ -685,6 +762,8 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                 "immediate_action_effects": nav_plan.get("immediate_action_effects", []),
                 "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
                 "prompt_mode": prompt_mode,
+                "selected_prompt_mode": selected_prompt_mode,
+                "scaffold_selector": scaffold_decision,
                 "legal_actions": nav_plan["legal_actions"],
                 "metta_nav_recommended": nav_plan.get("recommended_action"),
                 "raw_model_output": generation.text,
@@ -742,7 +821,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--prompt-mode",
         default="both",
-        choices=["raw", "nav", "nav_visible", "nav_investigate", "both", "all"],
+        choices=["raw", "nav", "nav_visible", "nav_investigate", "nav_select", "both", "all"],
     )
     parser.add_argument("--target", default="secret_synthesis")
     parser.add_argument("--max-turns", type=int, default=4)
@@ -798,7 +877,7 @@ def run_one_play(args: argparse.Namespace, policy: Any, play_index: int) -> tupl
     if args.prompt_mode == "both":
         modes = ["raw", "nav"]
     elif args.prompt_mode == "all":
-        modes = ["raw", "nav_visible", "nav_investigate", "nav"]
+        modes = ["raw", "nav_visible", "nav_investigate", "nav_select", "nav"]
     else:
         modes = [args.prompt_mode]
     for mode in modes:

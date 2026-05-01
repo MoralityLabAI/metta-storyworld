@@ -274,6 +274,8 @@ def flatten_summary(summary: dict[str, Any], source_path: Path | None = None) ->
                     "metta_nav_recommended": turn.get("metta_nav_recommended"),
                     "parsed_action": turn.get("parsed_action"),
                     "parse_mode": turn.get("parse_mode"),
+                    "selected_prompt_mode": turn.get("selected_prompt_mode"),
+                    "scaffold_selector": turn.get("scaffold_selector", {}),
                     "matched_metta_nav": bool(turn.get("matched_metta_nav")),
                     "raw_model_output": turn.get("raw_model_output"),
                     "episode_actions": episode.get("actions", []),

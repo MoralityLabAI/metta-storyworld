@@ -39,6 +39,9 @@ repair/secret-gate hints should be injected into play `N+1`.
   non-oracle scaffold. It solves `quantum_signal_fusion` where other arms miss,
   but fails on delayed or deceptive gates, motivating a scaffold selector plus
   TRM-MCP veto layer.
+- A first `nav_select` scaffold-router baseline chooses among raw, visible,
+  investigation, and full NAV per turn. On seven hard/informative cases it hit
+  all seven targets, giving a teacher policy for a future learned TRM-MCP router.
 
 ## Next Experiment
 
@@ -71,6 +74,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/multi_storyworld_visible_nav_transfer_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/twenty_storyworld_visible_nav_sweep_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/investigation_nav_probe_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/scaffold_selector_probe_2026-05-01/README.md`
 
 ## Files
 

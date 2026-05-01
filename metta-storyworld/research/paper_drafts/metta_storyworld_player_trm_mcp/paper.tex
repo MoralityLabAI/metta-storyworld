@@ -315,19 +315,39 @@ visible trajectory, bias toward verifier-visible commitments, and veto actions
 that seal evidence, shortcut a fast lane, reject too early, or terminate before
 the required guards are in place.
 
+\subsection{Scaffold Selection}
+
+The final prototype arm in this series is \texttt{nav\_select}, a deterministic
+router that chooses the scaffold per turn. It uses raw prompting for easy worlds
+or cases where scaffold pressure previously oversteered; visible NAV for
+institutional compact routes; investigation NAV for local value discovery from
+one-step feedback deltas; and full NAV for delayed secret routes, norm-violation
+routes, and multi-gate plans. On seven hard or informative probe cases, the
+selector reached the target ending in all seven: bioethics compassionate use,
+medical triage, medicine dilemma, distributed Atomspace negotiation, quantum
+signal fusion, Scarlet Letter, and multi-agent release council.
+
+This result should be read as a teacher-policy baseline, not as a final hand
+engineered solution. The useful training target is now explicit: a TRM-MCP
+router should learn which scaffold to apply from turn features such as scenario
+tokens, legal action forms, immediate feedback deltas, bad terminal-effect
+flags, diary useful-hit features, and prior comparable rows where one scaffold
+beat the others.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
 now also includes a long-scenario N-play case study in which action-channel
 repair was necessary for the memory scaffold to remain beneficial, plus a
 visible-memory ablation showing partial non-oracle lift. The multi-storyworld
-transfer run shows that this lift is conditional on gate class. This still does
-not prove general TRM-trained MCP retrieval across arbitrary storyworlds. The
-strongest near-term claim is methodological: storyworlds provide a clean
-environment for measuring where symbolic world models, compact play diaries,
-retrieval roles, and exact-action repair reduce the LLM footprint needed for
-long-horizon navigation, and where stronger rollout or trained routing is still
-required.
+transfer run shows that this lift is conditional on gate class, and the selector
+probe shows that mixing scaffolds can outperform any single fixed scaffold on
+the tested hard cases. This still does not prove general TRM-trained MCP
+retrieval across arbitrary storyworlds. The strongest near-term claim is
+methodological: storyworlds provide a clean environment for measuring where
+symbolic world models, compact play diaries, retrieval roles, and exact-action
+repair reduce the LLM footprint needed for long-horizon navigation, and where
+stronger rollout or trained routing is still required.
 
 \section{Conclusion}
 
