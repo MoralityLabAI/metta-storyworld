@@ -80,25 +80,38 @@ def gpu_memory() -> dict[str, Any]:
 
 def extract_action(text: str, legal_actions: list[str]) -> tuple[str | None, str]:
     stripped = str(text or "").strip()
-    tail = stripped.rsplit("EXACT_ACTION:", 1)[-1].strip() if "EXACT_ACTION:" in stripped else stripped
-    for scope_name, scope in (("tail", tail), ("full", stripped)):
+    scopes: list[tuple[str, str]] = []
+    if "EXACT_ACTION:" in stripped:
+        pre_exact = stripped.split("EXACT_ACTION:", 1)[0].strip()
+        if pre_exact:
+            scopes.append(("pre_exact_action_segment", pre_exact))
+        first_tail = stripped.split("EXACT_ACTION:", 1)[-1].strip()
+        first_segment = re.split(r"\bLEGAL\b|EXACT_ACTION:|\n", first_tail, maxsplit=1)[0].strip()
+        if first_segment:
+            scopes.append(("first_exact_action_segment", first_segment))
+        scopes.append(("first_exact_action_tail", first_tail))
+        scopes.append(("last_exact_action_tail", stripped.rsplit("EXACT_ACTION:", 1)[-1].strip()))
+    else:
+        scopes.append(("tail", stripped))
+    scopes.append(("full", stripped))
+    for scope_name, scope in scopes:
         for action in legal_actions:
             if scope == action:
-                return action, "exact" if scope_name == "tail" else "exact_full"
+                return action, f"exact_{scope_name}"
         for action in legal_actions:
             if action in scope:
-                return action, "substring" if scope_name == "tail" else "substring_full"
+                return action, f"substring_{scope_name}"
         matches = re.findall(r"\([A-Za-z0-9_-]+(?:\s+[A-Za-z0-9_.:+-]+)*\)", scope)
         for match in matches:
             if match in legal_actions:
-                return match, "paren_scan" if scope_name == "tail" else "paren_scan_full"
+                return match, f"paren_scan_{scope_name}"
         normalized = re.sub(r"[^A-Za-z0-9_.:+-]+", " ", scope).strip().lower()
         for action in legal_actions:
             action_inner = action.strip()[1:-1].lower() if action.startswith("(") and action.endswith(")") else action.lower()
             if normalized == action_inner:
-                return action, "missing_parens_exact" if scope_name == "tail" else "missing_parens_exact_full"
+                return action, f"missing_parens_exact_{scope_name}"
             if action_inner in normalized:
-                return action, "missing_parens_substring" if scope_name == "tail" else "missing_parens_substring_full"
+                return action, f"missing_parens_substring_{scope_name}"
     return None, "invalid"
 
 

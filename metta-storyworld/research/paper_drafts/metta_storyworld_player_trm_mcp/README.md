@@ -18,6 +18,11 @@ repair/secret-gate hints should be injected into play `N+1`.
 - Mean score lift: about `+0.791` for MeTTa-NAV over raw.
 - Runner operated with `n_ctx=1024`, short output caps, and CUDA GGUF offload on a
   4 GB VRAM laptop GPU.
+- Scarlet Letter-style 7-turn secret-ending case study.
+- Initial 10-play run found the secret on play 1 under MeTTa-NAV, then exposed an
+  action-channel parser regression.
+- After parser repair, a 3-play confirmation reached the secret ending on all
+  MeTTa-NAV + diary plays while raw + diary missed the route.
 
 ## Next Experiment
 
@@ -45,10 +50,10 @@ preservation, and token/call cost.
 - `metta-storyworld/bridge/play_diary_mcp.py`
 - `metta-storyworld/research/local_llm_storyworld_play/qwen25_3b_gguf_cuda_nav_smoke_2026-04-30.md`
 - `metta-storyworld/research/local_llm_storyworld_play/qwen25_3b_gguf_cuda_expanded_nav_sweep_2026-04-30.md`
+- `metta-storyworld/research/local_llm_storyworld_play/scarlett_letter_nplay_2026-05-01/README.md`
 
 ## Files
 
 - `paper.tex`: working manuscript draft.
 - `figs/metta_storyworld_player_architecture.png`: architecture diagram.
 - `figs/n_play_evaluation_arms.png`: evaluation-arm diagram.
-

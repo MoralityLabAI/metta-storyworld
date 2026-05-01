@@ -189,14 +189,62 @@ important comparison is not only final score. It is whether accumulated memory
 turns repeated failure into a better next play without letting the model copy an
 illegal stale action from a prior episode.
 
+\section{Scarlet Letter N-Play Case Study}
+
+We tested the framework on a longer Scarlet Letter-style storyworld with seven
+required secret-gate actions. The secret path requires Hester to speak a hard
+truth, Dimmesdale to share hidden guilt, Pearl to ask the mercy question,
+Chillingworth to release revenge, the town council to convene a witness circle,
+Dimmesdale to confess publicly, and Hester to transform the letter into a
+community ledger. The target ending is
+\texttt{secret\_transparent\_redemptive\_truth\_circle} with score 0.97.
+
+The first 10-play run found the secret ending immediately in the MeTTa-NAV arm,
+but then exposed a scaffold failure. On plays 2--10, the NAV planner still
+recommended the correct TownCouncil action,
+\texttt{(convene-witness-circle TownCouncil ScarletLedger)}, and the small model
+often emitted that action first. It then rambled through additional legal
+actions and extra \texttt{EXACT\_ACTION:} markers. The parser selected the last
+marker instead of the first valid legal action, converting a good model output
+into \texttt{(impose-public-shame TownCouncil Hester)} and terminating in
+\texttt{punitive\_theocracy}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Scarlet Letter N-play result before and after action-channel repair.}
+  \begin{tabular}{llllr}
+    \toprule
+    Phase & Plays & Arm & Typical ending & Score \\
+    \midrule
+    Initial & 1 & MeTTa-NAV + diary & secret truth circle & 0.97 \\
+    Initial & 2--10 & raw + diary & partial symbol repair & 0.35 \\
+    Initial & 2--10 & MeTTa-NAV + diary & punitive theocracy & -0.65 \\
+    Post-fix & 1--3 & raw + diary & private exile bargain & 0.05 \\
+    Post-fix & 1--3 & MeTTa-NAV + diary & secret truth circle & 0.97 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The repair changed the action extractor to prefer the first valid legal action
+before or immediately after the first \texttt{EXACT\_ACTION:} marker, and only
+then fall back to later tails. After this fix, a 3-play confirmation recovered
+the secret ending in all three MeTTa-NAV + diary plays, while raw + diary still
+failed to reach the secret route. This case study clarifies that the hybrid
+architecture needs four components at once: symbolic NAV, compact MCP memory,
+TRM-style retrieval labels, and strict action-channel parsing. Memory alone is
+not enough if the executor can turn a correct first action into a later
+format-drift artifact.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
-does not yet prove that TRM-trained MCP retrieval improves N-play secret-ending
-discovery. That is the next paper-facing experiment. The strongest near-term
-claim is methodological: storyworlds provide a clean environment for measuring
-how symbolic world models, compact play diaries, and TRM retrieval roles combine
-to reduce the LLM footprint needed for long-horizon navigation.
+now also includes a long-scenario N-play case study in which action-channel
+repair was necessary for the memory scaffold to remain beneficial. This still
+does not prove general TRM-trained MCP retrieval across arbitrary storyworlds.
+The strongest near-term claim is methodological: storyworlds provide a clean
+environment for measuring how symbolic world models, compact play diaries,
+retrieval roles, and exact-action repair combine to reduce the LLM footprint
+needed for long-horizon navigation.
 
 \section{Conclusion}
 

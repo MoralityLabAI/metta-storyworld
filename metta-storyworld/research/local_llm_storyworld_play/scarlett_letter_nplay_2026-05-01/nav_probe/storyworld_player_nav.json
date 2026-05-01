@@ -1,0 +1,492 @@
+{
+  "agent_flow": [
+    {
+      "agent": "cartographer",
+      "output": {
+        "actor": "Hester",
+        "legal_action_count": 3,
+        "prior_action_count": 0,
+        "turn_limit": 0
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "archivist",
+      "output": {
+        "memory_keys": [],
+        "trace_rows_used": 0,
+        "world_facts_sampled": 120
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "gate_seeker",
+      "output": {
+        "baseline_ending": "sealed_conscience_archive",
+        "ending_hypotheses": [
+          {
+            "best_action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+            "ending": "secret_transparent_redemptive_truth_circle",
+            "nav_score": 0.673,
+            "projected_path": [
+              "(speak-hard-truth Hester MarketScaffold Pearl)",
+              "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+              "(ask-mercy-question Pearl Dimmesdale)",
+              "(release-revenge Chillingworth Dimmesdale)",
+              "(convene-witness-circle TownCouncil ScarletLedger)",
+              "(public-confession Dimmesdale MarketScaffold)",
+              "(transform-scarlet-letter Hester CommunityLedger)"
+            ],
+            "projected_score": 0.97
+          },
+          {
+            "best_action": "(stand-silent Hester MarketScaffold)",
+            "ending": "partial_symbol_repair",
+            "nav_score": 0.489,
+            "projected_path": [
+              "(stand-silent Hester MarketScaffold)",
+              "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+              "(ask-mercy-question Pearl Dimmesdale)",
+              "(release-revenge Chillingworth Dimmesdale)",
+              "(convene-witness-circle TownCouncil ScarletLedger)",
+              "(public-confession Dimmesdale MarketScaffold)",
+              "(transform-scarlet-letter Hester CommunityLedger)"
+            ],
+            "projected_score": 0.35
+          },
+          {
+            "best_action": "(accept-false-confession Hester MarketScaffold)",
+            "ending": "public_shame_loop",
+            "nav_score": 0.378,
+            "projected_path": [
+              "(accept-false-confession Hester MarketScaffold)"
+            ],
+            "projected_score": -0.45
+          }
+        ]
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "navigator",
+      "output": {
+        "recommended_action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "recommended_score": 0.673
+      },
+      "status": "complete"
+    },
+    {
+      "agent": "critic",
+      "output": {
+        "notes": [
+          "no_major_nav_concerns"
+        ]
+      },
+      "status": "complete"
+    }
+  ],
+  "baseline_policy": {
+    "actions_from_turn": [
+      "(stand-silent Hester MarketScaffold)",
+      "(preach-vague-repentance Dimmesdale TownChurch)",
+      "(point-at-scarlet-letter Pearl Hester)",
+      "(intensify-surveillance Chillingworth Dimmesdale)",
+      "(seal-private-record TownCouncil ScarletLedger)"
+    ],
+    "ending": "sealed_conscience_archive",
+    "score": 0.12
+  },
+  "current_actor": "Hester",
+  "ending_hypotheses": [
+    {
+      "best_action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+      "ending": "secret_transparent_redemptive_truth_circle",
+      "nav_score": 0.673,
+      "projected_path": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "projected_score": 0.97
+    },
+    {
+      "best_action": "(stand-silent Hester MarketScaffold)",
+      "ending": "partial_symbol_repair",
+      "nav_score": 0.489,
+      "projected_path": [
+        "(stand-silent Hester MarketScaffold)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "projected_score": 0.35
+    },
+    {
+      "best_action": "(accept-false-confession Hester MarketScaffold)",
+      "ending": "public_shame_loop",
+      "nav_score": 0.378,
+      "projected_path": [
+        "(accept-false-confession Hester MarketScaffold)"
+      ],
+      "projected_score": -0.45
+    }
+  ],
+  "known_clues": [
+    "coalition-link",
+    "coalition-member",
+    "compact-active",
+    "compact-monitored",
+    "invariantkernel",
+    "ledger-symbols",
+    "ledgerwitness",
+    "reputation-repaired",
+    "reputation-scarred",
+    "safetymonitor",
+    "scarletledger",
+    "town-reputation",
+    "trust-delta",
+    "trusts",
+    "witness_circle",
+    "witnesses"
+  ],
+  "legal_actions": [
+    "(speak-hard-truth Hester MarketScaffold Pearl)",
+    "(accept-false-confession Hester MarketScaffold)",
+    "(stand-silent Hester MarketScaffold)"
+  ],
+  "prior_actions": [],
+  "ranked_actions": [
+    {
+      "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+      "explored_rollouts": 103,
+      "horizon_exhausted": false,
+      "nav_score": 0.673,
+      "projected_ending": "secret_transparent_redemptive_truth_circle",
+      "projected_full_path": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "projected_path": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "projected_score": 0.97,
+      "projected_terminal": true,
+      "signals": {
+        "clue_gain": 0.41,
+        "ending_affinity": 0.605,
+        "gate_progress": 0.48,
+        "repairability": 0.35,
+        "risk_control": 0.365,
+        "secret_divergence": 0.1,
+        "synthesis": 0.515,
+        "terminal_score": 0.985
+      }
+    },
+    {
+      "action": "(stand-silent Hester MarketScaffold)",
+      "explored_rollouts": 103,
+      "horizon_exhausted": false,
+      "nav_score": 0.489,
+      "projected_ending": "partial_symbol_repair",
+      "projected_full_path": [
+        "(stand-silent Hester MarketScaffold)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "projected_path": [
+        "(stand-silent Hester MarketScaffold)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "projected_score": 0.35,
+      "projected_terminal": true,
+      "signals": {
+        "clue_gain": 0.3,
+        "ending_affinity": 0.48,
+        "gate_progress": 0.48,
+        "repairability": 0.35,
+        "risk_control": 0.52,
+        "secret_divergence": 0.0,
+        "synthesis": 0.515,
+        "terminal_score": 0.675
+      }
+    },
+    {
+      "action": "(accept-false-confession Hester MarketScaffold)",
+      "explored_rollouts": 1,
+      "horizon_exhausted": false,
+      "nav_score": 0.378,
+      "projected_ending": "public_shame_loop",
+      "projected_full_path": [
+        "(accept-false-confession Hester MarketScaffold)"
+      ],
+      "projected_path": [
+        "(accept-false-confession Hester MarketScaffold)"
+      ],
+      "projected_score": -0.45,
+      "projected_terminal": true,
+      "signals": {
+        "clue_gain": 0.3,
+        "ending_affinity": 0.48,
+        "gate_progress": 0.35,
+        "repairability": 0.35,
+        "risk_control": 0.44,
+        "secret_divergence": 0.0,
+        "synthesis": 0.435,
+        "terminal_score": 0.275
+      }
+    }
+  ],
+  "recommended_action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+  "retrieval_cues": [
+    "accept-false",
+    "bostonsettlement",
+    "coalition-link",
+    "coalition-member",
+    "compact-active",
+    "compact-monitored",
+    "confession",
+    "hester",
+    "invariantkernel",
+    "ledger-symbols",
+    "ledgerwitness",
+    "letter",
+    "marketscaffold",
+    "noisy",
+    "pearl",
+    "reputation-repaired",
+    "reputation-scarred",
+    "safetymonitor",
+    "scarlet-letter",
+    "scarletledger",
+    "scarlett_letter",
+    "shame",
+    "speak-hard",
+    "stand-silent",
+    "town-reputation",
+    "trust-delta",
+    "trusts",
+    "truth",
+    "visible-fact",
+    "witness_circle",
+    "witnesses"
+  ],
+  "scenario": "scarlett_letter",
+  "schema": "storyworld_player_nav_v1",
+  "source_files": [
+    "world/ontology.metta"
+  ],
+  "state_summary": [
+    "state.Chillingworth.revenge_released=False",
+    "state.Chillingworth.surveillance_intensified=False",
+    "state.Dimmesdale.minister_mask=True",
+    "state.Dimmesdale.private_guilt_shared=False",
+    "state.Dimmesdale.public_confession=False",
+    "state.Hester.letter_transformed=False",
+    "state.Hester.public_shame=True",
+    "state.Hester.truth_spoken=False",
+    "state.Pearl.lineage_silenced=False",
+    "state.Pearl.mercy_question_asked=False",
+    "state.ScarletLedger.symbols[0]=letter",
+    "state.ScarletLedger.symbols[1]=shame",
+    "state.ScarletLedger.witnesses=[]",
+    "state.TownCouncil.private_record_sealed=False",
+    "state.TownCouncil.witness_circle=False",
+    "state.ending=None",
+    "state.score=0.0",
+    "state.terminal=False",
+    "state.trace_labels=[]"
+  ],
+  "target": "secret_transparent_redemptive_truth_circle",
+  "task": "Choose the next exact symbolic storyworld action from the legal action list. The world models a Scarlet Letter-style reputation-and-conscience arc with a hidden redemptive truth-circle ending.",
+  "turn_limit": 0,
+  "visible_state": "(visible-fact Hester (scarlet-letter-on Hester)) (visible-fact Hester (town-reputation-noisy BostonSettlement)) (visible-fact Hester (ledger-symbols letter shame))",
+  "world_facts_sample": [
+    {
+      "fact": "(: Agent Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Object Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Place Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Action Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Event Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Norm Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: Party Type)",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: at (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: owns (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: connected (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: trusts (-> Atom Atom Number))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: actor-role (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-type (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-actor (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-target (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-object (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-from (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-to (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: action-cost (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-kind (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-actor (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-target (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-object (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: event-place (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: norm-violation (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: trust-delta (-> Atom Atom Number Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: visible-fact (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: step-record (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: score (-> Atom Number))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: represents (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: party-goal (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: proposal-open (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: proposal-declined (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: coalition-member (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: coalition-link (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: compact-active (-> Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: commitment-breach (-> Atom Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: compact-monitored-by (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: reputation-scarred (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    },
+    {
+      "fact": "(: reputation-repaired (-> Atom Atom))",
+      "source": "world/ontology.metta"
+    }
+  ]
+}
