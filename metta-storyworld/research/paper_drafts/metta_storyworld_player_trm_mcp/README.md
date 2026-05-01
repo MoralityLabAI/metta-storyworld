@@ -51,6 +51,12 @@ repair/secret-gate hints should be injected into play `N+1`.
 - A turn-level router keyed by scenario, actor, legal-action set, and immediate
   feedback flags preserves the seven-target result while replacing several
   scenario-level full-NAV choices with raw or visible scaffolds.
+- A semantic-NAV probe adds variables, character/entity relationships,
+  themes/motifs, risk flags, and threshold hypotheses as a fifth scaffold arm.
+  It solves Scarlet after risk tightening and cleanly solves the quantum,
+  distributed Atomspace, and diplomatic memory worlds, while still failing or
+  only partially repairing medicine and release-council cases that need stronger
+  repair policy or full routing.
 
 ## Next Experiment
 
@@ -87,6 +93,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/learned_scaffold_router_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/costaware_scaffold_router_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/turnlevel_scaffold_router_probe_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/semantic_nav_probe_2026-05-01/README.md`
 
 ## Files
 

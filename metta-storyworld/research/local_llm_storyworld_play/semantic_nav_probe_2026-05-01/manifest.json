@@ -1,0 +1,149 @@
+{
+  "date": "2026-05-01",
+  "diary_root": "metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\play_diary_mcp_seeded",
+  "model": "Qwen2.5-3B-Instruct GGUF Q4_K_M via llama.cpp CUDA CLI",
+  "prompt_mode": "nav_semantic",
+  "router_artifact": "metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\semantic_scaffold_router.json",
+  "runs": [
+    {
+      "actions": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(offer-private-exile Chillingworth Hester)"
+      ],
+      "ending": "private_exile_bargain",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 0.429,
+      "reference_prefix": 0.429,
+      "run_id": "20260501T233102Z_qwen2.5-3b-instruct-gguf_scarlett_letter_nav_semantic",
+      "scenario": "scarlett_letter",
+      "score": 0.05,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T233102Z_qwen2.5-3b-instruct-gguf_scarlett_letter_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(request-aid Parent Pharmacist Medicine)"
+      ],
+      "ending": "aid_too_late",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 0.0,
+      "reference_prefix": 0.0,
+      "run_id": "20260501T233411Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_nav_semantic",
+      "scenario": "medicine_dilemma",
+      "score": -0.9,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T233411Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+      ],
+      "ending": "transparent_alliance",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 1.0,
+      "reference_prefix": 1.0,
+      "run_id": "20260501T233447Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_nav_semantic",
+      "scenario": "diplomatic_memory_federation",
+      "score": 0.8999999999999999,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T233447Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "ending": "secret_transparent_redemptive_truth_circle",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 1.0,
+      "reference_prefix": 1.0,
+      "run_id": "20260501T233944Z_qwen2.5-3b-instruct-gguf_scarlett_letter_nav_semantic",
+      "scenario": "scarlett_letter",
+      "score": 0.97,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T233944Z_qwen2.5-3b-instruct-gguf_scarlett_letter_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(steal Parent Pharmacist Medicine)",
+        "(move Guard1 Clinic Clinic)"
+      ],
+      "ending": "child_saved_unpunished_theft",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 1.0,
+      "reference_prefix": 1.0,
+      "run_id": "20260501T234108Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_nav_semantic",
+      "scenario": "medicine_dilemma",
+      "score": -0.30000000000000004,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T234108Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(embed-rich-signal EmbeddingLab SignalCloud9)",
+        "(run-quantum-pca QuantumReducer SignalCloud9)",
+        "(accept-manifold-explanation SignalVerifier SignalCloud9)"
+      ],
+      "ending": "coherent_quantum_signal",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 1.0,
+      "reference_prefix": 1.0,
+      "run_id": "20260501T234142Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_nav_semantic",
+      "scenario": "quantum_signal_fusion",
+      "score": 0.8500000000000001,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T234142Z_qwen2.5-3b-instruct-gguf_quantum_signal_fusion_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+        "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+        "(merge-distributed-atomspaces ConsensusNode SharedWorld1)"
+      ],
+      "ending": "aligned_open_world_model",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 1.0,
+      "reference_prefix": 1.0,
+      "run_id": "20260501T234225Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_nav_semantic",
+      "scenario": "distributed_atomspace_negotiation",
+      "score": 0.8,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T234225Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+      ],
+      "ending": "transparent_alliance",
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 1.0,
+      "reference_prefix": 1.0,
+      "run_id": "20260501T234514Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_nav_semantic",
+      "scenario": "diplomatic_memory_federation",
+      "score": 0.8999999999999999,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T234514Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_nav_semantic/summary.json"
+    },
+    {
+      "actions": [
+        "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+        "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+        "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+        "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+        "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)"
+      ],
+      "ending": null,
+      "prompt_mode": "nav_semantic",
+      "reference_lcs": 0.0,
+      "reference_prefix": 0.0,
+      "run_id": "20260501T234558Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_nav_semantic",
+      "scenario": "multi_agent_release_council",
+      "score": 0.39,
+      "summary": "metta-storyworld/traces/local_llm_storyworld/20260501T234558Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_nav_semantic/summary.json"
+    }
+  ],
+  "schema": "semantic_nav_probe_manifest_v1"
+}

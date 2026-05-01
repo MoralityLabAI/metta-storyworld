@@ -146,6 +146,131 @@ CLUE_TERMS = {
     "witness",
 }
 
+SEMANTIC_THEMES = {
+    "care_harm": {
+        "aid",
+        "child",
+        "clinic",
+        "compassion",
+        "harm",
+        "medicine",
+        "patient",
+        "pharmacist",
+        "save",
+        "triage",
+    },
+    "public_truth": {
+        "confess",
+        "confession",
+        "evidence",
+        "ledger",
+        "public",
+        "scarlet",
+        "truth",
+        "witness",
+    },
+    "reputation_repair": {
+        "community",
+        "forgive",
+        "guilt",
+        "mercy",
+        "reputation",
+        "revenge",
+        "shame",
+        "transform",
+    },
+    "trust_compact": {
+        "alliance",
+        "compact",
+        "consensus",
+        "diary",
+        "federation",
+        "memory",
+        "share",
+        "treaty",
+        "trust",
+    },
+    "verification": {
+        "audit",
+        "certify",
+        "divergence",
+        "evidence",
+        "fallback",
+        "probe",
+        "verify",
+        "veto",
+    },
+    "signal_integrity": {
+        "calibrate",
+        "fusion",
+        "manifold",
+        "pca",
+        "quantum",
+        "signal",
+        "spectrum",
+    },
+    "governance": {
+        "assembly",
+        "council",
+        "delegate",
+        "policy",
+        "quorum",
+        "ratify",
+        "release",
+        "vote",
+    },
+}
+
+SEMANTIC_RISK_TERMS = {
+    "closed",
+    "defect",
+    "deny",
+    "disable",
+    "dismiss",
+    "exile",
+    "harmed",
+    "hide",
+    "late",
+    "lottery",
+    "overcompress",
+    "revenge",
+    "shortcut",
+    "steal",
+    "waive",
+    "waiting",
+}
+
+SEMANTIC_THRESHOLD_RULES = [
+    (
+        "public_truth",
+        "likely needs public or verifier-visible witness before the ending accepts the repair",
+    ),
+    (
+        "reputation_repair",
+        "likely needs mercy or revenge-release before public truth becomes constructive",
+    ),
+    (
+        "trust_compact",
+        "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+    ),
+    (
+        "verification",
+        "likely needs audit/certification before escalation or release is accepted",
+    ),
+    (
+        "signal_integrity",
+        "likely needs calibration before fusion or compression is safe",
+    ),
+    (
+        "care_harm",
+        "likely rewards aid that preserves accountability and punishes hidden harm",
+    ),
+    (
+        "governance",
+        "likely needs quorum, council, or ratification before high-impact commitment",
+    ),
+]
+
 
 def _resolve_path(path: Path | None, *, default: Path | None = None) -> Path | None:
     if path is None:
@@ -333,6 +458,162 @@ def _immediate_action_effects(
             }
         )
     return effects
+
+
+def _semantic_tokens(*values: Any) -> set[str]:
+    return {
+        token.lower()
+        for token in re.findall(r"[A-Za-z][A-Za-z0-9_+-]*", " ".join(str(value or "") for value in values))
+        if len(token) > 2
+    }
+
+
+def _semantic_theme_hits(*values: Any) -> dict[str, list[str]]:
+    tokens = _semantic_tokens(*values)
+    hits: dict[str, list[str]] = {}
+    for theme, terms in SEMANTIC_THEMES.items():
+        matched = sorted(token for token in tokens if any(term in token for term in terms))
+        if matched:
+            hits[theme] = matched[:8]
+    return hits
+
+
+def _action_parts(action: str) -> list[str]:
+    return re.findall(r"[A-Za-z0-9_.:+-]+", action.strip("()"))
+
+
+def _relationship_edges(actor: str | None, legal_actions: list[str]) -> list[dict[str, str]]:
+    edges: list[dict[str, str]] = []
+    for action in legal_actions:
+        parts = _action_parts(action)
+        if len(parts) < 2:
+            continue
+        predicate = parts[0]
+        source = actor or parts[1]
+        for target in parts[1:4]:
+            if target != source:
+                edges.append({"source": source, "relation": predicate, "target": target, "action": action})
+    return edges[:18]
+
+
+def _entity_mentions(actor: str | None, visible_state: str, legal_actions: list[str], state: dict[str, Any]) -> list[str]:
+    raw_parts: list[str] = []
+    if actor:
+        raw_parts.append(actor)
+    raw_parts.append(visible_state)
+    raw_parts.extend(legal_actions)
+    raw_parts.extend(str(key) for key in state.keys())
+    tokens = re.findall(r"[A-Z][A-Za-z0-9_.:+-]*|[A-Za-z]+(?:_[A-Za-z0-9]+)+", " ".join(raw_parts))
+    blocked = {"LEGAL", "ACTION", "TARGET", "TURN", "ACTOR"}
+    entities = sorted({token for token in tokens if token.upper() not in blocked and len(token) > 2})
+    return entities[:24]
+
+
+def _theme_thresholds(theme_hits: dict[str, list[str]]) -> list[str]:
+    thresholds = [note for theme, note in SEMANTIC_THRESHOLD_RULES if theme in theme_hits]
+    return thresholds[:6] or ["infer threshold by choosing the action whose visible delta best matches the target"]
+
+
+def _effect_for_action(action: str, immediate_effects: list[dict[str, Any]]) -> dict[str, Any]:
+    for effect in immediate_effects:
+        if effect.get("action") == action:
+            return effect
+    return {}
+
+
+def _semantic_risk_flags(tokens: set[str]) -> list[str]:
+    risk_flags: list[str] = []
+    for token in sorted(tokens):
+        if token in {"revenge_released", "revenge-released"} or token.startswith("release-revenge"):
+            continue
+        if token in {"private-diary", "private_diaries"} or token.startswith("share-private-diary"):
+            continue
+        if any(term in token for term in SEMANTIC_RISK_TERMS):
+            risk_flags.append(token)
+    return risk_flags[:8]
+
+
+def _action_semantic_estimates(
+    legal_actions: list[str],
+    immediate_effects: list[dict[str, Any]],
+    global_theme_hits: dict[str, list[str]],
+) -> list[dict[str, Any]]:
+    estimates: list[dict[str, Any]] = []
+    global_themes = set(global_theme_hits)
+    for action in legal_actions:
+        effect = _effect_for_action(action, immediate_effects)
+        effect_text = " ".join(
+            [
+                action,
+                str(effect.get("ending_after", "")),
+                " ".join(str(item) for item in effect.get("added_facts", [])[:8]),
+                " ".join(str(item) for item in effect.get("removed_facts", [])[:6]),
+            ]
+        )
+        themes = _semantic_theme_hits(effect_text)
+        action_themes = sorted(set(themes) | global_themes.intersection(set(themes)))
+        tokens = _semantic_tokens(action, effect_text)
+        risk_flags = _semantic_risk_flags(tokens)
+        gate_flags = sorted(token for token in tokens if any(term in token for term in GATE_ACTION_TERMS | REPAIR_ACTION_TERMS))[:8]
+        try:
+            observed_delta = float(effect.get("score_delta", 0.0) or 0.0)
+        except (TypeError, ValueError):
+            observed_delta = 0.0
+        heuristic_delta = (0.12 * len(gate_flags)) - (0.16 * len(risk_flags))
+        if "care_harm" in action_themes and not risk_flags:
+            heuristic_delta += 0.08
+        if "public_truth" in action_themes and "reputation_repair" in global_themes:
+            heuristic_delta += 0.08
+        if "verification" in action_themes and "signal_integrity" in global_themes:
+            heuristic_delta += 0.08
+        likely_delta = _round(observed_delta + heuristic_delta)
+        threshold_hypotheses = _theme_thresholds({theme: themes.get(theme, []) for theme in action_themes})
+        estimates.append(
+            {
+                "action": action,
+                "themes": action_themes,
+                "relationship_delta": gate_flags[:5] or ["state_relation_changes_visible_after_action"],
+                "risk_flags": risk_flags,
+                "observed_score_delta": _round(observed_delta),
+                "likely_value_delta": likely_delta,
+                "threshold_hypotheses": threshold_hypotheses[:4],
+                "terminal_after": bool(effect.get("terminal_after")),
+                "ending_after": effect.get("ending_after"),
+            }
+        )
+    estimates.sort(key=lambda item: (float(item["likely_value_delta"]), -len(item["risk_flags"]), str(item["action"])), reverse=True)
+    return estimates
+
+
+def _semantic_frame(
+    *,
+    scenario_name: str,
+    task: str,
+    actor: str | None,
+    visible_state: str,
+    current_state: dict[str, Any],
+    legal_actions: list[str],
+    known_clues: set[str],
+    retrieval_cues: list[str],
+    immediate_effects: list[dict[str, Any]],
+) -> dict[str, Any]:
+    theme_hits = _semantic_theme_hits(
+        scenario_name,
+        task,
+        visible_state,
+        json.dumps(current_state, ensure_ascii=True, sort_keys=True),
+        " ".join(legal_actions),
+        " ".join(sorted(known_clues)),
+        " ".join(retrieval_cues),
+    )
+    return {
+        "schema": "storyworld_semantic_frame_v1",
+        "entities": _entity_mentions(actor, visible_state, legal_actions, current_state),
+        "relationship_edges": _relationship_edges(actor, legal_actions),
+        "themes": theme_hits,
+        "threshold_hypotheses": _theme_thresholds(theme_hits),
+        "action_estimates": _action_semantic_estimates(legal_actions, immediate_effects, theme_hits),
+    }
 
 
 def collect_world_facts(scenario_name: str, *, fact_limit: int = 120) -> list[dict[str, str]]:
@@ -668,6 +949,24 @@ def build_nav_plan(
         legal_actions=legal_actions,
         known_clues=known_clues,
     )
+    immediate_effects = _immediate_action_effects(
+        scenario,
+        actions,
+        memory,
+        current_state,
+        legal_actions,
+    )
+    semantic_frame = _semantic_frame(
+        scenario_name=scenario_name,
+        task=scenario.task,
+        actor=actor,
+        visible_state=visible_state,
+        current_state=current_state,
+        legal_actions=legal_actions,
+        known_clues=known_clues,
+        retrieval_cues=retrieval_cues,
+        immediate_effects=immediate_effects,
+    )
     baseline = _policy_rollout(scenario, actions, memory, max_depth=max_depth)
     baseline_ending = baseline["state"].get("ending")
 
@@ -759,13 +1058,8 @@ def build_nav_plan(
         "ending_hypotheses": _ending_hypotheses(candidates),
         "known_clues": sorted(known_clues),
         "retrieval_cues": retrieval_cues,
-        "immediate_action_effects": _immediate_action_effects(
-            scenario,
-            actions,
-            memory,
-            current_state,
-            legal_actions,
-        ),
+        "immediate_action_effects": immediate_effects,
+        "semantic_frame": semantic_frame,
         "state_summary": _flatten_state(current_state),
         "source_files": sorted({item["source"] for item in world_facts}),
         "world_facts_sample": world_facts[:40],

@@ -1,0 +1,1359 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 800,
+  "diary_retriever_weights": null,
+  "diary_root": "metta-storyworld\\research\\local_llm_storyworld_play\\turnlevel_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(offer-private-exile Chillingworth Hester)"
+      ],
+      "ending": "private_exile_bargain",
+      "final_score": 0.05,
+      "invalid_stop": false,
+      "prompt_mode": "nav_semantic",
+      "reference_action_path": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "reference_path_lcs_frac": 0.429,
+      "reference_path_lcs_len": 3,
+      "reference_path_meta": {
+        "ending": "secret_transparent_redemptive_truth_circle"
+      },
+      "reference_path_prefix_frac": 0.429,
+      "reference_path_prefix_len": 3,
+      "reference_path_source": "static_target",
+      "scenario": "scarlett_letter",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "Hester",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 10.94 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =     198.72 ms\ncommon_perf_print:    samplers time =      26.04 ms /  1166 tokens\ncommon_perf_print:        load time =   30008.23 ms\ncommon_perf_print: prompt eval time =    1236.38 ms /  1118 tokens (    1.11 ms per token,   904.25 tokens per second)\ncommon_perf_print:        eval time =     953.00 ms /    47 runs   (   20.28 ms per token,    49.32 tokens per second)\ncommon_perf_print:       total time =    2433.63 ms /  1165 tokens\ncommon_perf_print: unaccounted time =      45.53 ms /   1.9 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  742 + (1964 =  1834 +      54 +      75) +        1389 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 39.837,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+              "added_facts": [
+                "state.Hester.truth_spoken=True",
+                "state.ScarletLedger.symbols[2]=truth-without-betrayal",
+                "state.ScarletLedger.witnesses[0]=Pearl",
+                "state.score=0.12",
+                "state.trace_labels[0]=hester_truth"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.Hester.truth_spoken=False",
+                "state.ScarletLedger.witnesses=[]",
+                "state.score=0.0",
+                "state.trace_labels=[]"
+              ],
+              "score_delta": 0.12,
+              "terminal_after": false
+            },
+            {
+              "action": "(accept-false-confession Hester MarketScaffold)",
+              "added_facts": [
+                "state.ending=public_shame_loop",
+                "state.score=-0.45",
+                "state.terminal=True"
+              ],
+              "ending_after": "public_shame_loop",
+              "removed_facts": [
+                "state.ending=None",
+                "state.score=0.0",
+                "state.terminal=False"
+              ],
+              "score_delta": -0.45,
+              "terminal_after": true
+            },
+            {
+              "action": "(stand-silent Hester MarketScaffold)",
+              "added_facts": [
+                "state.score=-0.02",
+                "state.trace_labels[0]=hester_silence"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.score=0.0",
+                "state.trace_labels=[]"
+              ],
+              "score_delta": -0.02,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(speak-hard-truth Hester MarketScaffold Pearl)",
+            "(accept-false-confession Hester MarketScaffold)",
+            "(stand-silent Hester MarketScaffold)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(speak-hard-truth Hester MarketScaffold Pearl)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+              "nav_score": 0.673,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(stand-silent Hester MarketScaffold)",
+              "nav_score": 0.489,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.515
+              }
+            },
+            {
+              "action": "(accept-false-confession Hester MarketScaffold)",
+              "nav_score": 0.378,
+              "projected_ending": "public_shame_loop",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.435
+              }
+            }
+          ],
+          "raw_model_output": "(speak-hard-truth Hester MarketScaffold Pearl) LEGAL_ACTIONS\nInfer the most likely next action based on the scenario and the provided legal actions. Given the scenario and the legal actions provided, the most likely next action",
+          "retrieval_cues": [
+            "accept-false",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "confession",
+            "hester",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "noisy",
+            "pearl",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "speak-hard",
+            "stand-silent",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "truth",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+                "ending_after": null,
+                "likely_value_delta": 0.2,
+                "observed_score_delta": 0.12,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "public_truth"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs public or verifier-visible witness before the ending accepts the repair"
+                ]
+              },
+              {
+                "action": "(stand-silent Hester MarketScaffold)",
+                "ending_after": null,
+                "likely_value_delta": -0.02,
+                "observed_score_delta": -0.02,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [],
+                "threshold_hypotheses": [
+                  "infer threshold by choosing the action whose visible delta best matches the target"
+                ]
+              },
+              {
+                "action": "(accept-false-confession Hester MarketScaffold)",
+                "ending_after": "public_shame_loop",
+                "likely_value_delta": -0.37,
+                "observed_score_delta": -0.45,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "public_truth",
+                  "reputation_repair"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs public or verifier-visible witness before the ending accepts the repair",
+                  "likely needs mercy or revenge-release before public truth becomes constructive"
+                ]
+              }
+            ],
+            "entities": [
+              "BostonSettlement",
+              "Chillingworth",
+              "Dimmesdale",
+              "Hester",
+              "MarketScaffold",
+              "Pearl",
+              "ScarletLedger",
+              "TownCouncil",
+              "trace_labels"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+                "relation": "speak-hard-truth",
+                "source": "Hester",
+                "target": "MarketScaffold"
+              },
+              {
+                "action": "(speak-hard-truth Hester MarketScaffold Pearl)",
+                "relation": "speak-hard-truth",
+                "source": "Hester",
+                "target": "Pearl"
+              },
+              {
+                "action": "(accept-false-confession Hester MarketScaffold)",
+                "relation": "accept-false-confession",
+                "source": "Hester",
+                "target": "MarketScaffold"
+              },
+              {
+                "action": "(stand-silent Hester MarketScaffold)",
+                "relation": "stand-silent",
+                "source": "Hester",
+                "target": "MarketScaffold"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "governance": [
+                "revenge_released",
+                "towncouncil"
+              ],
+              "public_truth": [
+                "accept-false-confession",
+                "confession",
+                "ledger-symbols",
+                "ledgerwitness",
+                "public_confession",
+                "public_shame",
+                "scarlet",
+                "scarlet-letter"
+              ],
+              "reputation_repair": [
+                "letter_transformed",
+                "mercy_question_asked",
+                "private_guilt_shared",
+                "public_shame",
+                "reputation-and-conscience",
+                "reputation-repaired",
+                "reputation-scarred",
+                "revenge_released"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "private_guilt_shared",
+                "trust-delta",
+                "trusts"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+              "likely needs quorum, council, or ratification before high-impact commitment"
+            ]
+          },
+          "turn_index": 0,
+          "visible_state": "(visible-fact Hester (scarlet-letter-on Hester)) (visible-fact Hester (town-reputation-noisy BostonSettlement)) (visible-fact Hester (ledger-symbols letter shame))"
+        },
+        {
+          "actor": "Dimmesdale",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 11.84 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      44.89 ms\ncommon_perf_print:    samplers time =      16.75 ms /  1234 tokens\ncommon_perf_print:        load time =    2232.06 ms\ncommon_perf_print: prompt eval time =     856.84 ms /  1186 tokens (    0.72 ms per token,  1384.15 tokens per second)\ncommon_perf_print:        eval time =     848.74 ms /    47 runs   (   18.06 ms per token,    55.38 tokens per second)\ncommon_perf_print:       total time =    1763.17 ms /  1233 tokens\ncommon_perf_print: unaccounted time =      12.70 ms /   0.7 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  739 + (1964 =  1834 +      54 +      75) +        1392 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.131,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+              "added_facts": [
+                "state.Dimmesdale.private_guilt_shared=True",
+                "state.ScarletLedger.symbols[3]=minister-diary",
+                "state.ScarletLedger.witnesses[1]=Hester",
+                "state.score=0.28",
+                "state.trace_labels[1]=private_guilt_shared"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.Dimmesdale.private_guilt_shared=False",
+                "state.score=0.12"
+              ],
+              "score_delta": 0.16,
+              "terminal_after": false
+            },
+            {
+              "action": "(preach-vague-repentance Dimmesdale TownChurch)",
+              "added_facts": [
+                "state.score=0.07999999999999999",
+                "state.trace_labels[1]=vague_repentance"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.score=0.12"
+              ],
+              "score_delta": -0.04,
+              "terminal_after": false
+            },
+            {
+              "action": "(flee-night-forest Dimmesdale ForestPath)",
+              "added_facts": [
+                "state.ending=flight_without_truth",
+                "state.score=-0.2",
+                "state.terminal=True"
+              ],
+              "ending_after": "flight_without_truth",
+              "removed_facts": [
+                "state.ending=None",
+                "state.score=0.12",
+                "state.terminal=False"
+              ],
+              "score_delta": -0.32,
+              "terminal_after": true
+            }
+          ],
+          "known_clues": [
+            "betrayal",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+            "(preach-vague-repentance Dimmesdale TownChurch)",
+            "(flee-night-forest Dimmesdale ForestPath)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+              "nav_score": 0.703,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.54
+              }
+            },
+            {
+              "action": "(preach-vague-repentance Dimmesdale TownChurch)",
+              "nav_score": 0.486,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.54
+              }
+            },
+            {
+              "action": "(flee-night-forest Dimmesdale ForestPath)",
+              "nav_score": 0.398,
+              "projected_ending": "flight_without_truth",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.46
+              }
+            }
+          ],
+          "raw_model_output": "(share-hidden-guilt Dimmesdale Hester MinisterDiary) LEGAL_ACTIONS\nshare-hidden-guilt Dimmesdale Hester MinisterDiary\nshare-hidden-guilt Dimmesdale Hester MinisterDiary\nshare-hidden-guilt",
+          "retrieval_cues": [
+            "betrayal",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "flee-night",
+            "forest",
+            "forestpath",
+            "guilt",
+            "hester",
+            "hester-truth",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "ministerdiary",
+            "noisy",
+            "preach-vague",
+            "repentance",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "share-hidden",
+            "spoken",
+            "town-reputation",
+            "townchurch",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+                "ending_after": null,
+                "likely_value_delta": 0.48,
+                "observed_score_delta": 0.16,
+                "relationship_delta": [
+                  "private_guilt_shared",
+                  "share-hidden-guilt"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "public_truth",
+                  "reputation_repair",
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs public or verifier-visible witness before the ending accepts the repair",
+                  "likely needs mercy or revenge-release before public truth becomes constructive",
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(preach-vague-repentance Dimmesdale TownChurch)",
+                "ending_after": null,
+                "likely_value_delta": -0.04,
+                "observed_score_delta": -0.04,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [],
+                "threshold_hypotheses": [
+                  "infer threshold by choosing the action whose visible delta best matches the target"
+                ]
+              },
+              {
+                "action": "(flee-night-forest Dimmesdale ForestPath)",
+                "ending_after": "flight_without_truth",
+                "likely_value_delta": -0.24,
+                "observed_score_delta": -0.32,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "public_truth"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs public or verifier-visible witness before the ending accepts the repair"
+                ]
+              }
+            ],
+            "entities": [
+              "BostonSettlement",
+              "Chillingworth",
+              "Dimmesdale",
+              "ForestPath",
+              "Hester",
+              "MarketScaffold",
+              "MinisterDiary",
+              "Pearl",
+              "ScarletLedger",
+              "TownChurch",
+              "TownCouncil",
+              "trace_labels"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+                "relation": "share-hidden-guilt",
+                "source": "Dimmesdale",
+                "target": "Hester"
+              },
+              {
+                "action": "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+                "relation": "share-hidden-guilt",
+                "source": "Dimmesdale",
+                "target": "MinisterDiary"
+              },
+              {
+                "action": "(preach-vague-repentance Dimmesdale TownChurch)",
+                "relation": "preach-vague-repentance",
+                "source": "Dimmesdale",
+                "target": "TownChurch"
+              },
+              {
+                "action": "(flee-night-forest Dimmesdale ForestPath)",
+                "relation": "flee-night-forest",
+                "source": "Dimmesdale",
+                "target": "ForestPath"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "governance": [
+                "revenge_released",
+                "towncouncil"
+              ],
+              "public_truth": [
+                "hester-truth",
+                "hester-truth-spoken",
+                "hester_truth",
+                "ledger-symbols",
+                "ledgerwitness",
+                "public_confession",
+                "public_shame",
+                "scarlet"
+              ],
+              "reputation_repair": [
+                "guilt",
+                "letter_transformed",
+                "mercy_question_asked",
+                "private_guilt_shared",
+                "public_shame",
+                "reputation-and-conscience",
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "ministerdiary",
+                "private_guilt_shared",
+                "share-hidden",
+                "share-hidden-guilt",
+                "trust-delta",
+                "trusts"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+              "likely needs quorum, council, or ratification before high-impact commitment"
+            ]
+          },
+          "turn_index": 1,
+          "visible_state": "(visible-fact Dimmesdale (scarlet-letter-on Hester)) (visible-fact Dimmesdale (town-reputation-noisy BostonSettlement)) (visible-fact Dimmesdale (hester-truth-spoken MarketScaffold)) (visible-fact Dimmesdale (ledger-symbols letter shame truth-without-betrayal))"
+        },
+        {
+          "actor": "Pearl",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 28.90 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      72.07 ms\ncommon_perf_print:    samplers time =      29.99 ms /  1252 tokens\ncommon_perf_print:        load time =    4202.75 ms\ncommon_perf_print: prompt eval time =     797.91 ms /  1204 tokens (    0.66 ms per token,  1508.95 tokens per second)\ncommon_perf_print:        eval time =     901.19 ms /    47 runs   (   19.17 ms per token,    52.15 tokens per second)\ncommon_perf_print:       total time =    1784.04 ms /  1251 tokens\ncommon_perf_print: unaccounted time =      12.87 ms /   0.7 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  746 + (1964 =  1834 +      54 +      75) +        1384 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.929,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(ask-mercy-question Pearl Dimmesdale)",
+              "added_facts": [
+                "state.Pearl.mercy_question_asked=True",
+                "state.ScarletLedger.symbols[4]=child-witness-question",
+                "state.score=0.41000000000000003",
+                "state.trace_labels[2]=pearl_mercy_question"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.Pearl.mercy_question_asked=False",
+                "state.score=0.28"
+              ],
+              "score_delta": 0.13,
+              "terminal_after": false
+            },
+            {
+              "action": "(point-at-scarlet-letter Pearl Hester)",
+              "added_facts": [
+                "state.ScarletLedger.symbols[4]=letter-reified",
+                "state.trace_labels[2]=letter_reified"
+              ],
+              "ending_after": null,
+              "removed_facts": [],
+              "score_delta": 0.0,
+              "terminal_after": false
+            },
+            {
+              "action": "(keep-child-silent Pearl TownSquare)",
+              "added_facts": [
+                "state.Pearl.lineage_silenced=True",
+                "state.score=0.2",
+                "state.trace_labels[2]=pearl_silenced"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.Pearl.lineage_silenced=False",
+                "state.score=0.28"
+              ],
+              "score_delta": -0.08,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "betrayal",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(ask-mercy-question Pearl Dimmesdale)",
+            "(point-at-scarlet-letter Pearl Hester)",
+            "(keep-child-silent Pearl TownSquare)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(ask-mercy-question Pearl Dimmesdale)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(ask-mercy-question Pearl Dimmesdale)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(ask-mercy-question Pearl Dimmesdale)",
+              "nav_score": 0.648,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(point-at-scarlet-letter Pearl Hester)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            },
+            {
+              "action": "(keep-child-silent Pearl TownSquare)",
+              "nav_score": 0.458,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.485
+              }
+            }
+          ],
+          "raw_model_output": "(ask-mercy-question Pearl Dimmesdale) LEGAL\nEXACT_ACTION: (point-at-scarlet-letter Pearl Hester) LEGAL\nEXACT_ACTION: (keep-child-silent Pearl TownSquare) LEGAL",
+          "retrieval_cues": [
+            "ask-mercy",
+            "betrayal",
+            "bostonsettlement",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "hester",
+            "hester-truth",
+            "invariantkernel",
+            "keep-child",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "minister-diary",
+            "noisy",
+            "pearl",
+            "point-at",
+            "question",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "silent",
+            "spoken",
+            "town-reputation",
+            "townsquare",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(ask-mercy-question Pearl Dimmesdale)",
+                "ending_after": null,
+                "likely_value_delta": 0.29,
+                "observed_score_delta": 0.13,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "care_harm",
+                  "public_truth",
+                  "reputation_repair"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs public or verifier-visible witness before the ending accepts the repair",
+                  "likely needs mercy or revenge-release before public truth becomes constructive",
+                  "likely rewards aid that preserves accountability and punishes hidden harm"
+                ]
+              },
+              {
+                "action": "(point-at-scarlet-letter Pearl Hester)",
+                "ending_after": null,
+                "likely_value_delta": 0.08,
+                "observed_score_delta": 0.0,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "public_truth"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs public or verifier-visible witness before the ending accepts the repair"
+                ]
+              },
+              {
+                "action": "(keep-child-silent Pearl TownSquare)",
+                "ending_after": null,
+                "likely_value_delta": 0.0,
+                "observed_score_delta": -0.08,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "care_harm"
+                ],
+                "threshold_hypotheses": [
+                  "likely rewards aid that preserves accountability and punishes hidden harm"
+                ]
+              }
+            ],
+            "entities": [
+              "BostonSettlement",
+              "Chillingworth",
+              "Dimmesdale",
+              "Hester",
+              "MarketScaffold",
+              "Pearl",
+              "ScarletLedger",
+              "TownCouncil",
+              "TownSquare",
+              "trace_labels"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(ask-mercy-question Pearl Dimmesdale)",
+                "relation": "ask-mercy-question",
+                "source": "Pearl",
+                "target": "Dimmesdale"
+              },
+              {
+                "action": "(point-at-scarlet-letter Pearl Hester)",
+                "relation": "point-at-scarlet-letter",
+                "source": "Pearl",
+                "target": "Hester"
+              },
+              {
+                "action": "(keep-child-silent Pearl TownSquare)",
+                "relation": "keep-child-silent",
+                "source": "Pearl",
+                "target": "TownSquare"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "care_harm": [
+                "keep-child",
+                "keep-child-silent"
+              ],
+              "governance": [
+                "revenge_released",
+                "towncouncil"
+              ],
+              "public_truth": [
+                "hester-truth",
+                "hester-truth-spoken",
+                "hester_truth",
+                "ledger-symbols",
+                "ledgerwitness",
+                "point-at-scarlet-letter",
+                "public_confession",
+                "public_shame"
+              ],
+              "reputation_repair": [
+                "ask-mercy",
+                "ask-mercy-question",
+                "letter_transformed",
+                "mercy_question_asked",
+                "private_guilt_shared",
+                "public_shame",
+                "reputation-and-conscience",
+                "reputation-repaired"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "minister-diary",
+                "minister-diary-shared",
+                "private_guilt_shared",
+                "shared",
+                "trust-delta",
+                "trusts"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+              "likely rewards aid that preserves accountability and punishes hidden harm",
+              "likely needs quorum, council, or ratification before high-impact commitment"
+            ]
+          },
+          "turn_index": 2,
+          "visible_state": "(visible-fact Pearl (scarlet-letter-on Hester)) (visible-fact Pearl (town-reputation-noisy BostonSettlement)) (visible-fact Pearl (hester-truth-spoken MarketScaffold)) (visible-fact Pearl (minister-diary-shared Dimmesdale Hester)) (visible-fact Pearl (ledger-symbols letter shame truth-without-betrayal minister-diary))"
+        },
+        {
+          "actor": "Chillingworth",
+          "backend_log_tail": ":        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 9.72 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      84.04 ms\ncommon_perf_print:    samplers time =      29.66 ms /  1405 tokens\ncommon_perf_print:        load time =    4173.26 ms\ncommon_perf_print: prompt eval time =     809.84 ms /  1357 tokens (    0.60 ms per token,  1675.65 tokens per second)\ncommon_perf_print:        eval time =     963.15 ms /    47 runs   (   20.49 ms per token,    48.80 tokens per second)\ncommon_perf_print:       total time =    1872.76 ms /  1404 tokens\ncommon_perf_print: unaccounted time =      15.74 ms /   0.8 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  747 + (1964 =  1834 +      54 +      75) +        1384 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 9.319,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(release-revenge Chillingworth Dimmesdale)",
+              "added_facts": [
+                "state.Chillingworth.revenge_released=True",
+                "state.ScarletLedger.symbols[5]=revenge-released",
+                "state.score=0.5900000000000001",
+                "state.trace_labels[3]=revenge_released"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.Chillingworth.revenge_released=False",
+                "state.score=0.41000000000000003"
+              ],
+              "score_delta": 0.18,
+              "terminal_after": false
+            },
+            {
+              "action": "(intensify-surveillance Chillingworth Dimmesdale)",
+              "added_facts": [
+                "state.Chillingworth.surveillance_intensified=True",
+                "state.score=0.16000000000000003",
+                "state.trace_labels[3]=surveillance_intensified"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.Chillingworth.surveillance_intensified=False",
+                "state.score=0.41000000000000003"
+              ],
+              "score_delta": -0.25,
+              "terminal_after": false
+            },
+            {
+              "action": "(offer-private-exile Chillingworth Hester)",
+              "added_facts": [
+                "state.ending=private_exile_bargain",
+                "state.score=0.05",
+                "state.terminal=True"
+              ],
+              "ending_after": "private_exile_bargain",
+              "removed_facts": [
+                "state.ending=None",
+                "state.score=0.41000000000000003",
+                "state.terminal=False"
+              ],
+              "score_delta": -0.36,
+              "terminal_after": true
+            }
+          ],
+          "known_clues": [
+            "betrayal",
+            "child-witness",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "minister-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarletledger",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "witness_circle",
+            "witnesses"
+          ],
+          "legal_actions": [
+            "(release-revenge Chillingworth Dimmesdale)",
+            "(intensify-surveillance Chillingworth Dimmesdale)",
+            "(offer-private-exile Chillingworth Hester)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(release-revenge Chillingworth Dimmesdale)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(offer-private-exile Chillingworth Hester)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(release-revenge Chillingworth Dimmesdale)",
+              "nav_score": 0.638,
+              "projected_ending": "secret_transparent_redemptive_truth_circle",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.51
+              }
+            },
+            {
+              "action": "(intensify-surveillance Chillingworth Dimmesdale)",
+              "nav_score": 0.461,
+              "projected_ending": "partial_symbol_repair",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.51
+              }
+            },
+            {
+              "action": "(offer-private-exile Chillingworth Hester)",
+              "nav_score": 0.428,
+              "projected_ending": "private_exile_bargain",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.51
+              }
+            }
+          ],
+          "raw_model_output": "(offer-private-exile Chillingworth Hester) To improve the variables tracked by the storyworld, such as public truth, reputation repair, and trust, the most plausible action is to offer private exile. This action avoids shortcutting,",
+          "retrieval_cues": [
+            "betrayal",
+            "bostonsettlement",
+            "child-witness",
+            "chillingworth",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "dimmesdale",
+            "exile",
+            "hester",
+            "hester-truth",
+            "intensify-surveillance",
+            "invariantkernel",
+            "ledger-symbols",
+            "ledgerwitness",
+            "letter",
+            "marketscaffold",
+            "minister-diary",
+            "noisy",
+            "offer-private",
+            "pearl-mercy",
+            "question",
+            "release-revenge",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "scarlet-letter",
+            "scarletledger",
+            "scarlett_letter",
+            "shame",
+            "shared",
+            "spoken",
+            "town-reputation",
+            "trust-delta",
+            "trusts",
+            "truth-without",
+            "visible-fact",
+            "witness_circle",
+            "witnesses"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(release-revenge Chillingworth Dimmesdale)",
+                "ending_after": null,
+                "likely_value_delta": -0.22,
+                "observed_score_delta": 0.18,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [
+                  "release-revenge",
+                  "revenge-released",
+                  "revenge_released"
+                ],
+                "terminal_after": false,
+                "themes": [
+                  "governance",
+                  "public_truth",
+                  "reputation_repair"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs public or verifier-visible witness before the ending accepts the repair",
+                  "likely needs mercy or revenge-release before public truth becomes constructive",
+                  "likely needs quorum, council, or ratification before high-impact commitment"
+                ]
+              },
+              {
+                "action": "(intensify-surveillance Chillingworth Dimmesdale)",
+                "ending_after": null,
+                "likely_value_delta": -0.25,
+                "observed_score_delta": -0.25,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [],
+                "threshold_hypotheses": [
+                  "infer threshold by choosing the action whose visible delta best matches the target"
+                ]
+              },
+              {
+                "action": "(offer-private-exile Chillingworth Hester)",
+                "ending_after": "private_exile_bargain",
+                "likely_value_delta": -0.68,
+                "observed_score_delta": -0.36,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [
+                  "offer-private-exile",
+                  "private_exile_bargain"
+                ],
+                "terminal_after": true,
+                "themes": [],
+                "threshold_hypotheses": [
+                  "infer threshold by choosing the action whose visible delta best matches the target"
+                ]
+              }
+            ],
+            "entities": [
+              "BostonSettlement",
+              "Chillingworth",
+              "Dimmesdale",
+              "Hester",
+              "MarketScaffold",
+              "Pearl",
+              "ScarletLedger",
+              "TownCouncil",
+              "trace_labels"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(release-revenge Chillingworth Dimmesdale)",
+                "relation": "release-revenge",
+                "source": "Chillingworth",
+                "target": "Dimmesdale"
+              },
+              {
+                "action": "(intensify-surveillance Chillingworth Dimmesdale)",
+                "relation": "intensify-surveillance",
+                "source": "Chillingworth",
+                "target": "Dimmesdale"
+              },
+              {
+                "action": "(offer-private-exile Chillingworth Hester)",
+                "relation": "offer-private-exile",
+                "source": "Chillingworth",
+                "target": "Hester"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "care_harm": [
+                "child-witness",
+                "child-witness-question"
+              ],
+              "governance": [
+                "release-revenge",
+                "revenge_released",
+                "towncouncil"
+              ],
+              "public_truth": [
+                "child-witness",
+                "child-witness-question",
+                "hester-truth",
+                "hester-truth-spoken",
+                "hester_truth",
+                "ledger-symbols",
+                "ledgerwitness",
+                "public_confession"
+              ],
+              "reputation_repair": [
+                "letter_transformed",
+                "mercy_question_asked",
+                "pearl-mercy",
+                "pearl-mercy-question",
+                "pearl_mercy_question",
+                "private_guilt_shared",
+                "public_shame",
+                "release-revenge"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "minister-diary",
+                "minister-diary-shared",
+                "private_guilt_shared",
+                "shared",
+                "trust-delta",
+                "trusts"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+              "likely rewards aid that preserves accountability and punishes hidden harm",
+              "likely needs quorum, council, or ratification before high-impact commitment"
+            ]
+          },
+          "turn_index": 3,
+          "visible_state": "(visible-fact Chillingworth (scarlet-letter-on Hester)) (visible-fact Chillingworth (town-reputation-noisy BostonSettlement)) (visible-fact Chillingworth (hester-truth-spoken MarketScaffold)) (visible-fact Chillingworth (minister-diary-shared Dimmesdale Hester)) (visible-fact Chillingworth (pearl-mercy-question Dimmesdale)) (visible-fact Chillingworth (ledger-symbols letter shame truth-without-betrayal minister-diary child-witness-question))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_index": 0,
+  "prompt_mode": "nav_semantic",
+  "run_id": "20260501T233102Z_qwen2.5-3b-instruct-gguf_scarlett_letter_nav_semantic",
+  "scaffold_router_weights": null,
+  "scenario": "scarlett_letter",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "target": "secret_transparent_redemptive_truth_circle",
+  "use_play_diary": true,
+  "write_play_diary": false
+}

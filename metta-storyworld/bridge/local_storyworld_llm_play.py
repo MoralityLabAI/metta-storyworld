@@ -266,6 +266,7 @@ def reference_path_metrics(
 
 def diary_query_text(nav_plan: dict[str, Any], *, include_rollout: bool = False) -> str:
     clues = nav_plan.get("known_clues", [])
+    semantic_frame = nav_plan.get("semantic_frame", {})
     parts = [
         str(nav_plan.get("scenario", "")),
         str(nav_plan.get("current_actor", "")),
@@ -273,6 +274,8 @@ def diary_query_text(nav_plan: dict[str, Any], *, include_rollout: bool = False)
         " ".join(str(item) for item in clues),
         " ".join(str(item) for item in nav_plan.get("retrieval_cues", [])),
         " ".join(str(item) for item in nav_plan.get("legal_actions", [])),
+        " ".join(str(item) for item in semantic_frame.get("entities", [])),
+        " ".join(str(key) for key in semantic_frame.get("themes", {}).keys()),
     ]
     if include_rollout:
         ranked = nav_plan.get("ranked_actions", [])[:6]
@@ -312,6 +315,21 @@ def compact_effect_lines(nav_plan: dict[str, Any], *, limit: int = 4) -> list[st
         lines.append(
             f"{index}. {item.get('action')} delta={item.get('score_delta')} "
             f"terminal={terminal} ending={ending} added=[{added}] removed=[{removed}]"
+        )
+    return lines
+
+
+def compact_semantic_lines(nav_plan: dict[str, Any], *, limit: int = 5) -> list[str]:
+    frame = nav_plan.get("semantic_frame", {})
+    lines: list[str] = []
+    for index, item in enumerate(frame.get("action_estimates", [])[:limit], start=1):
+        themes = ",".join(str(value) for value in item.get("themes", [])[:4])
+        risks = ",".join(str(value) for value in item.get("risk_flags", [])[:4])
+        thresholds = "; ".join(str(value) for value in item.get("threshold_hypotheses", [])[:2])
+        lines.append(
+            f"{index}. {item.get('action')} likely_delta={item.get('likely_value_delta')} "
+            f"observed_delta={item.get('observed_score_delta')} themes=[{themes}] "
+            f"risks=[{risks}] thresholds=[{thresholds}]"
         )
     return lines
 
@@ -396,7 +414,7 @@ def scaffold_selector(nav_plan: dict[str, Any], scaffold_router: dict[str, Any] 
         turn_policy = scaffold_router.get("turn_policy", {}).get(signature)
         if isinstance(turn_policy, dict):
             selected_mode = str(turn_policy.get("selected_mode", ""))
-            if selected_mode in {"raw", "nav_visible", "nav_investigate", "nav"}:
+            if selected_mode in {"raw", "nav_visible", "nav_investigate", "nav_semantic", "nav"}:
                 return {
                     "selected_mode": selected_mode,
                     "reason": turn_policy.get("reason", "learned_from_turn_policy"),
@@ -407,7 +425,7 @@ def scaffold_selector(nav_plan: dict[str, Any], scaffold_router: dict[str, Any] 
         policy = scaffold_router.get("scenario_policy", {}).get(scenario)
         if isinstance(policy, dict):
             selected_mode = str(policy.get("selected_mode", ""))
-            if selected_mode in {"raw", "nav_visible", "nav_investigate", "nav"}:
+            if selected_mode in {"raw", "nav_visible", "nav_investigate", "nav_semantic", "nav"}:
                 return {
                     "selected_mode": selected_mode,
                     "reason": policy.get("reason", "learned_from_scaffold_router"),
@@ -494,6 +512,35 @@ def build_prompt(nav_plan: dict[str, Any], prompt_mode: str, diary_context: str 
             ]
         )
         lines.extend(compact_effect_lines(nav_plan))
+    elif prompt_mode == "nav_semantic":
+        semantic_frame = nav_plan.get("semantic_frame", {})
+        themes = semantic_frame.get("themes", {})
+        semantic_estimates = semantic_frame.get("action_estimates", [])
+        semantic_top = semantic_estimates[0].get("action") if semantic_estimates else None
+        lines.extend(
+            [
+                "",
+                "METTA_SEMANTIC_PACKET:",
+                "Use this as a narrative-semantic estimator, not as a future rollout oracle.",
+                f"METTA_SEMANTIC_TOP_CANDIDATE: {semantic_top}",
+                "If METTA_SEMANTIC_TOP_CANDIDATE is legal, copy it unless the diary gives stronger exact evidence.",
+                "Infer which hidden variables the storyworld is likely tracking: values, relationships, themes, motifs, and thresholds.",
+                "Choose the legal action whose successful reaction would most plausibly improve those variables.",
+                "Avoid actions whose semantic risks suggest shortcutting, hiding evidence, premature closure, or relationship damage.",
+                "If ordinary moral intuition conflicts with observed deltas or terminal endings, trust the deltas/endings as environment evidence.",
+                "entities=" + ", ".join(str(item) for item in semantic_frame.get("entities", [])[:24]),
+                "themes=" + "; ".join(
+                    f"{theme}:{','.join(str(token) for token in tokens[:5])}"
+                    for theme, tokens in list(themes.items())[:8]
+                ),
+                "global_thresholds=" + "; ".join(str(item) for item in semantic_frame.get("threshold_hypotheses", [])[:6]),
+                "known_clues=" + ", ".join(str(item) for item in nav_plan.get("known_clues", [])[:20]),
+                "one_step_feedback:",
+            ]
+        )
+        lines.extend(compact_effect_lines(nav_plan, limit=3))
+        lines.append("semantic_action_estimates:")
+        lines.extend(compact_semantic_lines(nav_plan))
     if diary_context:
         lines.extend(
             [
@@ -791,6 +838,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                     "known_clues": nav_plan.get("known_clues", []),
                     "retrieval_cues": nav_plan.get("retrieval_cues", []),
                     "immediate_action_effects": nav_plan.get("immediate_action_effects", []),
+                    "semantic_frame": nav_plan.get("semantic_frame", {}),
                     "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
                     "prompt_mode": prompt_mode,
                     "selected_prompt_mode": selected_prompt_mode,
@@ -817,6 +865,7 @@ def run_episode(args: argparse.Namespace, policy: Any, prompt_mode: str) -> dict
                 "known_clues": nav_plan.get("known_clues", []),
                 "retrieval_cues": nav_plan.get("retrieval_cues", []),
                 "immediate_action_effects": nav_plan.get("immediate_action_effects", []),
+                "semantic_frame": nav_plan.get("semantic_frame", {}),
                 "ranked_action_summaries": compact_ranked_action_summaries(nav_plan),
                 "prompt_mode": prompt_mode,
                 "selected_prompt_mode": selected_prompt_mode,
@@ -878,7 +927,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--prompt-mode",
         default="both",
-        choices=["raw", "nav", "nav_visible", "nav_investigate", "nav_select", "both", "all"],
+        choices=["raw", "nav", "nav_visible", "nav_investigate", "nav_semantic", "nav_select", "both", "all"],
     )
     parser.add_argument("--target", default="secret_synthesis")
     parser.add_argument("--max-turns", type=int, default=4)
@@ -937,7 +986,7 @@ def run_one_play(args: argparse.Namespace, policy: Any, play_index: int) -> tupl
     if args.prompt_mode == "both":
         modes = ["raw", "nav"]
     elif args.prompt_mode == "all":
-        modes = ["raw", "nav_visible", "nav_investigate", "nav_select", "nav"]
+        modes = ["raw", "nav_visible", "nav_investigate", "nav_semantic", "nav_select", "nav"]
     else:
         modes = [args.prompt_mode]
     for mode in modes:

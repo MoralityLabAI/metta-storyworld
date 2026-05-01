@@ -373,6 +373,32 @@ compactification result in the current series: the surrounding architecture
 learns when the small model can act alone, when it needs local feedback deltas,
 when it needs memory, and when full symbolic rollout is still necessary.
 
+\subsection{Semantic NAV}
+
+We then added a fifth scaffold arm, semantic NAV. Instead of exposing the full
+rollout recommendation, this arm emits a MeTTa-derived semantic frame for the
+current encounter: entity and character mentions, action relationship edges,
+theme and motif hits, one-step deltas, semantic risk flags, and threshold
+hypotheses. The prompt asks the small model to infer which storyworld variables
+are probably being tracked, such as public truth, reciprocal trust, care versus
+harm, verification, governance, or signal integrity, and then choose the legal
+action whose successful reaction best improves those variables.
+
+On a focused Qwen2.5-3B Q4 probe, semantic NAV solved the quantum signal fusion,
+distributed Atomspace negotiation, and diplomatic memory federation worlds. It
+also solved the Scarlet Letter secret route after a lexicon correction: the
+first pass wrongly treated \texttt{release-revenge} as risky and selected a
+private exile branch; after distinguishing revenge release from revenge
+intensification, the semantic scaffold reached the
+\texttt{secret\_transparent\_redemptive\_truth\_circle} ending. The same probe
+also exposed limits. On the medicine dilemma, semantic NAV improved from a
+late-aid failure to the reparable theft prefix but still reached a negative
+ending. On the multi-agent release council it followed plausible compact
+formation but failed the longer release route. Thus semantic NAV is a useful
+middle scaffold for motif and threshold worlds, but deceptive repair-policy and
+multi-compact worlds still need the router to escalate to full NAV or a repair
+TRM.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
@@ -381,8 +407,11 @@ repair was necessary for the memory scaffold to remain beneficial, plus a
 visible-memory ablation showing partial non-oracle lift. The multi-storyworld
 transfer run shows that this lift is conditional on gate class, and the selector
 probe shows that mixing scaffolds can outperform any single fixed scaffold on
-the tested hard cases. This still does not prove general TRM-trained MCP
-retrieval across arbitrary storyworlds. The strongest near-term claim is
+the tested hard cases. The semantic-NAV probe further shows that the right
+intermediate scaffold is not only cheaper or more expensive context, but also a
+different representation of the encounter: variables, relationships, motifs, and
+thresholds. This still does not prove general TRM-trained MCP retrieval across
+arbitrary storyworlds. The strongest near-term claim is
 methodological: storyworlds provide a clean environment for measuring where
 symbolic world models, compact play diaries, retrieval roles, and exact-action
 repair reduce the LLM footprint needed for long-horizon navigation, and where

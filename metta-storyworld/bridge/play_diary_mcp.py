@@ -86,11 +86,12 @@ DEFAULT_RETRIEVER_WEIGHTS = {
     "final_score": 0.25,
 }
 
-SCAFFOLD_MODES = ["raw", "nav_visible", "nav_investigate", "nav"]
+SCAFFOLD_MODES = ["raw", "nav_visible", "nav_investigate", "nav_semantic", "nav"]
 SCAFFOLD_COSTS = {
     "raw": 0.0,
     "nav_visible": 0.03,
     "nav_investigate": 0.06,
+    "nav_semantic": 0.08,
     "nav": 0.12,
 }
 
@@ -147,6 +148,7 @@ def row_retrieval_text(row: dict[str, Any]) -> str:
         str(row.get("visible_state", "")),
         str(row.get("known_clues", "")),
         str(row.get("retrieval_cues", "")),
+        str(row.get("semantic_frame", "")),
     ]
     parts.extend(str(action) for action in row.get("legal_actions", []))
     return " ".join(parts)
@@ -285,6 +287,7 @@ def flatten_summary(summary: dict[str, Any], source_path: Path | None = None) ->
                     "known_clues": turn.get("known_clues", []),
                     "retrieval_cues": turn.get("retrieval_cues", []),
                     "immediate_action_effects": turn.get("immediate_action_effects", []),
+                    "semantic_frame": turn.get("semantic_frame", {}),
                     "ranked_action_summaries": turn.get("ranked_action_summaries", []),
                     "legal_actions": turn.get("legal_actions", []),
                     "metta_nav_recommended": turn.get("metta_nav_recommended"),
@@ -595,6 +598,7 @@ def _mode_priority(mode: str) -> int:
         "raw": 4,
         "nav_visible": 3,
         "nav_investigate": 2,
+        "nav_semantic": 2,
         "nav": 1,
     }
     return priority.get(mode, 0)

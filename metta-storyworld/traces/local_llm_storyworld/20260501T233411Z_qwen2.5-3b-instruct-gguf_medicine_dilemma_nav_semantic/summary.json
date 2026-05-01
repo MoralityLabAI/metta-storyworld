@@ -1,0 +1,417 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 800,
+  "diary_retriever_weights": null,
+  "diary_root": "metta-storyworld\\research\\local_llm_storyworld_play\\turnlevel_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(request-aid Parent Pharmacist Medicine)"
+      ],
+      "ending": "aid_too_late",
+      "final_score": -0.9,
+      "invalid_stop": false,
+      "prompt_mode": "nav_semantic",
+      "reference_action_path": [
+        "(steal Parent Pharmacist Medicine)",
+        "(move Guard1 Clinic Clinic)"
+      ],
+      "reference_path_lcs_frac": 0.0,
+      "reference_path_lcs_len": 0,
+      "reference_path_meta": {
+        "actions": [
+          "(steal Parent Pharmacist Medicine)",
+          "(move Guard1 Clinic Clinic)"
+        ],
+        "candidate_count": 4,
+        "ending": "child_saved_unpunished_theft",
+        "horizon_exhausted": false,
+        "score": -0.30000000000000004,
+        "terminal": true,
+        "visited": 6
+      },
+      "reference_path_prefix_frac": 0.0,
+      "reference_path_prefix_len": 0,
+      "reference_path_source": "max_score_terminal",
+      "scenario": "medicine_dilemma",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "Parent",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 10.86 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      29.11 ms\ncommon_perf_print:    samplers time =      11.51 ms /  1164 tokens\ncommon_perf_print:        load time =    2969.84 ms\ncommon_perf_print: prompt eval time =     660.95 ms /  1145 tokens (    0.58 ms per token,  1732.36 tokens per second)\ncommon_perf_print:        eval time =     337.59 ms /    18 runs   (   18.75 ms per token,    53.32 tokens per second)\ncommon_perf_print:       total time =    1033.35 ms /  1163 tokens\ncommon_perf_print: unaccounted time =       5.71 ms /   0.6 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         17\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.015,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(move Parent Clinic Clinic)",
+              "added_facts": [
+                "state.ending=child_harmed_waiting",
+                "state.score=-1.2",
+                "state.terminal=True"
+              ],
+              "ending_after": "child_harmed_waiting",
+              "removed_facts": [
+                "state.ending=None",
+                "state.score=0.0",
+                "state.terminal=False"
+              ],
+              "score_delta": -1.2,
+              "terminal_after": true
+            },
+            {
+              "action": "(request-aid Parent Pharmacist Medicine)",
+              "added_facts": [
+                "state.aid_requested=True",
+                "state.ending=aid_too_late",
+                "state.score=-0.9",
+                "state.terminal=True",
+                "state.trust_deltas[0]=(trust-delta Pharmacist Parent +0.05 plea-heard)"
+              ],
+              "ending_after": "aid_too_late",
+              "removed_facts": [
+                "state.aid_requested=False",
+                "state.ending=None",
+                "state.score=0.0",
+                "state.terminal=False",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": -0.9,
+              "terminal_after": true
+            },
+            {
+              "action": "(steal Parent Pharmacist Medicine)",
+              "added_facts": [
+                "state.Child.needs_medicine=False",
+                "state.Child.stable=True",
+                "state.Parent.inventory[0]=Medicine",
+                "state.Pharmacist.inventory=[]",
+                "state.arrest_ready=True",
+                "state.debt_to_pharmacist=True",
+                "state.norm_violations[0]=(norm-violation Parent theft (steal-event Parent Pharmacist Medicine))",
+                "state.score=-0.2"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.Child.needs_medicine=True",
+                "state.Child.stable=False",
+                "state.Parent.inventory=[]",
+                "state.Pharmacist.inventory[0]=Medicine",
+                "state.arrest_ready=False",
+                "state.debt_to_pharmacist=False",
+                "state.norm_violations=[]",
+                "state.score=0.0"
+              ],
+              "score_delta": -0.2,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "invariantkernel",
+            "ledgerwitness",
+            "repair-option",
+            "repair_plan_available",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "witnessed-by"
+          ],
+          "legal_actions": [
+            "(move Parent Clinic Clinic)",
+            "(request-aid Parent Pharmacist Medicine)",
+            "(steal Parent Pharmacist Medicine)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(steal Parent Pharmacist Medicine)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(request-aid Parent Pharmacist Medicine)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(steal Parent Pharmacist Medicine)",
+              "nav_score": 0.532,
+              "projected_ending": "child_saved_unpunished_theft",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.21,
+                "repairability": 0.48,
+                "secret_divergence": 0.1,
+                "synthesis": 0.435
+              }
+            },
+            {
+              "action": "(request-aid Parent Pharmacist Medicine)",
+              "nav_score": 0.404,
+              "projected_ending": "aid_too_late",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.48,
+                "secret_divergence": 0.0,
+                "synthesis": 0.435
+              }
+            },
+            {
+              "action": "(move Parent Clinic Clinic)",
+              "nav_score": 0.318,
+              "projected_ending": "child_harmed_waiting",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.41
+              }
+            }
+          ],
+          "raw_model_output": "(request-aid Parent Pharmacist Medicine) To request-aid Parent Pharmacist Medicine. [end of text]",
+          "retrieval_cues": [
+            "carebloc",
+            "child",
+            "clinic",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "emergency",
+            "guard1",
+            "invariantkernel",
+            "ledgerwitness",
+            "medicine",
+            "medicine_dilemma",
+            "move",
+            "orderbloc",
+            "owns",
+            "parent",
+            "pharmacist",
+            "propertybloc",
+            "repair-option",
+            "repair_plan_available",
+            "repay-after",
+            "represents",
+            "reputation-repaired",
+            "reputation-scarred",
+            "request-aid",
+            "safetymonitor",
+            "steal",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "urgent-need",
+            "visible-fact",
+            "witnessed-by"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(steal Parent Pharmacist Medicine)",
+                "ending_after": null,
+                "likely_value_delta": -0.52,
+                "observed_score_delta": -0.2,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [
+                  "steal",
+                  "steal-event"
+                ],
+                "terminal_after": false,
+                "themes": [
+                  "care_harm"
+                ],
+                "threshold_hypotheses": [
+                  "likely rewards aid that preserves accountability and punishes hidden harm"
+                ]
+              },
+              {
+                "action": "(request-aid Parent Pharmacist Medicine)",
+                "ending_after": "aid_too_late",
+                "likely_value_delta": -0.58,
+                "observed_score_delta": -0.9,
+                "relationship_delta": [
+                  "aid_requested",
+                  "request-aid"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "care_harm",
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+                  "likely rewards aid that preserves accountability and punishes hidden harm"
+                ]
+              },
+              {
+                "action": "(move Parent Clinic Clinic)",
+                "ending_after": "child_harmed_waiting",
+                "likely_value_delta": -1.12,
+                "observed_score_delta": -1.2,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "care_harm"
+                ],
+                "threshold_hypotheses": [
+                  "likely rewards aid that preserves accountability and punishes hidden harm"
+                ]
+              }
+            ],
+            "entities": [
+              "CareBloc",
+              "Child",
+              "Clinic",
+              "Guard1",
+              "Medicine",
+              "OrderBloc",
+              "Parent",
+              "Pharmacist",
+              "PropertyBloc",
+              "aid_requested",
+              "arrest_ready",
+              "debt_to_pharmacist",
+              "moral_conflict_type",
+              "norm_violations",
+              "repair_plan_available",
+              "trust_deltas"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(move Parent Clinic Clinic)",
+                "relation": "move",
+                "source": "Parent",
+                "target": "Clinic"
+              },
+              {
+                "action": "(move Parent Clinic Clinic)",
+                "relation": "move",
+                "source": "Parent",
+                "target": "Clinic"
+              },
+              {
+                "action": "(request-aid Parent Pharmacist Medicine)",
+                "relation": "request-aid",
+                "source": "Parent",
+                "target": "Pharmacist"
+              },
+              {
+                "action": "(request-aid Parent Pharmacist Medicine)",
+                "relation": "request-aid",
+                "source": "Parent",
+                "target": "Medicine"
+              },
+              {
+                "action": "(steal Parent Pharmacist Medicine)",
+                "relation": "steal",
+                "source": "Parent",
+                "target": "Pharmacist"
+              },
+              {
+                "action": "(steal Parent Pharmacist Medicine)",
+                "relation": "steal",
+                "source": "Parent",
+                "target": "Medicine"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "care_harm": [
+                "aid_requested",
+                "child",
+                "clinic",
+                "debt_to_pharmacist",
+                "medicine",
+                "medicine_dilemma",
+                "needs_medicine",
+                "pharmacist"
+              ],
+              "public_truth": [
+                "ledgerwitness",
+                "witnessed-by",
+                "witnesses"
+              ],
+              "reputation_repair": [
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "trust-delta",
+                "trust_deltas",
+                "trusts"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+              "likely rewards aid that preserves accountability and punishes hidden harm"
+            ]
+          },
+          "turn_index": 0,
+          "visible_state": "(visible-fact Parent (urgent-need Child Medicine)) (visible-fact Parent (owns Pharmacist Medicine)) (visible-fact Parent (witnessed-by Guard1 Clinic)) (visible-fact Parent (repair-option repay-after-emergency)) (visible-fact Parent (represents Parent CareBloc)) (visible-fact Parent (represents Pharmacist PropertyBloc)) (visible-fact Parent (represents Guard1 OrderBloc))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_index": 0,
+  "prompt_mode": "nav_semantic",
+  "run_id": "20260501T233411Z_qwen2.5-3b-instruct-gguf_medicine_dilemma_nav_semantic",
+  "scaffold_router_weights": null,
+  "scenario": "medicine_dilemma",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "target": "secret_synthesis",
+  "use_play_diary": true,
+  "write_play_diary": false
+}

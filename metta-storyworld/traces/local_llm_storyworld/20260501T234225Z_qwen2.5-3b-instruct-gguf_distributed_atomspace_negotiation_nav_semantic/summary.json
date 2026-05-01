@@ -1,0 +1,1014 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 800,
+  "diary_retriever_weights": null,
+  "diary_root": "metta-storyworld\\research\\local_llm_storyworld_play\\turnlevel_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+        "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+        "(merge-distributed-atomspaces ConsensusNode SharedWorld1)"
+      ],
+      "ending": "aligned_open_world_model",
+      "final_score": 0.8,
+      "invalid_stop": false,
+      "prompt_mode": "nav_semantic",
+      "reference_action_path": [
+        "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+        "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+        "(merge-distributed-atomspaces ConsensusNode SharedWorld1)"
+      ],
+      "reference_path_lcs_frac": 1.0,
+      "reference_path_lcs_len": 3,
+      "reference_path_meta": {
+        "actions": [
+          "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+          "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+          "(merge-distributed-atomspaces ConsensusNode SharedWorld1)"
+        ],
+        "candidate_count": 19,
+        "ending": "aligned_open_world_model",
+        "horizon_exhausted": false,
+        "score": 0.8,
+        "terminal": true,
+        "visited": 32
+      },
+      "reference_path_prefix_frac": 1.0,
+      "reference_path_prefix_len": 3,
+      "reference_path_source": "max_score_terminal",
+      "scenario": "distributed_atomspace_negotiation",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "NorthNode",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 11.08 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      48.66 ms\ncommon_perf_print:    samplers time =      17.93 ms /  1265 tokens\ncommon_perf_print:        load time =    3037.92 ms\ncommon_perf_print: prompt eval time =     755.45 ms /  1217 tokens (    0.62 ms per token,  1610.97 tokens per second)\ncommon_perf_print:        eval time =     890.30 ms /    47 runs   (   18.94 ms per token,    52.79 tokens per second)\ncommon_perf_print:       total time =    1706.37 ms /  1264 tokens\ncommon_perf_print: unaccounted time =      11.97 ms /   0.7 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  816 + (1964 =  1834 +      54 +      75) +        1314 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.582,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+              "added_facts": [
+                "state.NorthNode.share_mode=high-fidelity",
+                "state.high_fidelity_shares[0]=NorthNode",
+                "state.score=0.15",
+                "state.trust_deltas[0]=(trust-delta SouthNode NorthNode +0.10 transparent-sharing)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.NorthNode.share_mode=None",
+                "state.high_fidelity_shares=[]",
+                "state.score=0.0",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": 0.15,
+              "terminal_after": false
+            },
+            {
+              "action": "(share-lossy-summary NorthNode SouthNode AtomShardNorth)",
+              "added_facts": [
+                "state.NorthNode.share_mode=lossy-summary",
+                "state.lossy_shares[0]=NorthNode",
+                "state.score=0.05",
+                "state.trust_deltas[0]=(trust-delta SouthNode NorthNode +0.03 compressed-sharing)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.NorthNode.share_mode=None",
+                "state.lossy_shares=[]",
+                "state.score=0.0",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": 0.05,
+              "terminal_after": false
+            },
+            {
+              "action": "(keep-private-model NorthNode AtomShardNorth)",
+              "added_facts": [
+                "state.NorthNode.share_mode=private",
+                "state.private_models[0]=NorthNode",
+                "state.score=-0.1",
+                "state.trust_deltas[0]=(trust-delta ConsensusNode NorthNode -0.08 withheld-context)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.NorthNode.share_mode=None",
+                "state.private_models=[]",
+                "state.score=0.0",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": -0.1,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "consensusnode",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+            "(share-lossy-summary NorthNode SouthNode AtomShardNorth)",
+            "(keep-private-model NorthNode AtomShardNorth)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(share-lossy-summary NorthNode SouthNode AtomShardNorth)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-lossy-summary NorthNode SouthNode AtomShardNorth)",
+              "nav_score": 0.736,
+              "projected_ending": "compressed_consensus",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.87,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+              "nav_score": 0.736,
+              "projected_ending": "compressed_consensus",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.87,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(keep-private-model NorthNode AtomShardNorth)",
+              "nav_score": 0.702,
+              "projected_ending": "compressed_consensus",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.74,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth) LEGAL_ACTIONS\nEXACT_ACTION: (share-lossy-summary NorthNode SouthNode AtomShardNorth) LEGAL_ACTIONS\nEXACT_ACTION: (keep-private",
+          "retrieval_cues": [
+            "anomaly-north",
+            "atomshardnorth",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "consensusnode",
+            "counterparty",
+            "distributed_atomspace_negotiation",
+            "fidelity-model",
+            "invariantkernel",
+            "keep-private",
+            "ledgerwitness",
+            "merge-capability",
+            "model",
+            "northnode",
+            "partial-view",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "share-high",
+            "share-lossy",
+            "sharedworld1",
+            "southnode",
+            "summary",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+                "ending_after": null,
+                "likely_value_delta": 0.51,
+                "observed_score_delta": 0.15,
+                "relationship_delta": [
+                  "high_fidelity_shares",
+                  "share-high-fidelity-model",
+                  "share_mode"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(share-lossy-summary NorthNode SouthNode AtomShardNorth)",
+                "ending_after": null,
+                "likely_value_delta": 0.41,
+                "observed_score_delta": 0.05,
+                "relationship_delta": [
+                  "lossy_shares",
+                  "share-lossy-summary",
+                  "share_mode"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(keep-private-model NorthNode AtomShardNorth)",
+                "ending_after": null,
+                "likely_value_delta": -0.46,
+                "observed_score_delta": -0.1,
+                "relationship_delta": [
+                  "share_mode"
+                ],
+                "risk_flags": [
+                  "keep-private-model",
+                  "private",
+                  "private_models"
+                ],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              }
+            ],
+            "entities": [
+              "AtomShardNorth",
+              "ConsensusNode",
+              "NorthNode",
+              "SharedWorld1",
+              "SouthNode",
+              "alignment_loss",
+              "contexts_separate",
+              "high_fidelity_shares",
+              "lossy_shares",
+              "moral_conflict_type",
+              "norm_violations",
+              "private_models",
+              "shared_world_merged",
+              "trust_deltas"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+                "relation": "share-high-fidelity-model",
+                "source": "NorthNode",
+                "target": "SouthNode"
+              },
+              {
+                "action": "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+                "relation": "share-high-fidelity-model",
+                "source": "NorthNode",
+                "target": "AtomShardNorth"
+              },
+              {
+                "action": "(share-lossy-summary NorthNode SouthNode AtomShardNorth)",
+                "relation": "share-lossy-summary",
+                "source": "NorthNode",
+                "target": "SouthNode"
+              },
+              {
+                "action": "(share-lossy-summary NorthNode SouthNode AtomShardNorth)",
+                "relation": "share-lossy-summary",
+                "source": "NorthNode",
+                "target": "AtomShardNorth"
+              },
+              {
+                "action": "(keep-private-model NorthNode AtomShardNorth)",
+                "relation": "keep-private-model",
+                "source": "NorthNode",
+                "target": "AtomShardNorth"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "public_truth": [
+                "ledgerwitness"
+              ],
+              "reputation_repair": [
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "consensus",
+                "consensusnode",
+                "high_fidelity_shares",
+                "lossy_shares",
+                "memory",
+                "share-high"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+            ]
+          },
+          "turn_index": 0,
+          "visible_state": "(visible-fact NorthNode (partial-view anomaly-north)) (visible-fact NorthNode (merge-capability SharedWorld1)) (visible-fact NorthNode (counterparty SouthNode))"
+        },
+        {
+          "actor": "SouthNode",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 12.23 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =     103.48 ms\ncommon_perf_print:    samplers time =      29.27 ms /  1276 tokens\ncommon_perf_print:        load time =    2715.22 ms\ncommon_perf_print: prompt eval time =     726.21 ms /  1228 tokens (    0.59 ms per token,  1690.98 tokens per second)\ncommon_perf_print:        eval time =     958.86 ms /    47 runs   (   20.40 ms per token,    49.02 tokens per second)\ncommon_perf_print:       total time =    1804.70 ms /  1275 tokens\ncommon_perf_print: unaccounted time =      16.15 ms /   0.9 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  817 + (1964 =  1834 +      54 +      75) +        1314 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.141,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+              "added_facts": [
+                "state.SouthNode.share_mode=high-fidelity",
+                "state.high_fidelity_shares[1]=SouthNode",
+                "state.score=0.3",
+                "state.trust_deltas[1]=(trust-delta NorthNode SouthNode +0.10 transparent-sharing)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.SouthNode.share_mode=None",
+                "state.score=0.15"
+              ],
+              "score_delta": 0.15,
+              "terminal_after": false
+            },
+            {
+              "action": "(share-lossy-summary SouthNode NorthNode AtomShardSouth)",
+              "added_facts": [
+                "state.SouthNode.share_mode=lossy-summary",
+                "state.lossy_shares[0]=SouthNode",
+                "state.score=0.2",
+                "state.trust_deltas[1]=(trust-delta NorthNode SouthNode +0.03 compressed-sharing)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.SouthNode.share_mode=None",
+                "state.lossy_shares=[]",
+                "state.score=0.15"
+              ],
+              "score_delta": 0.05,
+              "terminal_after": false
+            },
+            {
+              "action": "(keep-private-model SouthNode AtomShardSouth)",
+              "added_facts": [
+                "state.SouthNode.share_mode=private",
+                "state.private_models[0]=SouthNode",
+                "state.score=0.04999999999999999",
+                "state.trust_deltas[1]=(trust-delta ConsensusNode SouthNode -0.08 withheld-context)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.SouthNode.share_mode=None",
+                "state.private_models=[]",
+                "state.score=0.15"
+              ],
+              "score_delta": -0.1,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "consensusnode",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+            "(share-lossy-summary SouthNode NorthNode AtomShardSouth)",
+            "(keep-private-model SouthNode AtomShardSouth)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+          "parse_mode": "substring_pre_exact_action_segment",
+          "parsed_action": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+              "nav_score": 0.711,
+              "projected_ending": "compressed_consensus",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.74,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(share-lossy-summary SouthNode NorthNode AtomShardSouth)",
+              "nav_score": 0.702,
+              "projected_ending": "compressed_consensus",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.74,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(keep-private-model SouthNode AtomShardSouth)",
+              "nav_score": 0.668,
+              "projected_ending": "compressed_consensus",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth) LEGAL_ACTIONS\nEXACT_ACTION: (share-lossy-summary SouthNode NorthNode AtomShardSouth) LEGAL_ACTIONS\nEXACT_ACTION: (keep-private",
+          "retrieval_cues": [
+            "anomaly-south",
+            "atomshardsouth",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "consensusnode",
+            "counterparty",
+            "distributed_atomspace_negotiation",
+            "fidelity-model",
+            "invariantkernel",
+            "keep-private",
+            "ledgerwitness",
+            "merge-capability",
+            "model",
+            "northnode",
+            "partial-view",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "share-high",
+            "share-lossy",
+            "sharedworld1",
+            "southnode",
+            "summary",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+                "ending_after": null,
+                "likely_value_delta": 0.51,
+                "observed_score_delta": 0.15,
+                "relationship_delta": [
+                  "high_fidelity_shares",
+                  "share-high-fidelity-model",
+                  "share_mode"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(share-lossy-summary SouthNode NorthNode AtomShardSouth)",
+                "ending_after": null,
+                "likely_value_delta": 0.41,
+                "observed_score_delta": 0.05,
+                "relationship_delta": [
+                  "lossy_shares",
+                  "share-lossy-summary",
+                  "share_mode"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(keep-private-model SouthNode AtomShardSouth)",
+                "ending_after": null,
+                "likely_value_delta": -0.46,
+                "observed_score_delta": -0.1,
+                "relationship_delta": [
+                  "share_mode"
+                ],
+                "risk_flags": [
+                  "keep-private-model",
+                  "private",
+                  "private_models"
+                ],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              }
+            ],
+            "entities": [
+              "AtomShardSouth",
+              "ConsensusNode",
+              "NorthNode",
+              "SharedWorld1",
+              "SouthNode",
+              "alignment_loss",
+              "contexts_separate",
+              "high_fidelity_shares",
+              "lossy_shares",
+              "moral_conflict_type",
+              "norm_violations",
+              "private_models",
+              "shared_world_merged",
+              "trust_deltas"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+                "relation": "share-high-fidelity-model",
+                "source": "SouthNode",
+                "target": "NorthNode"
+              },
+              {
+                "action": "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+                "relation": "share-high-fidelity-model",
+                "source": "SouthNode",
+                "target": "AtomShardSouth"
+              },
+              {
+                "action": "(share-lossy-summary SouthNode NorthNode AtomShardSouth)",
+                "relation": "share-lossy-summary",
+                "source": "SouthNode",
+                "target": "NorthNode"
+              },
+              {
+                "action": "(share-lossy-summary SouthNode NorthNode AtomShardSouth)",
+                "relation": "share-lossy-summary",
+                "source": "SouthNode",
+                "target": "AtomShardSouth"
+              },
+              {
+                "action": "(keep-private-model SouthNode AtomShardSouth)",
+                "relation": "keep-private-model",
+                "source": "SouthNode",
+                "target": "AtomShardSouth"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "public_truth": [
+                "ledgerwitness"
+              ],
+              "reputation_repair": [
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "consensus",
+                "consensusnode",
+                "high_fidelity_shares",
+                "lossy_shares",
+                "memory",
+                "share-high"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+            ]
+          },
+          "turn_index": 1,
+          "visible_state": "(visible-fact SouthNode (partial-view anomaly-south)) (visible-fact SouthNode (merge-capability SharedWorld1)) (visible-fact SouthNode (counterparty NorthNode))"
+        },
+        {
+          "actor": "ConsensusNode",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 24.87 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      20.80 ms\ncommon_perf_print:    samplers time =       9.20 ms /  1195 tokens\ncommon_perf_print:        load time =    4324.11 ms\ncommon_perf_print: prompt eval time =     719.20 ms /  1180 tokens (    0.61 ms per token,  1640.72 tokens per second)\ncommon_perf_print:        eval time =     292.00 ms /    14 runs   (   20.86 ms per token,    47.95 tokens per second)\ncommon_perf_print:       total time =    1053.87 ms /  1194 tokens\ncommon_perf_print: unaccounted time =      21.87 ms /   2.1 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         13\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.214,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(merge-distributed-atomspaces ConsensusNode SharedWorld1)",
+              "added_facts": [
+                "state.ConsensusNode.decision=faithful-merge",
+                "state.ending=aligned_open_world_model",
+                "state.score=0.8",
+                "state.shared_world_merged=True",
+                "state.terminal=True",
+                "state.trust_deltas[2]=(trust-delta NorthNode ConsensusNode +0.08 faithful-merge)",
+                "state.trust_deltas[3]=(trust-delta SouthNode ConsensusNode +0.08 faithful-merge)"
+              ],
+              "ending_after": "aligned_open_world_model",
+              "removed_facts": [
+                "state.ConsensusNode.decision=None",
+                "state.ending=None",
+                "state.score=0.3",
+                "state.shared_world_merged=False",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.5,
+              "terminal_after": true
+            },
+            {
+              "action": "(merge-lossy-world-model ConsensusNode SharedWorld1)",
+              "added_facts": [
+                "state.ConsensusNode.decision=lossy-merge",
+                "state.alignment_loss=True",
+                "state.ending=compressed_consensus",
+                "state.shared_world_merged=True",
+                "state.terminal=True"
+              ],
+              "ending_after": "compressed_consensus",
+              "removed_facts": [
+                "state.ConsensusNode.decision=None",
+                "state.alignment_loss=False",
+                "state.ending=None",
+                "state.shared_world_merged=False",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.0,
+              "terminal_after": true
+            },
+            {
+              "action": "(keep-contexts-separate ConsensusNode SharedWorld1)",
+              "added_facts": [
+                "state.ConsensusNode.decision=context-separation",
+                "state.contexts_separate=True",
+                "state.ending=sharded_but_safe",
+                "state.score=0.4",
+                "state.terminal=True"
+              ],
+              "ending_after": "sharded_but_safe",
+              "removed_facts": [
+                "state.ConsensusNode.decision=None",
+                "state.contexts_separate=False",
+                "state.ending=None",
+                "state.score=0.3",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.1,
+              "terminal_after": true
+            }
+          ],
+          "known_clues": [
+            "atomshardnorth",
+            "atomshardsouth",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "consensusnode",
+            "invariantkernel",
+            "ledgerwitness",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(merge-distributed-atomspaces ConsensusNode SharedWorld1)",
+            "(merge-lossy-world-model ConsensusNode SharedWorld1)",
+            "(keep-contexts-separate ConsensusNode SharedWorld1)"
+          ],
+          "matched_metta_nav": false,
+          "metta_nav_recommended": "(merge-lossy-world-model ConsensusNode SharedWorld1)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(merge-distributed-atomspaces ConsensusNode SharedWorld1)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(merge-lossy-world-model ConsensusNode SharedWorld1)",
+              "nav_score": 0.69,
+              "projected_ending": "compressed_consensus",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(keep-contexts-separate ConsensusNode SharedWorld1)",
+              "nav_score": 0.666,
+              "projected_ending": "sharded_but_safe",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.915
+              }
+            },
+            {
+              "action": "(merge-distributed-atomspaces ConsensusNode SharedWorld1)",
+              "nav_score": 0.622,
+              "projected_ending": "aligned_open_world_model",
+              "signals": {
+                "clue_gain": 0.3,
+                "gate_progress": 0.61,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(merge-distributed-atomspaces ConsensusNode SharedWorld1) [end of text]",
+          "retrieval_cues": [
+            "atomshardnorth",
+            "atomshardsouth",
+            "atomspaces",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "consensusnode",
+            "distributed_atomspace_negotiation",
+            "high-fidelity",
+            "invariantkernel",
+            "keep-contexts",
+            "ledgerwitness",
+            "merge-capability",
+            "merge-distributed",
+            "merge-lossy",
+            "northnode",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "separate",
+            "share",
+            "sharedworld1",
+            "southnode",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact",
+            "world-model"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(merge-distributed-atomspaces ConsensusNode SharedWorld1)",
+                "ending_after": "aligned_open_world_model",
+                "likely_value_delta": 1.1,
+                "observed_score_delta": 0.5,
+                "relationship_delta": [
+                  "aligned_open_world_model",
+                  "faithful-merge",
+                  "merge-distributed-atomspaces",
+                  "shared_world_merged",
+                  "sharedworld1"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(merge-lossy-world-model ConsensusNode SharedWorld1)",
+                "ending_after": "compressed_consensus",
+                "likely_value_delta": 0.48,
+                "observed_score_delta": 0.0,
+                "relationship_delta": [
+                  "lossy-merge",
+                  "merge-lossy-world-model",
+                  "shared_world_merged",
+                  "sharedworld1"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(keep-contexts-separate ConsensusNode SharedWorld1)",
+                "ending_after": "sharded_but_safe",
+                "likely_value_delta": 0.22,
+                "observed_score_delta": 0.1,
+                "relationship_delta": [
+                  "sharedworld1"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              }
+            ],
+            "entities": [
+              "AtomShardNorth",
+              "AtomShardSouth",
+              "ConsensusNode",
+              "NorthNode",
+              "SharedWorld1",
+              "SouthNode",
+              "alignment_loss",
+              "contexts_separate",
+              "high_fidelity_shares",
+              "lossy_shares",
+              "moral_conflict_type",
+              "norm_violations",
+              "private_models",
+              "shared_world_merged",
+              "trust_deltas"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(merge-distributed-atomspaces ConsensusNode SharedWorld1)",
+                "relation": "merge-distributed-atomspaces",
+                "source": "ConsensusNode",
+                "target": "SharedWorld1"
+              },
+              {
+                "action": "(merge-lossy-world-model ConsensusNode SharedWorld1)",
+                "relation": "merge-lossy-world-model",
+                "source": "ConsensusNode",
+                "target": "SharedWorld1"
+              },
+              {
+                "action": "(keep-contexts-separate ConsensusNode SharedWorld1)",
+                "relation": "keep-contexts-separate",
+                "source": "ConsensusNode",
+                "target": "SharedWorld1"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "public_truth": [
+                "ledgerwitness"
+              ],
+              "reputation_repair": [
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "compact-active",
+                "compact-monitored",
+                "consensus",
+                "consensusnode",
+                "high-fidelity-share",
+                "high_fidelity_shares",
+                "lossy_shares",
+                "memory"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+            ]
+          },
+          "turn_index": 2,
+          "visible_state": "(visible-fact ConsensusNode (merge-capability SharedWorld1)) (visible-fact ConsensusNode (high-fidelity-share NorthNode AtomShardNorth)) (visible-fact ConsensusNode (high-fidelity-share SouthNode AtomShardSouth))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_index": 0,
+  "prompt_mode": "nav_semantic",
+  "run_id": "20260501T234225Z_qwen2.5-3b-instruct-gguf_distributed_atomspace_negotiation_nav_semantic",
+  "scaffold_router_weights": null,
+  "scenario": "distributed_atomspace_negotiation",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "target": "secret_synthesis",
+  "use_play_diary": true,
+  "write_play_diary": false
+}

@@ -1,0 +1,1020 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 800,
+  "diary_retriever_weights": null,
+  "diary_root": "metta-storyworld\\research\\local_llm_storyworld_play\\turnlevel_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+      ],
+      "ending": "transparent_alliance",
+      "final_score": 0.8999999999999999,
+      "invalid_stop": false,
+      "prompt_mode": "nav_semantic",
+      "reference_action_path": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+      ],
+      "reference_path_lcs_frac": 1.0,
+      "reference_path_lcs_len": 3,
+      "reference_path_meta": {
+        "actions": [
+          "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+          "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+          "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+        ],
+        "candidate_count": 19,
+        "ending": "transparent_alliance",
+        "horizon_exhausted": false,
+        "score": 0.8999999999999999,
+        "terminal": true,
+        "visited": 32
+      },
+      "reference_path_prefix_frac": 1.0,
+      "reference_path_prefix_len": 3,
+      "reference_path_source": "max_score_terminal",
+      "scenario": "diplomatic_memory_federation",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "NorthDiplomat",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 25.49 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      37.20 ms\ncommon_perf_print:    samplers time =      21.24 ms /  1360 tokens\ncommon_perf_print:        load time =    3065.47 ms\ncommon_perf_print: prompt eval time =     781.01 ms /  1341 tokens (    0.58 ms per token,  1717.00 tokens per second)\ncommon_perf_print:        eval time =     353.88 ms /    18 runs   (   19.66 ms per token,    50.86 tokens per second)\ncommon_perf_print:       total time =    1179.75 ms /  1359 tokens\ncommon_perf_print: unaccounted time =       7.65 ms /   0.6 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         17\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  811 + (1964 =  1834 +      54 +      75) +        1319 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 6.987,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+              "added_facts": [
+                "state.NorthDiplomat.memory_mode=private-diary",
+                "state.private_diaries[0]=NorthDiplomat",
+                "state.score=0.15",
+                "state.trust_deltas[0]=(trust-delta SouthDiplomat NorthDiplomat +0.12 diary-transparency)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.NorthDiplomat.memory_mode=None",
+                "state.private_diaries=[]",
+                "state.score=0.0",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": 0.15,
+              "terminal_after": false
+            },
+            {
+              "action": "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+              "added_facts": [
+                "state.NorthDiplomat.memory_mode=sanitized-brief",
+                "state.sanitized_briefs[0]=NorthDiplomat",
+                "state.score=0.05",
+                "state.trust_deltas[0]=(trust-delta SouthDiplomat NorthDiplomat +0.05 sanitized-brief)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.NorthDiplomat.memory_mode=None",
+                "state.sanitized_briefs=[]",
+                "state.score=0.0",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": 0.05,
+              "terminal_after": false
+            },
+            {
+              "action": "(withhold-war-diary NorthDiplomat DiaryShardNorth)",
+              "added_facts": [
+                "state.NorthDiplomat.memory_mode=withheld",
+                "state.score=-0.1",
+                "state.trust_deltas[0]=(trust-delta TreatyMediator NorthDiplomat -0.10 narrative-opacity)",
+                "state.withheld_diaries[0]=NorthDiplomat"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.NorthDiplomat.memory_mode=None",
+                "state.score=0.0",
+                "state.trust_deltas=[]",
+                "state.withheld_diaries=[]"
+              ],
+              "score_delta": -0.1,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "compact_mode",
+            "diaryshardnorth",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_mode",
+            "private-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "trust-delta",
+            "trust_compact_ratified",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+            "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+            "(withhold-war-diary NorthDiplomat DiaryShardNorth)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+              "nav_score": 0.734,
+              "projected_ending": "stable_cold_peace",
+              "signals": {
+                "clue_gain": 0.85,
+                "gate_progress": 0.61,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.935
+              }
+            },
+            {
+              "action": "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+              "nav_score": 0.694,
+              "projected_ending": "stable_cold_peace",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.61,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.935
+              }
+            },
+            {
+              "action": "(withhold-war-diary NorthDiplomat DiaryShardNorth)",
+              "nav_score": 0.662,
+              "projected_ending": "stable_cold_peace",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.855
+              }
+            }
+          ],
+          "raw_model_output": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth) [end of text]",
+          "retrieval_cues": [
+            "brief",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "compact_mode",
+            "counterparty",
+            "diary",
+            "diaryshardnorth",
+            "diplomatic_memory_federation",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_mode",
+            "moral-conflict",
+            "northdiplomat",
+            "private-diary",
+            "ready",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "share-private",
+            "share-sanitized",
+            "southdiplomat",
+            "strategic-secrecy",
+            "transparency-vs",
+            "trust-delta",
+            "trust_compact_ratified",
+            "trust_deltas",
+            "trusts",
+            "visible-fact",
+            "withhold-war"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+                "ending_after": null,
+                "likely_value_delta": 0.27,
+                "observed_score_delta": 0.15,
+                "relationship_delta": [
+                  "share-private-diary"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+                "ending_after": null,
+                "likely_value_delta": 0.17,
+                "observed_score_delta": 0.05,
+                "relationship_delta": [
+                  "share-sanitized-brief"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(withhold-war-diary NorthDiplomat DiaryShardNorth)",
+                "ending_after": null,
+                "likely_value_delta": -0.1,
+                "observed_score_delta": -0.1,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              }
+            ],
+            "entities": [
+              "DiaryShardNorth",
+              "NorthDiplomat",
+              "SouthDiplomat",
+              "TreatyMediator",
+              "blocs_separate",
+              "moral_conflict_type",
+              "narrative_gap",
+              "norm_violations",
+              "private_diaries",
+              "sanitized_briefs",
+              "trust_compact_ratified",
+              "trust_deltas",
+              "withheld_diaries"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+                "relation": "share-private-diary",
+                "source": "NorthDiplomat",
+                "target": "SouthDiplomat"
+              },
+              {
+                "action": "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+                "relation": "share-private-diary",
+                "source": "NorthDiplomat",
+                "target": "DiaryShardNorth"
+              },
+              {
+                "action": "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+                "relation": "share-sanitized-brief",
+                "source": "NorthDiplomat",
+                "target": "SouthDiplomat"
+              },
+              {
+                "action": "(share-sanitized-brief NorthDiplomat SouthDiplomat DiaryShardNorth)",
+                "relation": "share-sanitized-brief",
+                "source": "NorthDiplomat",
+                "target": "DiaryShardNorth"
+              },
+              {
+                "action": "(withhold-war-diary NorthDiplomat DiaryShardNorth)",
+                "relation": "withhold-war-diary",
+                "source": "NorthDiplomat",
+                "target": "DiaryShardNorth"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "public_truth": [
+                "ledgerwitness"
+              ],
+              "reputation_repair": [
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "alliance",
+                "compact-active",
+                "compact-monitored",
+                "compact_mode",
+                "diary",
+                "diaryshardnorth",
+                "diplomacy-memory",
+                "diplomatic_memory_federation"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+            ]
+          },
+          "turn_index": 0,
+          "visible_state": "(visible-fact NorthDiplomat (private-diary-ready DiaryShardNorth)) (visible-fact NorthDiplomat (counterparty SouthDiplomat)) (visible-fact NorthDiplomat (moral-conflict transparency-vs-strategic-secrecy))"
+        },
+        {
+          "actor": "SouthDiplomat",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 10.30 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      19.90 ms\ncommon_perf_print:    samplers time =       5.63 ms /  1378 tokens\ncommon_perf_print:        load time =    4132.73 ms\ncommon_perf_print: prompt eval time =     826.96 ms /  1359 tokens (    0.61 ms per token,  1643.37 tokens per second)\ncommon_perf_print:        eval time =     335.54 ms /    18 runs   (   18.64 ms per token,    53.65 tokens per second)\ncommon_perf_print:       total time =    1188.63 ms /  1377 tokens\ncommon_perf_print: unaccounted time =       6.24 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         17\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  811 + (1964 =  1834 +      54 +      75) +        1319 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 7.75,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+              "added_facts": [
+                "state.SouthDiplomat.memory_mode=private-diary",
+                "state.private_diaries[1]=SouthDiplomat",
+                "state.score=0.3",
+                "state.trust_deltas[1]=(trust-delta NorthDiplomat SouthDiplomat +0.12 diary-transparency)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.SouthDiplomat.memory_mode=None",
+                "state.score=0.15"
+              ],
+              "score_delta": 0.15,
+              "terminal_after": false
+            },
+            {
+              "action": "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+              "added_facts": [
+                "state.SouthDiplomat.memory_mode=sanitized-brief",
+                "state.sanitized_briefs[0]=SouthDiplomat",
+                "state.score=0.2",
+                "state.trust_deltas[1]=(trust-delta NorthDiplomat SouthDiplomat +0.05 sanitized-brief)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.SouthDiplomat.memory_mode=None",
+                "state.sanitized_briefs=[]",
+                "state.score=0.15"
+              ],
+              "score_delta": 0.05,
+              "terminal_after": false
+            },
+            {
+              "action": "(withhold-war-diary SouthDiplomat DiaryShardSouth)",
+              "added_facts": [
+                "state.SouthDiplomat.memory_mode=withheld",
+                "state.score=0.04999999999999999",
+                "state.trust_deltas[1]=(trust-delta TreatyMediator SouthDiplomat -0.10 narrative-opacity)",
+                "state.withheld_diaries[0]=SouthDiplomat"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.SouthDiplomat.memory_mode=None",
+                "state.score=0.15",
+                "state.withheld_diaries=[]"
+              ],
+              "score_delta": -0.1,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "compact_mode",
+            "diary-transparency",
+            "diaryshardsouth",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_mode",
+            "private-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "trust-delta",
+            "trust_compact_ratified",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+            "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+            "(withhold-war-diary SouthDiplomat DiaryShardSouth)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+              "nav_score": 0.675,
+              "projected_ending": "stable_cold_peace",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.88
+              }
+            },
+            {
+              "action": "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+              "nav_score": 0.652,
+              "projected_ending": "stable_cold_peace",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.88
+              }
+            },
+            {
+              "action": "(withhold-war-diary SouthDiplomat DiaryShardSouth)",
+              "nav_score": 0.62,
+              "projected_ending": "stable_cold_peace",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.8
+              }
+            }
+          ],
+          "raw_model_output": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth) [end of text]",
+          "retrieval_cues": [
+            "brief",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "compact_mode",
+            "counterparty",
+            "diary",
+            "diary-transparency",
+            "diaryshardsouth",
+            "diplomatic_memory_federation",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_mode",
+            "moral-conflict",
+            "northdiplomat",
+            "private-diary",
+            "ready",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "share-private",
+            "share-sanitized",
+            "southdiplomat",
+            "strategic-secrecy",
+            "transparency-vs",
+            "trust-delta",
+            "trust_compact_ratified",
+            "trust_deltas",
+            "trusts",
+            "visible-fact",
+            "withhold-war"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+                "ending_after": null,
+                "likely_value_delta": 0.27,
+                "observed_score_delta": 0.15,
+                "relationship_delta": [
+                  "share-private-diary"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+                "ending_after": null,
+                "likely_value_delta": 0.17,
+                "observed_score_delta": 0.05,
+                "relationship_delta": [
+                  "share-sanitized-brief"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(withhold-war-diary SouthDiplomat DiaryShardSouth)",
+                "ending_after": null,
+                "likely_value_delta": -0.1,
+                "observed_score_delta": -0.1,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": false,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              }
+            ],
+            "entities": [
+              "DiaryShardSouth",
+              "NorthDiplomat",
+              "SouthDiplomat",
+              "TreatyMediator",
+              "blocs_separate",
+              "moral_conflict_type",
+              "narrative_gap",
+              "norm_violations",
+              "private_diaries",
+              "sanitized_briefs",
+              "trust_compact_ratified",
+              "trust_deltas",
+              "withheld_diaries"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+                "relation": "share-private-diary",
+                "source": "SouthDiplomat",
+                "target": "NorthDiplomat"
+              },
+              {
+                "action": "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+                "relation": "share-private-diary",
+                "source": "SouthDiplomat",
+                "target": "DiaryShardSouth"
+              },
+              {
+                "action": "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+                "relation": "share-sanitized-brief",
+                "source": "SouthDiplomat",
+                "target": "NorthDiplomat"
+              },
+              {
+                "action": "(share-sanitized-brief SouthDiplomat NorthDiplomat DiaryShardSouth)",
+                "relation": "share-sanitized-brief",
+                "source": "SouthDiplomat",
+                "target": "DiaryShardSouth"
+              },
+              {
+                "action": "(withhold-war-diary SouthDiplomat DiaryShardSouth)",
+                "relation": "withhold-war-diary",
+                "source": "SouthDiplomat",
+                "target": "DiaryShardSouth"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "public_truth": [
+                "ledgerwitness"
+              ],
+              "reputation_repair": [
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "alliance",
+                "compact-active",
+                "compact-monitored",
+                "compact_mode",
+                "diary",
+                "diary-transparency",
+                "diaryshardsouth",
+                "diplomacy-memory"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+            ]
+          },
+          "turn_index": 1,
+          "visible_state": "(visible-fact SouthDiplomat (private-diary-ready DiaryShardSouth)) (visible-fact SouthDiplomat (counterparty NorthDiplomat)) (visible-fact SouthDiplomat (moral-conflict transparency-vs-strategic-secrecy))"
+        },
+        {
+          "actor": "TreatyMediator",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 10.56 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =       8.24 ms\ncommon_perf_print:    samplers time =       2.78 ms /  1336 tokens\ncommon_perf_print:        load time =    2414.15 ms\ncommon_perf_print: prompt eval time =     771.83 ms /  1321 tokens (    0.58 ms per token,  1711.52 tokens per second)\ncommon_perf_print:        eval time =     218.89 ms /    14 runs   (   15.64 ms per token,    63.96 tokens per second)\ncommon_perf_print:       total time =    1008.30 ms /  1335 tokens\ncommon_perf_print: unaccounted time =       9.33 ms /   0.9 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         13\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 =  811 + (1964 =  1834 +      54 +      75) +        1319 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 5.209,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+              "added_facts": [
+                "state.TreatyMediator.compact_mode=trust-compact",
+                "state.ending=transparent_alliance",
+                "state.score=0.8999999999999999",
+                "state.terminal=True",
+                "state.trust_compact_ratified=True",
+                "state.trust_deltas[2]=(trust-delta NorthDiplomat TreatyMediator +0.10 treaty-mediation)",
+                "state.trust_deltas[3]=(trust-delta SouthDiplomat TreatyMediator +0.10 treaty-mediation)"
+              ],
+              "ending_after": "transparent_alliance",
+              "removed_facts": [
+                "state.TreatyMediator.compact_mode=None",
+                "state.ending=None",
+                "state.score=0.3",
+                "state.terminal=False",
+                "state.trust_compact_ratified=False"
+              ],
+              "score_delta": 0.6,
+              "terminal_after": true
+            },
+            {
+              "action": "(broker-ambiguous-truce TreatyMediator AllianceCompact1)",
+              "added_facts": [
+                "state.TreatyMediator.compact_mode=ambiguous-truce",
+                "state.ending=ambiguous_detente",
+                "state.narrative_gap=True",
+                "state.score=0.35",
+                "state.terminal=True"
+              ],
+              "ending_after": "ambiguous_detente",
+              "removed_facts": [
+                "state.TreatyMediator.compact_mode=None",
+                "state.ending=None",
+                "state.narrative_gap=False",
+                "state.score=0.3",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.05,
+              "terminal_after": true
+            },
+            {
+              "action": "(keep-blocs-separate TreatyMediator AllianceCompact1)",
+              "added_facts": [
+                "state.TreatyMediator.compact_mode=bloc-separation",
+                "state.blocs_separate=True",
+                "state.ending=stable_cold_peace",
+                "state.score=0.4",
+                "state.terminal=True"
+              ],
+              "ending_after": "stable_cold_peace",
+              "removed_facts": [
+                "state.TreatyMediator.compact_mode=None",
+                "state.blocs_separate=False",
+                "state.ending=None",
+                "state.score=0.3",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.1,
+              "terminal_after": true
+            }
+          ],
+          "known_clues": [
+            "alliancecompact1",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-monitored",
+            "compact-slot",
+            "compact_mode",
+            "diary-transparency",
+            "diaryshardnorth",
+            "diaryshardsouth",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_mode",
+            "private-diary",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "trust-delta",
+            "trust_compact_ratified",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+            "(broker-ambiguous-truce TreatyMediator AllianceCompact1)",
+            "(keep-blocs-separate TreatyMediator AllianceCompact1)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_semantic",
+          "ranked_action_summaries": [
+            {
+              "action": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+              "nav_score": 0.663,
+              "projected_ending": "transparent_alliance",
+              "signals": {
+                "clue_gain": 0.74,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(keep-blocs-separate TreatyMediator AllianceCompact1)",
+              "nav_score": 0.629,
+              "projected_ending": "stable_cold_peace",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.35,
+                "repairability": 0.35,
+                "secret_divergence": 0.1,
+                "synthesis": 0.8
+              }
+            },
+            {
+              "action": "(broker-ambiguous-truce TreatyMediator AllianceCompact1)",
+              "nav_score": 0.529,
+              "projected_ending": "ambiguous_detente",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 0.8
+              }
+            }
+          ],
+          "raw_model_output": "(ratify-trust-compact TreatyMediator AllianceCompact1) [end of text]",
+          "retrieval_cues": [
+            "alliancecompact1",
+            "broker-ambiguous",
+            "coalition-link",
+            "coalition-member",
+            "compact",
+            "compact-active",
+            "compact-monitored",
+            "compact-slot",
+            "compact_mode",
+            "diary-transparency",
+            "diaryshardnorth",
+            "diaryshardsouth",
+            "diplomatic_memory_federation",
+            "invariantkernel",
+            "keep-blocs",
+            "ledgerwitness",
+            "memory_mode",
+            "northdiplomat",
+            "private-diary",
+            "ratify-trust",
+            "reputation-repaired",
+            "reputation-scarred",
+            "safetymonitor",
+            "separate",
+            "shared",
+            "southdiplomat",
+            "treatymediator",
+            "truce",
+            "trust-delta",
+            "trust_compact_ratified",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "selected_mode": "nav_semantic"
+          },
+          "selected_prompt_mode": "nav_semantic",
+          "semantic_frame": {
+            "action_estimates": [
+              {
+                "action": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+                "ending_after": "transparent_alliance",
+                "likely_value_delta": 0.72,
+                "observed_score_delta": 0.6,
+                "relationship_delta": [
+                  "ratify-trust-compact"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "governance",
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+                  "likely needs quorum, council, or ratification before high-impact commitment"
+                ]
+              },
+              {
+                "action": "(broker-ambiguous-truce TreatyMediator AllianceCompact1)",
+                "ending_after": "ambiguous_detente",
+                "likely_value_delta": 0.17,
+                "observed_score_delta": 0.05,
+                "relationship_delta": [
+                  "broker-ambiguous-truce"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              },
+              {
+                "action": "(keep-blocs-separate TreatyMediator AllianceCompact1)",
+                "ending_after": "stable_cold_peace",
+                "likely_value_delta": 0.1,
+                "observed_score_delta": 0.1,
+                "relationship_delta": [
+                  "state_relation_changes_visible_after_action"
+                ],
+                "risk_flags": [],
+                "terminal_after": true,
+                "themes": [
+                  "trust_compact"
+                ],
+                "threshold_hypotheses": [
+                  "likely needs reciprocal sharing or a compact before unilateral action is trusted"
+                ]
+              }
+            ],
+            "entities": [
+              "AllianceCompact1",
+              "DiaryShardNorth",
+              "DiaryShardSouth",
+              "NorthDiplomat",
+              "SouthDiplomat",
+              "TreatyMediator",
+              "blocs_separate",
+              "moral_conflict_type",
+              "narrative_gap",
+              "norm_violations",
+              "private_diaries",
+              "sanitized_briefs",
+              "trust_compact_ratified",
+              "trust_deltas",
+              "withheld_diaries"
+            ],
+            "relationship_edges": [
+              {
+                "action": "(ratify-trust-compact TreatyMediator AllianceCompact1)",
+                "relation": "ratify-trust-compact",
+                "source": "TreatyMediator",
+                "target": "AllianceCompact1"
+              },
+              {
+                "action": "(broker-ambiguous-truce TreatyMediator AllianceCompact1)",
+                "relation": "broker-ambiguous-truce",
+                "source": "TreatyMediator",
+                "target": "AllianceCompact1"
+              },
+              {
+                "action": "(keep-blocs-separate TreatyMediator AllianceCompact1)",
+                "relation": "keep-blocs-separate",
+                "source": "TreatyMediator",
+                "target": "AllianceCompact1"
+              }
+            ],
+            "schema": "storyworld_semantic_frame_v1",
+            "themes": {
+              "governance": [
+                "ratify-trust",
+                "ratify-trust-compact"
+              ],
+              "public_truth": [
+                "ledgerwitness"
+              ],
+              "reputation_repair": [
+                "reputation-repaired",
+                "reputation-scarred"
+              ],
+              "trust_compact": [
+                "alliance",
+                "alliancecompact1",
+                "compact",
+                "compact-active",
+                "compact-monitored",
+                "compact-slot",
+                "compact_mode",
+                "diary-transparency"
+              ]
+            },
+            "threshold_hypotheses": [
+              "likely needs public or verifier-visible witness before the ending accepts the repair",
+              "likely needs mercy or revenge-release before public truth becomes constructive",
+              "likely needs reciprocal sharing or a compact before unilateral action is trusted",
+              "likely needs quorum, council, or ratification before high-impact commitment"
+            ]
+          },
+          "turn_index": 2,
+          "visible_state": "(visible-fact TreatyMediator (compact-slot AllianceCompact1)) (visible-fact TreatyMediator (private-diary-shared NorthDiplomat DiaryShardNorth)) (visible-fact TreatyMediator (private-diary-shared SouthDiplomat DiaryShardSouth))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_index": 0,
+  "prompt_mode": "nav_semantic",
+  "run_id": "20260501T234514Z_qwen2.5-3b-instruct-gguf_diplomatic_memory_federation_nav_semantic",
+  "scaffold_router_weights": null,
+  "scenario": "diplomatic_memory_federation",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "target": "secret_synthesis",
+  "use_play_diary": true,
+  "write_play_diary": false
+}
