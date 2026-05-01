@@ -347,6 +347,19 @@ that mode. This is a useful baseline rather than a final result. It shows that
 the scaffold choice itself can be externalized into the MCP/TRM layer, and that
 future routers should add explicit scaffold cost and turn-level features.
 
+\subsection{Cost-Aware Router}
+
+The next router variant adds explicit scaffold cost and turn-level feature
+summaries. Each scaffold receives a small cost penalty: raw is free, visible NAV
+is cheap, investigation NAV is intermediate, and full NAV is most expensive.
+The router selects by cost-adjusted utility rather than score alone. On the same
+seven-case probe, the conservative cost-aware router preserved all seven target
+hits. Sensitivity checks showed that overly aggressive cost penalties can force
+cheaper modes but can also break delayed secret routes such as Scarlet Letter.
+The lesson is that cost optimization should be constrained by route reliability;
+the appropriate learned object is a turn-level router, not a global preference
+for cheap scaffolds.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It

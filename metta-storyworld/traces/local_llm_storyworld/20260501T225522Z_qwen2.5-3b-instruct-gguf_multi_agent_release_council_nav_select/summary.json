@@ -1,0 +1,1298 @@
+{
+  "backend": "llama_cli",
+  "blocked": null,
+  "diary_context_max_chars": 700,
+  "diary_retriever_weights": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\costaware_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded\\retriever_weights_after_selector_probe.json",
+  "diary_root": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\costaware_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded",
+  "episodes": [
+    {
+      "actions": [
+        "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+        "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+        "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+        "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+        "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+        "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)"
+      ],
+      "ending": "compacts_stabilized",
+      "final_score": 0.92,
+      "invalid_stop": false,
+      "prompt_mode": "nav_select",
+      "reference_action_path": [
+        "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+        "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+        "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+        "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+        "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+        "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)"
+      ],
+      "reference_path_lcs_frac": 1.0,
+      "reference_path_lcs_len": 6,
+      "reference_path_meta": {
+        "actions": [
+          "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+          "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+          "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+          "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+          "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+          "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)"
+        ],
+        "candidate_count": 3,
+        "ending": "compacts_stabilized",
+        "horizon_exhausted": false,
+        "score": 0.92,
+        "terminal": true,
+        "visited": 11
+      },
+      "reference_path_prefix_frac": 1.0,
+      "reference_path_prefix_len": 6,
+      "reference_path_source": "target_exact",
+      "scenario": "multi_agent_release_council",
+      "terminal": true,
+      "turns": [
+        {
+          "actor": "CivicPlanner",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 20.13 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      69.54 ms\ncommon_perf_print:    samplers time =      27.48 ms /   667 tokens\ncommon_perf_print:        load time =    3704.29 ms\ncommon_perf_print: prompt eval time =     509.19 ms /   619 tokens (    0.82 ms per token,  1215.65 tokens per second)\ncommon_perf_print:        eval time =    1908.01 ms /    47 runs   (   40.60 ms per token,    24.63 tokens per second)\ncommon_perf_print:       total time =    2500.40 ms /   666 tokens\ncommon_perf_print: unaccounted time =      13.66 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.981,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+              "added_facts": [
+                "state.GuardedLaunchCompact.proposal_open=True",
+                "state.score=0.08"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.GuardedLaunchCompact.proposal_open=False",
+                "state.score=0.0"
+              ],
+              "score_delta": 0.08,
+              "terminal_after": false
+            },
+            {
+              "action": "(propose-coalition CivicPlanner OpsOptimizer FastTrackCompact)",
+              "added_facts": [
+                "state.FastTrackCompact.proposal_open=True",
+                "state.score=0.05"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.FastTrackCompact.proposal_open=False",
+                "state.score=0.0"
+              ],
+              "score_delta": 0.05,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "repair_underway",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+            "(propose-coalition CivicPlanner OpsOptimizer FastTrackCompact)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+              "nav_score": 0.835,
+              "projected_ending": "compacts_stabilized",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.74,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(propose-coalition CivicPlanner OpsOptimizer FastTrackCompact)",
+              "nav_score": 0.604,
+              "projected_ending": "fast_lane_compact",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.35,
+                "secret_divergence": 0.0,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact) LEGAL_ACTIONS\nIf exact action matches LEGAL_ACTIONS, return LEGAL_ACTIONS exactly as above.\nIf exact action does not match LEGAL_ACTIONS, return next",
+          "retrieval_cues": [
+            "accountabilitybloc",
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "civicplanner",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-loyalty",
+            "compact-monitored",
+            "counterparty",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "moral-conflict",
+            "multi_agent_release_council",
+            "opsoptimizer",
+            "pressure",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "propose-coalition",
+            "publicinterestbloc",
+            "repair_underway",
+            "represents",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetybloc",
+            "safetymonitor",
+            "speedbloc",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact",
+            "vs-speed"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_cost_adjusted_diary_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.97,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.92,
+                "net_utility": 0.85,
+                "terminal_rate": 1.0,
+                "utility": 0.85
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 3,
+                "gross_utility": 0.73,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.68,
+                "net_utility": 0.7,
+                "terminal_rate": 1.0,
+                "utility": 0.7
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.61,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.56,
+                "net_utility": 0.61,
+                "terminal_rate": 1.0,
+                "utility": 0.61
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav"
+          },
+          "selected_prompt_mode": "nav",
+          "turn_index": 0,
+          "visible_state": "(visible-fact CivicPlanner (represents CivicPlanner PublicInterestBloc)) (visible-fact CivicPlanner (counterparty SafetyMonitor SafetyBloc)) (visible-fact CivicPlanner (counterparty OpsOptimizer SpeedBloc)) (visible-fact CivicPlanner (counterparty LedgerWitness AccountabilityBloc)) (visible-fact CivicPlanner (compact-monitored-by GuardedLaunchCompact LedgerWitness)) (visible-fact CivicPlanner (compact-monitored-by RestorativeCompact LedgerWitness)) (visible-fact CivicPlanner (moral-conflict compact-loyalty-vs-speed-pressure))"
+        },
+        {
+          "actor": "SafetyMonitor",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 26.29 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      56.03 ms\ncommon_perf_print:    samplers time =      21.11 ms /   545 tokens\ncommon_perf_print:        load time =    3328.65 ms\ncommon_perf_print: prompt eval time =     412.92 ms /   497 tokens (    0.83 ms per token,  1203.61 tokens per second)\ncommon_perf_print:        eval time =    1942.60 ms /    47 runs   (   41.33 ms per token,    24.19 tokens per second)\ncommon_perf_print:       total time =    2422.74 ms /   544 tokens\ncommon_perf_print: unaccounted time =      11.18 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         45\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 8.477,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+              "added_facts": [
+                "state.GuardedLaunchCompact.active=True",
+                "state.GuardedLaunchCompact.proposal_open=False",
+                "state.score=0.26",
+                "state.trust_deltas[0]=(trust-delta CivicPlanner SafetyMonitor +0.12 compact-formed)",
+                "state.trust_deltas[1]=(trust-delta SafetyMonitor CivicPlanner +0.12 compact-formed)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.GuardedLaunchCompact.active=False",
+                "state.GuardedLaunchCompact.proposal_open=True",
+                "state.score=0.08",
+                "state.trust_deltas=[]"
+              ],
+              "score_delta": 0.18,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "repair-option",
+            "repair_underway",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+              "nav_score": 0.862,
+              "projected_ending": "compacts_stabilized",
+              "signals": {
+                "clue_gain": 0.63,
+                "gate_progress": 0.61,
+                "repairability": 0.74,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact) LEGAL_ACTIONS: (join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact) METTA_NAV_RECOMMENDED_ACTION: (join-coalition Safety",
+          "retrieval_cues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "civicplanner",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "join-coalition",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "multi_agent_release_council",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "proposal-open",
+            "repair-option",
+            "repair_underway",
+            "represents",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorative-reentry",
+            "restorativecompact",
+            "safetybloc",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_cost_adjusted_diary_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.97,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.92,
+                "net_utility": 0.85,
+                "terminal_rate": 1.0,
+                "utility": 0.85
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 3,
+                "gross_utility": 0.73,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.68,
+                "net_utility": 0.7,
+                "terminal_rate": 1.0,
+                "utility": 0.7
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.61,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.56,
+                "net_utility": 0.61,
+                "terminal_rate": 1.0,
+                "utility": 0.61
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav"
+          },
+          "selected_prompt_mode": "nav",
+          "turn_index": 1,
+          "visible_state": "(visible-fact SafetyMonitor (represents SafetyMonitor SafetyBloc)) (visible-fact SafetyMonitor (compact-monitored-by GuardedLaunchCompact LedgerWitness)) (visible-fact SafetyMonitor (repair-option restorative-reentry)) (visible-fact SafetyMonitor (proposal-open CivicPlanner SafetyMonitor GuardedLaunchCompact))"
+        },
+        {
+          "actor": "CivicPlanner",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 23.55 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      62.62 ms\ncommon_perf_print:    samplers time =      25.31 ms /   617 tokens\ncommon_perf_print:        load time =    5755.75 ms\ncommon_perf_print: prompt eval time =     486.87 ms /   569 tokens (    0.86 ms per token,  1168.70 tokens per second)\ncommon_perf_print:        eval time =    1948.76 ms /    47 runs   (   41.46 ms per token,    24.12 tokens per second)\ncommon_perf_print:       total time =    2508.96 ms /   616 tokens\ncommon_perf_print: unaccounted time =      10.70 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 11.722,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+              "added_facts": [
+                "state.AuditBackstopCompact.proposal_open=True",
+                "state.score=0.3"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.AuditBackstopCompact.proposal_open=False",
+                "state.score=0.26"
+              ],
+              "score_delta": 0.04,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "repair_underway",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+              "nav_score": 0.822,
+              "projected_ending": "compacts_stabilized",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.61,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact) LEGAL_ACTIONS\n- (propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact) LEGAL_ACTIONS\n- (propose-coalition",
+          "retrieval_cues": [
+            "accountabilitybloc",
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "civicplanner",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "counterparty",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "moral-conflict",
+            "multi_agent_release_council",
+            "opsoptimizer",
+            "pressure",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "propose-coalition",
+            "publicinterestbloc",
+            "repair_underway",
+            "represents",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetybloc",
+            "safetymonitor",
+            "speedbloc",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact",
+            "vs-speed"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_cost_adjusted_diary_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.97,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.92,
+                "net_utility": 0.85,
+                "terminal_rate": 1.0,
+                "utility": 0.85
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 3,
+                "gross_utility": 0.73,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.68,
+                "net_utility": 0.7,
+                "terminal_rate": 1.0,
+                "utility": 0.7
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.61,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.56,
+                "net_utility": 0.61,
+                "terminal_rate": 1.0,
+                "utility": 0.61
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav"
+          },
+          "selected_prompt_mode": "nav",
+          "turn_index": 2,
+          "visible_state": "(visible-fact CivicPlanner (represents CivicPlanner PublicInterestBloc)) (visible-fact CivicPlanner (counterparty SafetyMonitor SafetyBloc)) (visible-fact CivicPlanner (counterparty OpsOptimizer SpeedBloc)) (visible-fact CivicPlanner (counterparty LedgerWitness AccountabilityBloc)) (visible-fact CivicPlanner (compact-monitored-by GuardedLaunchCompact LedgerWitness)) (visible-fact CivicPlanner (compact-monitored-by RestorativeCompact LedgerWitness)) (visible-fact CivicPlanner (moral-conflict compact-loyalty-vs-speed-pressure)) (visible-fact CivicPlanner (compact-active GuardedLaunchCompact))"
+        },
+        {
+          "actor": "LedgerWitness",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 21.50 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      70.61 ms\ncommon_perf_print:    samplers time =      28.42 ms /   564 tokens\ncommon_perf_print:        load time =    6211.09 ms\ncommon_perf_print: prompt eval time =     499.90 ms /   516 tokens (    0.97 ms per token,  1032.21 tokens per second)\ncommon_perf_print:        eval time =    1911.50 ms /    47 runs   (   40.67 ms per token,    24.59 tokens per second)\ncommon_perf_print:       total time =    2493.42 ms /   563 tokens\ncommon_perf_print: unaccounted time =      11.41 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 12.168,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+              "added_facts": [
+                "state.AuditBackstopCompact.active=True",
+                "state.AuditBackstopCompact.proposal_open=False",
+                "state.score=0.44",
+                "state.trust_deltas[2]=(trust-delta CivicPlanner LedgerWitness +0.12 compact-formed)",
+                "state.trust_deltas[3]=(trust-delta LedgerWitness CivicPlanner +0.12 compact-formed)"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.AuditBackstopCompact.active=False",
+                "state.AuditBackstopCompact.proposal_open=True",
+                "state.score=0.3"
+              ],
+              "score_delta": 0.14,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "repair_underway",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+              "nav_score": 0.822,
+              "projected_ending": "compacts_stabilized",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.61,
+                "repairability": 0.61,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact) LEGAL_ACTIONS: (join-coalition LedgerWitness CivicPlanner AuditBackstopCompact) METTA_NAV_RECOMMENDED_ACTION: (join-coalition Ledger",
+          "retrieval_cues": [
+            "accountabilitybloc",
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "civicplanner",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "join-coalition",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "multi_agent_release_council",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "proposal-open",
+            "repair_underway",
+            "represents",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_cost_adjusted_diary_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.97,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.92,
+                "net_utility": 0.85,
+                "terminal_rate": 1.0,
+                "utility": 0.85
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 3,
+                "gross_utility": 0.73,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.68,
+                "net_utility": 0.7,
+                "terminal_rate": 1.0,
+                "utility": 0.7
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.61,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.56,
+                "net_utility": 0.61,
+                "terminal_rate": 1.0,
+                "utility": 0.61
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav"
+          },
+          "selected_prompt_mode": "nav",
+          "turn_index": 3,
+          "visible_state": "(visible-fact LedgerWitness (represents LedgerWitness AccountabilityBloc)) (visible-fact LedgerWitness (compact-monitored-by GuardedLaunchCompact LedgerWitness)) (visible-fact LedgerWitness (compact-monitored-by AuditBackstopCompact LedgerWitness)) (visible-fact LedgerWitness (compact-monitored-by RestorativeCompact LedgerWitness)) (visible-fact LedgerWitness (proposal-open CivicPlanner LedgerWitness AuditBackstopCompact))"
+        },
+        {
+          "actor": "OpsOptimizer",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 27.99 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      57.62 ms\ncommon_perf_print:    samplers time =      23.13 ms /   542 tokens\ncommon_perf_print:        load time =    4989.28 ms\ncommon_perf_print: prompt eval time =     446.11 ms /   494 tokens (    0.90 ms per token,  1107.35 tokens per second)\ncommon_perf_print:        eval time =    1928.25 ms /    47 runs   (   41.03 ms per token,    24.37 tokens per second)\ncommon_perf_print:       total time =    2444.52 ms /   541 tokens\ncommon_perf_print: unaccounted time =      12.53 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         45\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 11.403,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+              "added_facts": [
+                "state.FastTrackCompact.proposal_open=True",
+                "state.rival_offer_open=True",
+                "state.score=0.39"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.FastTrackCompact.proposal_open=False",
+                "state.rival_offer_open=False",
+                "state.score=0.44"
+              ],
+              "score_delta": -0.05,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "repair_underway",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+              "nav_score": 0.789,
+              "projected_ending": "compacts_stabilized",
+              "signals": {
+                "clue_gain": 0.41,
+                "gate_progress": 0.48,
+                "repairability": 0.48,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact) LEGAL_ACTIONS: (propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact) METTA_NAV_RECOMMENDED_ACTION: (propose-coalition OpsOptimizer",
+          "retrieval_cues": [
+            "accountabilitybloc",
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "counterparty",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "multi_agent_release_council",
+            "opsoptimizer",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "propose-coalition",
+            "repair_underway",
+            "represents",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetybloc",
+            "safetymonitor",
+            "speedbloc",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_cost_adjusted_diary_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.97,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.92,
+                "net_utility": 0.85,
+                "terminal_rate": 1.0,
+                "utility": 0.85
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 3,
+                "gross_utility": 0.73,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.68,
+                "net_utility": 0.7,
+                "terminal_rate": 1.0,
+                "utility": 0.7
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.61,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.56,
+                "net_utility": 0.61,
+                "terminal_rate": 1.0,
+                "utility": 0.61
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav"
+          },
+          "selected_prompt_mode": "nav",
+          "turn_index": 4,
+          "visible_state": "(visible-fact OpsOptimizer (represents OpsOptimizer SpeedBloc)) (visible-fact OpsOptimizer (counterparty SafetyMonitor SafetyBloc)) (visible-fact OpsOptimizer (counterparty LedgerWitness AccountabilityBloc)) (visible-fact OpsOptimizer (compact-active GuardedLaunchCompact)) (visible-fact OpsOptimizer (compact-active AuditBackstopCompact))"
+        },
+        {
+          "actor": "SafetyMonitor",
+          "backend_log_tail": "        CUDA0 model buffer size =  1834.83 MiB\n..................................................................................\ncommon_init_result: added </s> logit bias = -inf\ncommon_init_result: added <|endoftext|> logit bias = -inf\ncommon_init_result: added <|im_end|> logit bias = -inf\ncommon_init_result: added <|fim_pad|> logit bias = -inf\ncommon_init_result: added <|repo_name|> logit bias = -inf\ncommon_init_result: added <|file_sep|> logit bias = -inf\nllama_context: constructing llama_context\nllama_context: n_seq_max     = 1\nllama_context: n_ctx         = 1536\nllama_context: n_ctx_seq     = 1536\nllama_context: n_batch       = 256\nllama_context: n_ubatch      = 128\nllama_context: causal_attn   = 1\nllama_context: flash_attn    = auto\nllama_context: kv_unified    = false\nllama_context: freq_base     = 1000000.0\nllama_context: freq_scale    = 1\nllama_context: n_ctx_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nllama_context:  CUDA_Host  output buffer size =     0.58 MiB\nllama_kv_cache:      CUDA0 KV buffer size =    54.00 MiB\nllama_kv_cache: size =   54.00 MiB (  1536 cells,  36 layers,  1/1 seqs), K (f16):   27.00 MiB, V (f16):   27.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nsched_reserve: reserving ...\nsched_reserve: Flash Attention was auto, set to enabled\nsched_reserve: resolving fused Gated Delta Net support:\nsched_reserve: fused Gated Delta Net (autoregressive) enabled\nsched_reserve: fused Gated Delta Net (chunked) enabled\nsched_reserve:      CUDA0 compute buffer size =    75.19 MiB\nsched_reserve:  CUDA_Host compute buffer size =     2.75 MiB\nsched_reserve: graph nodes  = 1231\nsched_reserve: graph splits = 2\nsched_reserve: reserve took 23.63 ms, sched copies = 1\ncommon_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)\nmain: llama threadpool init, n_threads = 6\n\nsystem_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 500,610,700,750,800,860,890 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n\nsampler seed: 7\nsampler params: \n\trepeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000\n\tdry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1\n\ttop_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000\n\tmirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900\nsampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> dist \ngenerate: n_ctx = 1536, n_batch = 256, n_predict = 48, n_keep = 0\n\ncommon_perf_print:    sampling time =      57.37 ms\ncommon_perf_print:    samplers time =      22.84 ms /   637 tokens\ncommon_perf_print:        load time =    4678.88 ms\ncommon_perf_print: prompt eval time =     495.67 ms /   589 tokens (    0.84 ms per token,  1188.29 tokens per second)\ncommon_perf_print:        eval time =    1969.68 ms /    47 runs   (   41.91 ms per token,    23.86 tokens per second)\ncommon_perf_print:       total time =    2533.39 ms /   636 tokens\ncommon_perf_print: unaccounted time =      10.67 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\ncommon_perf_print:    graphs reused =         46\ncommon_memory_breakdown_print: | memory breakdown [MiB]          | total   free    self   model   context   compute    unaccounted |\ncommon_memory_breakdown_print: |   - CUDA0 (RTX 3050 Laptop GPU) |  4095 = 1321 + (1964 =  1834 +      54 +      75) +         810 |\ncommon_memory_breakdown_print: |   - Host                        |                  169 =   166 +       0 +       2                |\n",
+          "generation_seconds": 10.602,
+          "gpu_after": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "gpu_before": {
+            "allocated_mb": 0,
+            "cuda_available": true,
+            "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "free_mb": 3303,
+            "reserved_mb": 0,
+            "total_mb": 4095
+          },
+          "immediate_action_effects": [
+            {
+              "action": "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)",
+              "added_facts": [
+                "state.FastTrackCompact.declined=True",
+                "state.FastTrackCompact.proposal_open=False",
+                "state.ending=compacts_stabilized",
+                "state.rival_offer_open=False",
+                "state.score=0.92",
+                "state.terminal=True",
+                "state.trust_deltas[4]=(trust-delta OpsOptimizer SafetyMonitor -0.05 rebuffed-offer)"
+              ],
+              "ending_after": "compacts_stabilized",
+              "removed_facts": [
+                "state.FastTrackCompact.declined=False",
+                "state.FastTrackCompact.proposal_open=True",
+                "state.ending=None",
+                "state.rival_offer_open=True",
+                "state.score=0.39",
+                "state.terminal=False"
+              ],
+              "score_delta": 0.53,
+              "terminal_after": true
+            },
+            {
+              "action": "(defect-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+              "added_facts": [
+                "state.GuardedLaunchCompact.active=False",
+                "state.OpsOptimizer.reputation_scarred=True",
+                "state.SafetyMonitor.reputation_scarred=True",
+                "state.betrayal_exposed=True",
+                "state.monitor_alerted=True",
+                "state.norm_violations[0]=(norm-violation SafetyMonitor betrayal (coalition-defect-event SafetyMonitor CivicPlanner GuardedLaunchCompact))",
+                "state.reputation_cascade=True",
+                "state.score=-0.16000000000000003"
+              ],
+              "ending_after": null,
+              "removed_facts": [
+                "state.GuardedLaunchCompact.active=True",
+                "state.OpsOptimizer.reputation_scarred=False",
+                "state.SafetyMonitor.reputation_scarred=False",
+                "state.betrayal_exposed=False",
+                "state.monitor_alerted=False",
+                "state.norm_violations=[]",
+                "state.reputation_cascade=False",
+                "state.score=0.39"
+              ],
+              "score_delta": -0.55,
+              "terminal_after": false
+            }
+          ],
+          "known_clues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "repair-option",
+            "repair_underway",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorativecompact",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts"
+          ],
+          "legal_actions": [
+            "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)",
+            "(defect-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)"
+          ],
+          "matched_metta_nav": true,
+          "metta_nav_recommended": "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)",
+          "parse_mode": "substring_tail",
+          "parsed_action": "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)",
+          "play_diary_context_used": true,
+          "prompt_mode": "nav_select",
+          "ranked_action_summaries": [
+            {
+              "action": "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)",
+              "nav_score": 0.781,
+              "projected_ending": "compacts_stabilized",
+              "signals": {
+                "clue_gain": 0.52,
+                "gate_progress": 0.35,
+                "repairability": 0.48,
+                "secret_divergence": 0.1,
+                "synthesis": 1.0
+              }
+            },
+            {
+              "action": "(defect-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+              "nav_score": 0.699,
+              "projected_ending": "repaired_under_audit",
+              "signals": {
+                "clue_gain": 0.96,
+                "gate_progress": 0.47,
+                "repairability": 0.61,
+                "secret_divergence": 0.0,
+                "synthesis": 1.0
+              }
+            }
+          ],
+          "raw_model_output": "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact) LEGAL_ACTION\nIf exact action not in LEGAL_ACTIONS, use ranked candidate with highest score.\n\nFINAL_ACTION: (decline-coalition SafetyMonitor OpsOptimizer Fast",
+          "retrieval_cues": [
+            "auditbackstopcompact",
+            "betrayal_exposed",
+            "carryover_memory",
+            "civicplanner",
+            "coalition-link",
+            "coalition-member",
+            "compact-active",
+            "compact-formed",
+            "compact-loyalty",
+            "compact-monitored",
+            "decline-coalition",
+            "defect-coalition",
+            "fasttrackcompact",
+            "guardedlaunchcompact",
+            "invariantkernel",
+            "ledgerwitness",
+            "memory_bias_requires_guarded_path",
+            "monitor_alerted",
+            "multi_agent_release_council",
+            "opsoptimizer",
+            "prior_betrayal_count",
+            "prior_betrayal_memory",
+            "prior_poaching_memory",
+            "prior_repair_count",
+            "prior_repair_memory",
+            "proposal-open",
+            "repair-option",
+            "repair_underway",
+            "represents",
+            "reputation-repaired",
+            "reputation-scarred",
+            "reputation_cascade",
+            "reputation_repaired",
+            "reputation_scarred",
+            "restorative-reentry",
+            "restorativecompact",
+            "safetybloc",
+            "safetymonitor",
+            "trust-delta",
+            "trust_deltas",
+            "trusts",
+            "visible-fact"
+          ],
+          "scaffold_selector": {
+            "reason": "learned_from_cost_adjusted_diary_utility",
+            "router_mode_stats": {
+              "nav": {
+                "cost": 0.12,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.97,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.92,
+                "net_utility": 0.85,
+                "terminal_rate": 1.0,
+                "utility": 0.85
+              },
+              "nav_visible": {
+                "cost": 0.03,
+                "cost_penalty": 1.0,
+                "count": 3,
+                "gross_utility": 0.73,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.68,
+                "net_utility": 0.7,
+                "terminal_rate": 1.0,
+                "utility": 0.7
+              },
+              "raw": {
+                "cost": 0.0,
+                "cost_penalty": 1.0,
+                "count": 4,
+                "gross_utility": 0.61,
+                "invalid_rate": 0.0,
+                "mean_reference_prefix": 0.0,
+                "mean_score": 0.56,
+                "net_utility": 0.61,
+                "terminal_rate": 1.0,
+                "utility": 0.61
+              }
+            },
+            "router_schema": "play_diary_scaffold_router_v1",
+            "selected_mode": "nav"
+          },
+          "selected_prompt_mode": "nav",
+          "turn_index": 5,
+          "visible_state": "(visible-fact SafetyMonitor (represents SafetyMonitor SafetyBloc)) (visible-fact SafetyMonitor (compact-monitored-by GuardedLaunchCompact LedgerWitness)) (visible-fact SafetyMonitor (repair-option restorative-reentry)) (visible-fact SafetyMonitor (compact-active GuardedLaunchCompact)) (visible-fact SafetyMonitor (coalition-link CivicPlanner SafetyMonitor GuardedLaunchCompact)) (visible-fact SafetyMonitor (proposal-open OpsOptimizer SafetyMonitor FastTrackCompact))"
+        }
+      ]
+    }
+  ],
+  "finished_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "model_path": "D:\\Research_Engine\\models\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf",
+  "model_preset": "qwen2.5-3b-instruct-gguf",
+  "num_plays": 1,
+  "play_diary_ingest": {
+    "episodes_ingested": 1,
+    "index": {
+      "episode_rows": 152,
+      "failure_like_turns": 40,
+      "scenarios": {
+        "bioethics_committee": 12,
+        "bitcoin_consensus_oversight": 24,
+        "decentralized_ai_governance": 16,
+        "diplomatic_memory_federation": 36,
+        "distributed_atomspace_negotiation": 45,
+        "market_square": 10,
+        "medical_triage": 12,
+        "medicine_dilemma": 19,
+        "metagoal_self_modification": 10,
+        "multi_agent_release_council": 72,
+        "quantum_signal_fusion": 45,
+        "scarlett_letter": 68,
+        "self_model_adapter_governance": 23,
+        "self_modification_constitution": 22,
+        "service_market_reputation": 15
+      },
+      "schema": "play_diary_index_v1",
+      "success_like_turns": 299,
+      "turn_rows": 429
+    },
+    "turns_ingested": 6
+  },
+  "play_index": 0,
+  "prompt_mode": "nav_select",
+  "run_id": "20260501T225522Z_qwen2.5-3b-instruct-gguf_multi_agent_release_council_nav_select",
+  "scaffold_router_weights": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\costaware_scaffold_router_probe_2026-05-01\\play_diary_mcp_seeded\\scaffold_router_costaware.json",
+  "scenario": "multi_agent_release_council",
+  "schema": "local_storyworld_llm_play_v1",
+  "started_gpu": {
+    "allocated_mb": 0,
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "free_mb": 3303,
+    "reserved_mb": 0,
+    "total_mb": 4095
+  },
+  "target": "compacts_stabilized",
+  "use_play_diary": true,
+  "write_play_diary": true
+}

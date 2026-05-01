@@ -45,6 +45,9 @@ repair/secret-gate hints should be injected into play `N+1`.
 - A learned file-backed scaffold router trained from play-diary episode utility
   also hit all seven targets on the same probe, demonstrating the first
   replacement of hand routing with TRM-MCP-style learned routing.
+- A cost-aware router keeps the seven-target result while adding scaffold costs
+  and turn-feature stats, showing that cost optimization must be constrained by
+  route reliability.
 
 ## Next Experiment
 
@@ -79,6 +82,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/investigation_nav_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/scaffold_selector_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/learned_scaffold_router_probe_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/costaware_scaffold_router_probe_2026-05-01/README.md`
 
 ## Files
 

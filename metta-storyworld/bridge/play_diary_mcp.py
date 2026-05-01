@@ -87,6 +87,12 @@ DEFAULT_RETRIEVER_WEIGHTS = {
 }
 
 SCAFFOLD_MODES = ["raw", "nav_visible", "nav_investigate", "nav"]
+SCAFFOLD_COSTS = {
+    "raw": 0.0,
+    "nav_visible": 0.03,
+    "nav_investigate": 0.06,
+    "nav": 0.12,
+}
 
 
 def ensure_ascii_json(data: Any) -> str:
@@ -594,17 +600,57 @@ def _mode_priority(mode: str) -> int:
     return priority.get(mode, 0)
 
 
-def train_scaffold_router(diary_root: Path, out_path: Path) -> dict[str, Any]:
+def _effect_score_delta(effect: dict[str, Any]) -> float:
+    try:
+        return float(effect.get("score_delta", 0.0) or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _turn_bad_terminal_effect(row: dict[str, Any]) -> bool:
+    for effect in row.get("immediate_action_effects", []):
+        ending = str(effect.get("ending_after", "")).lower()
+        if bool(effect.get("terminal_after")) and (
+            _effect_score_delta(effect) < 0.0
+            or any(term in ending for term in ["delay", "harm", "lottery", "sealed", "shame"])
+        ):
+            return True
+    return False
+
+
+def _turn_positive_delta(row: dict[str, Any]) -> bool:
+    return any(_effect_score_delta(effect) > 0.0 for effect in row.get("immediate_action_effects", []))
+
+
+def _turn_effective_mode(row: dict[str, Any]) -> str:
+    selected = str(row.get("selected_prompt_mode") or "")
+    if selected in SCAFFOLD_MODES:
+        return selected
+    mode = str(row.get("prompt_mode") or "")
+    return mode if mode in SCAFFOLD_MODES else ""
+
+
+def train_scaffold_router(diary_root: Path, out_path: Path, *, cost_penalty: float = 1.0) -> dict[str, Any]:
     episodes = [
         row
         for row in load_jsonl(diary_root / "episodes.jsonl")
         if str(row.get("prompt_mode")) in SCAFFOLD_MODES
+    ]
+    turns = [
+        row
+        for row in load_jsonl(diary_root / "turns.jsonl")
+        if _turn_effective_mode(row)
     ]
     grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for row in episodes:
         scenario = str(row.get("scenario", "unknown"))
         mode = str(row.get("prompt_mode"))
         grouped.setdefault(scenario, {}).setdefault(mode, []).append(row)
+    turn_grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for row in turns:
+        scenario = str(row.get("scenario", "unknown"))
+        mode = _turn_effective_mode(row)
+        turn_grouped.setdefault(scenario, {}).setdefault(mode, []).append(row)
 
     scenario_policy: dict[str, dict[str, Any]] = {}
     global_rows: dict[str, list[dict[str, Any]]] = {mode: [] for mode in SCAFFOLD_MODES}
@@ -619,29 +665,52 @@ def train_scaffold_router(diary_root: Path, out_path: Path) -> dict[str, Any]:
         terminal_rate = _mean([1.0 if row.get("terminal") else 0.0 for row in rows])
         mean_score = _mean(scores)
         mean_prefix = _mean(prefixes)
-        utility = mean_score + (0.20 * mean_prefix) + (0.05 * terminal_rate) - (0.40 * invalid_rate)
+        gross_utility = mean_score + (0.20 * mean_prefix) + (0.05 * terminal_rate) - (0.40 * invalid_rate)
         return {
             "count": len(rows),
             "mean_score": round(mean_score, 6),
             "mean_reference_prefix": round(mean_prefix, 6),
             "terminal_rate": round(terminal_rate, 6),
             "invalid_rate": round(invalid_rate, 6),
-            "utility": round(utility, 6),
+            "gross_utility": round(gross_utility, 6),
         }
 
+    def turn_stats_for(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        legal_counts = [len(row.get("legal_actions", [])) for row in rows]
+        return {
+            "count": len(rows),
+            "mean_legal_actions": round(_mean([float(value) for value in legal_counts]), 6),
+            "positive_delta_rate": round(_mean([1.0 if _turn_positive_delta(row) else 0.0 for row in rows]), 6),
+            "bad_terminal_effect_rate": round(_mean([1.0 if _turn_bad_terminal_effect(row) else 0.0 for row in rows]), 6),
+        }
+
+    def add_cost(mode: str, stats: dict[str, Any]) -> dict[str, Any]:
+        cost = float(SCAFFOLD_COSTS.get(mode, 0.0))
+        gross = float(stats.get("gross_utility", stats.get("utility", 0.0)) or 0.0)
+        result = dict(stats)
+        result["cost"] = round(cost, 6)
+        result["cost_penalty"] = round(cost_penalty, 6)
+        result["net_utility"] = round(gross - (cost_penalty * cost), 6)
+        result["utility"] = result["net_utility"]
+        return result
+
     global_mode_stats = {
-        mode: stats_for(rows)
+        mode: add_cost(mode, stats_for(rows))
         for mode, rows in sorted(global_rows.items())
         if rows
     }
     default_mode = max(
         global_mode_stats,
-        key=lambda mode: (global_mode_stats[mode]["utility"], _mode_priority(mode)),
+        key=lambda mode: (global_mode_stats[mode]["net_utility"], _mode_priority(mode)),
         default="raw",
     )
 
     for scenario, modes in sorted(grouped.items()):
-        mode_stats = {mode: stats_for(rows) for mode, rows in sorted(modes.items())}
+        mode_stats = {mode: add_cost(mode, stats_for(rows)) for mode, rows in sorted(modes.items())}
+        turn_feature_stats = {
+            mode: turn_stats_for(rows)
+            for mode, rows in sorted(turn_grouped.get(scenario, {}).items())
+        }
         eligible = {
             mode: stats
             for mode, stats in mode_stats.items()
@@ -651,30 +720,36 @@ def train_scaffold_router(diary_root: Path, out_path: Path) -> dict[str, Any]:
             continue
         selected = max(
             eligible,
-            key=lambda mode: (eligible[mode]["utility"], _mode_priority(mode)),
+            key=lambda mode: (eligible[mode]["net_utility"], _mode_priority(mode)),
         )
         scenario_policy[scenario] = {
             "selected_mode": selected,
-            "reason": "learned_from_diary_episode_utility",
+            "reason": "learned_from_cost_adjusted_diary_utility",
             "mode_stats": mode_stats,
+            "turn_feature_stats": turn_feature_stats,
         }
 
     artifact = {
         "schema": "play_diary_scaffold_router_v1",
         "trained_on_episodes": len(episodes),
+        "trained_on_turns": len(turns),
         "modes": SCAFFOLD_MODES,
+        "scaffold_costs": SCAFFOLD_COSTS,
+        "cost_penalty": cost_penalty,
         "default_mode": default_mode,
         "global_mode_stats": global_mode_stats,
         "scenario_policy": scenario_policy,
-        "notes": "Lightweight TRM-MCP scaffold router teacher baseline over prior episode outcomes.",
+        "notes": "Lightweight TRM-MCP scaffold router baseline over prior episode outcomes with scaffold-cost adjustment and turn-feature stats.",
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(artifact, ensure_ascii=True, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     return {
         "trained_on_episodes": len(episodes),
+        "trained_on_turns": len(turns),
         "out": str(out_path),
         "default_mode": default_mode,
         "scenario_policies": len(scenario_policy),
+        "cost_penalty": cost_penalty,
     }
 
 
@@ -725,6 +800,7 @@ def parse_args() -> argparse.Namespace:
 
     train_router = sub.add_parser("train-scaffold-router")
     train_router.add_argument("--out", type=Path, required=True)
+    train_router.add_argument("--cost-penalty", type=float, default=1.0)
 
     sub.add_parser("stats")
     return parser.parse_args()
@@ -755,7 +831,14 @@ def main() -> None:
         print(json.dumps(train_retriever_weights(args.diary_root, args.out), ensure_ascii=True, sort_keys=True, indent=2))
         return
     if args.command == "train-scaffold-router":
-        print(json.dumps(train_scaffold_router(args.diary_root, args.out), ensure_ascii=True, sort_keys=True, indent=2))
+        print(
+            json.dumps(
+                train_scaffold_router(args.diary_root, args.out, cost_penalty=args.cost_penalty),
+                ensure_ascii=True,
+                sort_keys=True,
+                indent=2,
+            )
+        )
         return
     if args.command == "stats":
         print(json.dumps(rebuild_index(args.diary_root), ensure_ascii=True, sort_keys=True, indent=2))
