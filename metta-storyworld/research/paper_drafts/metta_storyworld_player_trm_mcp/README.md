@@ -1,0 +1,54 @@
+# MeTTa Storyworld Player + TRM-MCP Paper Pack
+
+This folder starts the next paper after the MeTTa/TRM skills work.
+
+## Paper Thesis
+
+A small local model can become a better storyworld runner when it is not asked to
+hold the whole world in context. MeTTa supplies the turn-N symbolic NAV packet,
+the storyworld engine supplies exact legal actions and outcomes, and a
+file-backed play diary supplies MCP-style memory across repeated playthroughs.
+TRM-trained retrieval roles then learn which prior episodes, turn rows, and
+repair/secret-gate hints should be injected into play `N+1`.
+
+## Evidence Already Available
+
+- 14-scenario Qwen2.5-3B Q4 GGUF CUDA sweep.
+- Raw legal-action prompt vs MeTTa-NAV prompt.
+- Mean score lift: about `+0.791` for MeTTa-NAV over raw.
+- Runner operated with `n_ctx=1024`, short output caps, and CUDA GGUF offload on a
+  4 GB VRAM laptop GPU.
+
+## Next Experiment
+
+Evaluate four arms:
+
+- raw small LLM legal-action prompt
+- MeTTa-NAV one-shot scaffold
+- MeTTa-NAV plus play-diary MCP lookup
+- MeTTa-NAV plus TRM-trained MCP retrieval/verify roles
+
+Primary endpoint: secret or high-value ending found within `N` bounded
+playthroughs.
+
+Secondary endpoints: plays-to-secret, score slope over plays, exact-action
+validity, diary useful-hit rate, shortcut-bias reduction, repair-lane
+preservation, and token/call cost.
+
+## Key Local Inputs
+
+- `skills/storyworld-player/SKILL.md`
+- `skills/storyworld-player/references/nav-contract.md`
+- `skills/storyworld-player/references/play-diary-mcp.md`
+- `metta-storyworld/bridge/storyworld_player.py`
+- `metta-storyworld/bridge/local_storyworld_llm_play.py`
+- `metta-storyworld/bridge/play_diary_mcp.py`
+- `metta-storyworld/research/local_llm_storyworld_play/qwen25_3b_gguf_cuda_nav_smoke_2026-04-30.md`
+- `metta-storyworld/research/local_llm_storyworld_play/qwen25_3b_gguf_cuda_expanded_nav_sweep_2026-04-30.md`
+
+## Files
+
+- `paper.tex`: working manuscript draft.
+- `figs/metta_storyworld_player_architecture.png`: architecture diagram.
+- `figs/n_play_evaluation_arms.png`: evaluation-arm diagram.
+

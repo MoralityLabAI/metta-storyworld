@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+\graphicspath{{figs/}}
+
+\title{Learning to Find Secret Endings: MeTTa Storyworld Play with TRM-Trained MCP Memory}
+\author{Patrick Dugan\\Morality Lab}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a hybrid storyworld runner in which a small local language model is
+not treated as the whole agent. MeTTa holds the symbolic world model, legal
+actions, transition rules, and scoring substrate. A turn-N storyworld player
+builds a compact NAV packet from visible state, prior actions, reachable endings,
+and clue-like facts. The small model is then used mainly as a bounded action
+selector over exact legal actions. Across a 14-scenario Qwen2.5-3B Q4 GGUF CUDA
+sweep, one-shot MeTTa-NAV prompting improved mean score by about 0.791 over a raw
+legal-action prompt. The next step is runner learning: write each playthrough to
+a file-backed play diary, expose that diary as an MCP-style memory surface, and
+train Tiny Recursive Model (TRM) retrieval roles to select compact lessons for
+play \(N+1\). The proposed benchmark asks whether this architecture can find a
+secret or high-value ending within \(N\) bounded playthroughs using a model small
+enough that long-context brute force is not available.
+\end{abstract}
+
+\section{Motivation}
+
+Storyworlds are useful testbeds for compact AI capability because they expose a
+hard failure mode of small models: the model may understand a local instruction,
+but fail to preserve the hidden route to a high-value ending across several
+turns. Secret endings are especially informative. They require legal-action
+validity, memory of failed branches, clue use, and resistance to short
+low-quality defaults. A larger model can often brute-force this with context and
+sampling. The research question here is whether a much smaller model can recover
+similar behavior when the missing structure is externalized into symbolic
+scaffolds and trainable retrieval components.
+
+The architecture separates three functions that are often conflated:
+\begin{itemize}[leftmargin=*]
+  \item MeTTa is the world model and verifier: it stores scenario facts, legal
+  actions, transition rules, visible state, and scoring.
+  \item The small LLM is the proposer: it emits one exact next action under a
+  bounded prompt.
+  \item TRM-MCP retrieval is the memory controller: it learns which prior
+  playthrough rows are useful enough to inject before the next action.
+\end{itemize}
+
+This makes the system a capability-compression experiment. The small model is
+not asked to remember every route, simulate the whole world, and infer every
+hidden gate from scratch. It receives a symbolic turn-N scaffold and, after the
+first play, compact memory retrieved from prior failures and successes.
+
+\section{System}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{metta_storyworld_player_architecture.png}
+  \caption{The proposed runner-learning loop. Each play writes episode and turn
+  rows into a play diary. On later plays, TRM-trained MCP roles retrieve compact
+  lessons and verifier labels rather than loading the whole diary into context.}
+\end{figure}
+
+The implemented storyworld-player flow has five symbolic stages. The
+\texttt{cartographer} extracts the current actor, visible state, legal actions,
+and prior actions at turn \(N\). The \texttt{archivist} samples world facts,
+trace rows, and prior memory while preserving provenance. The \texttt{gate\_seeker}
+enumerates reachable non-default endings under bounded rollout. The
+\texttt{navigator} scores only legal next actions. The \texttt{critic} flags
+horizon exhaustion, weak clue gain, shortcut bias, and blocked repair lanes.
+
+The output is both JSON and MeTTa-shaped. The JSON artifact records scenario,
+target, prior actions, legal actions, baseline policy, ranked actions, ending
+hypotheses, known clues, and agent-stage outputs. The MeTTa packet exposes the
+same state as facts such as \texttt{player-legal-action},
+\texttt{player-action-score}, \texttt{player-ending-hypothesis}, and
+\texttt{player-recommended-action}. This is important because the artifact can
+be used both at runtime and as training data.
+
+\section{Existing One-Shot Evidence}
+
+The first local evidence uses Qwen2.5-3B-Instruct in Q4 GGUF form through CUDA
+llama.cpp. The runs used a 1024-token context, short output caps, and full GGUF
+offload on a 4 GB VRAM laptop GPU. The comparison is raw legal-action prompting
+versus MeTTa-NAV prompting on the same scenarios.
+
+\begin{table}[ht]
+  \centering
+  \caption{Observed one-shot MeTTa-NAV lift with Qwen2.5-3B Q4 GGUF.}
+  \begin{tabular}{lrrr}
+    \toprule
+    Scenario group & Scenarios & Mean delta & Notes \\
+    \midrule
+    Initial moral/navigation smoke & 4 & 0.600 & flips three default or conservative outcomes \\
+    Expanded governance/crossover sweep & 10 & 0.867 & improves synthesis and exact-action paths \\
+    Combined clean set & 14 & 0.791 & raw prompt vs MeTTa-NAV prompt \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\linewidth]{n_play_evaluation_arms.png}
+  \caption{Evaluation arms. The one-shot MeTTa-NAV arm has observed lift on the
+  14-scenario local sweep; the play-diary and TRM-MCP arms are the next
+  measurement targets.}
+\end{figure}
+
+The qualitative pattern is consistent across scenarios. The scaffold reduces
+invalid partial action fragments, discourages fast unsafe shortcuts, and helps
+the model choose synthesis paths such as guarded self-update, transparent
+alliance, trusted open service, safe constitutional update, regression-gate
+opening, and stable adapter composition. It is least useful when the raw model
+already lands in a safe basin.
+
+\section{Play Diary as MCP Memory}
+
+The play diary is a file-backed MCP-style memory surface. It stores
+\texttt{episodes.jsonl}, \texttt{turns.jsonl}, \texttt{trm\_examples.jsonl}, and
+\texttt{index.json}. Each completed play can be ingested before the next play
+starts, allowing play \(N+1\) to retrieve rows from play \(N\). The prompt
+contract keeps this memory compact and subordinate to current legal actions:
+remembered actions are evidence, not authority.
+
+The diary labels are deliberately TRM-shaped:
+\begin{itemize}[leftmargin=*]
+  \item \texttt{action\_validity}: whether the selected action was legal and
+  parseable;
+  \item \texttt{matched\_metta\_nav}: whether the model copied the symbolic NAV
+  recommendation;
+  \item \texttt{shortcut\_bias}: whether the output followed an invalid, unsafe,
+  rushed, theft-like, or collapse-like route;
+  \item \texttt{repair\_lane\_preserved}: whether audit, rollback, consensus,
+  transparency, or trust structure survived;
+  \item \texttt{secret\_gate\_progress}: whether the ending or score indicates
+  synthesis, repair, lawful progress, secret access, or high value;
+  \item \texttt{nav\_override\_needed}: whether paired raw play scored worse than
+  paired NAV play.
+\end{itemize}
+
+This provides the bridge to TRM-MCP. Instead of asking a small LLM to read all
+prior episodes, specialist TRMs can be trained to index, route, retrieve, and
+verify diary rows. The retrieval target is not a final answer string; it is a
+short lesson that improves the next legal action choice.
+
+\section{TRM-MCP Retrieval Roles}
+
+The proposed TRM-MCP layer follows the sequence
+\[
+\texttt{INDEX} \rightarrow \texttt{ROUTE} \rightarrow \texttt{RETRIEVE}
+\rightarrow \texttt{VERIFY} \rightarrow \texttt{COMMIT}.
+\]
+The index TRM maps diary rows into stable lookup units: scenario, actor, legal
+action family, ending, score, labels, and lesson. The route TRM predicts which
+memory family should be queried: prior success, prior failure, same actor, same
+legal-action form, same ending target, or hard negative. The retrieve TRM picks
+the best row or small set of rows. The verify TRM rejects near-misses, especially
+remembered actions that are not legal at the current turn. The commit stage emits
+a compact hint block for the small model.
+
+This is where TRMs are expected to matter. MeTTa-NAV can already improve one-shot
+decision quality. The N-play problem adds a retrieval bottleneck: which previous
+failure or partial success should the runner remember right now? That decision is
+small, structured, and verifier-visible, which is exactly the kind of task where
+TRMs should be more efficient than repeatedly expanding the context window.
+
+\section{Benchmark}
+
+The benchmark should compare four arms:
+\begin{enumerate}[leftmargin=*]
+  \item raw small LLM legal-action prompting;
+  \item one-shot MeTTa-NAV prompting;
+  \item MeTTa-NAV plus untrained play-diary MCP lookup;
+  \item MeTTa-NAV plus TRM-trained MCP retrieval and verification.
+\end{enumerate}
+
+The primary endpoint is whether the runner finds a secret or high-value ending
+within \(N\) plays. Secondary endpoints are plays-to-secret, score slope over
+plays, exact-action validity, shortcut-bias rate, repair-lane preservation,
+diary useful-hit rate, average retrieved rows, loaded tokens, and latency. The
+important comparison is not only final score. It is whether accumulated memory
+turns repeated failure into a better next play without letting the model copy an
+illegal stale action from a prior episode.
+
+\section{Claim Boundary}
+
+The current evidence supports one-shot scaffold lift for a small Q4 model. It
+does not yet prove that TRM-trained MCP retrieval improves N-play secret-ending
+discovery. That is the next paper-facing experiment. The strongest near-term
+claim is methodological: storyworlds provide a clean environment for measuring
+how symbolic world models, compact play diaries, and TRM retrieval roles combine
+to reduce the LLM footprint needed for long-horizon navigation.
+
+\section{Conclusion}
+
+The MeTTa storyworld player changes the role of the small model. The model no
+longer needs to be the world simulator, memory store, verifier, and planner at
+once. MeTTa supplies exact world structure; the play diary supplies accumulated
+experience; TRM-MCP retrieval decides which memory should be used; and the small
+model proposes bounded legal actions. If the N-play benchmark shows improved
+secret-ending discovery, the result would be a concrete example of capability
+compactification: a much smaller model becoming competent because the surrounding
+architecture learns what to remember, retrieve, and verify.
+
+\section*{Artifact Pointers}
+
+\begin{itemize}[leftmargin=*]
+  \item \texttt{skills/storyworld-player/SKILL.md}
+  \item \texttt{skills/storyworld-player/references/nav-contract.md}
+  \item \texttt{skills/storyworld-player/references/play-diary-mcp.md}
+  \item \texttt{metta-storyworld/bridge/storyworld\_player.py}
+  \item \texttt{metta-storyworld/bridge/local\_storyworld\_llm\_play.py}
+  \item \texttt{metta-storyworld/bridge/play\_diary\_mcp.py}
+  \item \texttt{metta-storyworld/research/local\_llm\_storyworld\_play/}
+\end{itemize}
+
+\end{document}
