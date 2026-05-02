@@ -421,6 +421,29 @@ compression targets for MeTTa/TRM-MCP training: retrieve the decisive path
 prefix, expose the relevant threshold or repair condition, and learn when the
 router must escalate from semantic context to full NAV.
 
+\subsection{Long-Horizon Robustness Gap}
+
+The previous local storyworlds are useful scaffold unit tests, but they are too
+short to be robust evaluations. Most terminate in one to seven turns. That makes
+them good for detecting parser failures, scaffold oversteer, and threshold
+misclassification, but weak for measuring persistent world-model navigation. A
+stronger eval should contain on the order of 80 encounter cards and require
+roughly 30--40 turns for the secret route, with recurring characters, delayed
+payoffs, irreversible damage, motif thresholds, and locally attractive decoys.
+
+We therefore added a synthetic long-horizon world,
+\texttt{goblin\_archive\_80}. It contains 80 encounter cards and a 36-turn
+secret path. The route requires six motif variables---public truth, reciprocal
+trust, signal integrity, care repair, governance, and anti-shortcut
+discipline---to cross threshold while keeping shortcut debt and delay below
+late-act limits. Local-score shortcuts look attractive, but they route into
+detours or terminal collapse. In the first harness run, the oracle target path
+and a threshold-aware symbolic policy both reached
+\texttt{secret\_goblin\_leak\_synthesis} in one play over 36 turns, while a
+greedy local-score policy collapsed after two turns. This establishes the next
+benchmark tier: not whether a scaffold can solve a toy branch, but whether
+MeTTa/TRM-MCP can keep a small runner aligned with a 30--40 turn latent plan.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
@@ -434,8 +457,10 @@ intermediate scaffold is not only cheaper or more expensive context, but also a
 different representation of the encounter: variables, relationships, motifs, and
 thresholds. The Codex bridge benchmark then supplies a teacher upper bound for
 how much of that symbolic reasoning could, in principle, be compressed into
-retrieval, routing, and repair scaffolds. This still does not prove general
-TRM-trained MCP retrieval across
+retrieval, routing, and repair scaffolds. The long-horizon Goblin Archive world
+is the first explicit robustness correction: it separates scaffold unit tests
+from real long-horizon evals. This still does not prove general TRM-trained MCP
+retrieval across
 arbitrary storyworlds. The strongest near-term claim is
 methodological: storyworlds provide a clean environment for measuring where
 symbolic world models, compact play diaries, retrieval roles, and exact-action
@@ -463,7 +488,9 @@ architecture learns what to remember, retrieve, and verify.
   \item \texttt{metta-storyworld/bridge/local\_storyworld\_llm\_play.py}
   \item \texttt{metta-storyworld/bridge/play\_diary\_mcp.py}
   \item \texttt{metta-storyworld/bridge/codex\_storyworld\_bridge.py}
+  \item \texttt{metta-storyworld/bridge/long\_horizon\_storyworld.py}
   \item \texttt{metta-storyworld/research/local\_llm\_storyworld\_play/}
+  \item \texttt{metta-storyworld/research/long\_horizon\_storyworlds/}
 \end{itemize}
 
 \end{document}

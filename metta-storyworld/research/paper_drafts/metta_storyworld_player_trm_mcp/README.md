@@ -61,6 +61,11 @@ repair/secret-gate hints should be injected into play `N+1`.
   solves all 15 local scenarios in one acted play after search. This is an
   upper-bound teacher contrast: it shows how much of exact world-model reasoning
   the MeTTa/TRM-MCP stack should try to compress back into cheap runner context.
+- A long-horizon synthetic benchmark, `goblin_archive_80`, now separates
+  scaffold unit tests from robust evals: 80 encounter cards, a 36-turn secret
+  route, delayed motif thresholds, local-score shortcuts, detours, and repair
+  lanes. Greedy local scoring collapses in 2 turns; threshold-aware symbolic
+  reasoning reaches the secret ending in 36 turns.
 
 ## Next Experiment
 
@@ -99,6 +104,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/turnlevel_scaffold_router_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/semantic_nav_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/codex_bridge_reasoning_2026-05-01/README.md`
+- `metta-storyworld/research/long_horizon_storyworlds/goblin_archive_80_2026-05-01/README.md`
 
 ## Files
 

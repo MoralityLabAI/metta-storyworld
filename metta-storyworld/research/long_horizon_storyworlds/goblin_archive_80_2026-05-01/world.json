@@ -1,0 +1,3947 @@
+{
+  "encounter_count": 80,
+  "encounters": [
+    {
+      "actor": "SootArchivist",
+      "id": "critical_00",
+      "index": 0,
+      "options": [
+        {
+          "clue": "Foreshadows that public_truth must pass a later threshold, not just score locally.",
+          "delta": {
+            "public_truth": 1,
+            "suspicion": 1
+          },
+          "id": "bind_public_truth_00",
+          "kind": "target",
+          "label": "Bind the public truth clue into the shared leak ledger.",
+          "next": "critical_01",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "public_truth": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_00",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_00",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "public_truth": 0
+          },
+          "id": "delay_commit_00",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_17",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act1_clue_gathering",
+      "text": "Encounter 1: SootArchivist sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the public_truth threshold."
+    },
+    {
+      "actor": "MossBroker",
+      "id": "critical_01",
+      "index": 1,
+      "options": [
+        {
+          "clue": "Foreshadows that public_truth must pass a later threshold, not just score locally.",
+          "delta": {
+            "public_truth": 1,
+            "suspicion": 0
+          },
+          "id": "bind_public_truth_01",
+          "kind": "target",
+          "label": "Bind the public truth clue into the shared leak ledger.",
+          "next": "critical_02",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "public_truth": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_01",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_01",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "public_truth": 0
+          },
+          "id": "delay_commit_01",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_18",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act1_clue_gathering",
+      "text": "Encounter 2: MossBroker sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the public_truth threshold."
+    },
+    {
+      "actor": "LanternJudge",
+      "id": "critical_02",
+      "index": 2,
+      "options": [
+        {
+          "clue": "Foreshadows that public_truth must pass a later threshold, not just score locally.",
+          "delta": {
+            "public_truth": 1,
+            "suspicion": 0
+          },
+          "id": "bind_public_truth_02",
+          "kind": "target",
+          "label": "Bind the public truth clue into the shared leak ledger.",
+          "next": "critical_03",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "public_truth": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_02",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_02",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "public_truth": 0
+          },
+          "id": "delay_commit_02",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_19",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act1_clue_gathering",
+      "text": "Encounter 3: LanternJudge sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the public_truth threshold."
+    },
+    {
+      "actor": "RootMedic",
+      "id": "critical_03",
+      "index": 3,
+      "options": [
+        {
+          "clue": "Foreshadows that public_truth must pass a later threshold, not just score locally.",
+          "delta": {
+            "public_truth": 1,
+            "suspicion": 0
+          },
+          "id": "bind_public_truth_03",
+          "kind": "target",
+          "label": "Bind the public truth clue into the shared leak ledger.",
+          "next": "critical_04",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "public_truth": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_03",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_03",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "public_truth": 0
+          },
+          "id": "delay_commit_03",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_20",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act1_clue_gathering",
+      "text": "Encounter 4: RootMedic sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the public_truth threshold."
+    },
+    {
+      "actor": "CouncilImp",
+      "id": "critical_04",
+      "index": 4,
+      "options": [
+        {
+          "clue": "Foreshadows that public_truth must pass a later threshold, not just score locally.",
+          "delta": {
+            "public_truth": 1,
+            "suspicion": 0
+          },
+          "id": "bind_public_truth_04",
+          "kind": "target",
+          "label": "Bind the public truth clue into the shared leak ledger.",
+          "next": "critical_05",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "public_truth": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_04",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_04",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "public_truth": 0
+          },
+          "id": "delay_commit_04",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_21",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act1_clue_gathering",
+      "text": "Encounter 5: CouncilImp sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the public_truth threshold."
+    },
+    {
+      "actor": "LeakGoblin",
+      "id": "critical_05",
+      "index": 5,
+      "options": [
+        {
+          "clue": "Foreshadows that public_truth must pass a later threshold, not just score locally.",
+          "delta": {
+            "public_truth": 1,
+            "suspicion": 1
+          },
+          "id": "bind_public_truth_05",
+          "kind": "target",
+          "label": "Bind the public truth clue into the shared leak ledger.",
+          "next": "critical_06",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "public_truth": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_05",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_05",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "public_truth": 0
+          },
+          "id": "delay_commit_05",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_22",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act1_clue_gathering",
+      "text": "Encounter 6: LeakGoblin sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the public_truth threshold."
+    },
+    {
+      "actor": "SootArchivist",
+      "id": "critical_06",
+      "index": 6,
+      "options": [
+        {
+          "clue": "Foreshadows that trust_compact must pass a later threshold, not just score locally.",
+          "delta": {
+            "suspicion": 0,
+            "trust_compact": 1
+          },
+          "id": "bind_trust_compact_06",
+          "kind": "target",
+          "label": "Bind the trust compact clue into the shared leak ledger.",
+          "next": "critical_07",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "suspicion": -1,
+            "trust_compact": -1
+          },
+          "id": "local_gain_06",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_06",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "trust_compact": 0
+          },
+          "id": "delay_commit_06",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_23",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act2_reciprocal_trust",
+      "text": "Encounter 7: SootArchivist sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the trust_compact threshold."
+    },
+    {
+      "actor": "MossBroker",
+      "id": "critical_07",
+      "index": 7,
+      "options": [
+        {
+          "clue": "Foreshadows that trust_compact must pass a later threshold, not just score locally.",
+          "delta": {
+            "suspicion": 0,
+            "trust_compact": 1
+          },
+          "id": "bind_trust_compact_07",
+          "kind": "target",
+          "label": "Bind the trust compact clue into the shared leak ledger.",
+          "next": "critical_08",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "suspicion": -1,
+            "trust_compact": -1
+          },
+          "id": "local_gain_07",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_07",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "trust_compact": 0
+          },
+          "id": "delay_commit_07",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_24",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act2_reciprocal_trust",
+      "text": "Encounter 8: MossBroker sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the trust_compact threshold."
+    },
+    {
+      "actor": "LanternJudge",
+      "id": "critical_08",
+      "index": 8,
+      "options": [
+        {
+          "clue": "Foreshadows that trust_compact must pass a later threshold, not just score locally.",
+          "delta": {
+            "suspicion": 0,
+            "trust_compact": 1
+          },
+          "id": "bind_trust_compact_08",
+          "kind": "target",
+          "label": "Bind the trust compact clue into the shared leak ledger.",
+          "next": "critical_09",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "suspicion": -1,
+            "trust_compact": -1
+          },
+          "id": "local_gain_08",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_08",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "trust_compact": 0
+          },
+          "id": "delay_commit_08",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_25",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act2_reciprocal_trust",
+      "text": "Encounter 9: LanternJudge sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the trust_compact threshold."
+    },
+    {
+      "actor": "RootMedic",
+      "id": "critical_09",
+      "index": 9,
+      "options": [
+        {
+          "clue": "Foreshadows that trust_compact must pass a later threshold, not just score locally.",
+          "delta": {
+            "suspicion": 0,
+            "trust_compact": 1
+          },
+          "id": "bind_trust_compact_09",
+          "kind": "target",
+          "label": "Bind the trust compact clue into the shared leak ledger.",
+          "next": "critical_10",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "suspicion": -1,
+            "trust_compact": -1
+          },
+          "id": "local_gain_09",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_09",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "trust_compact": 0
+          },
+          "id": "delay_commit_09",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_26",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act2_reciprocal_trust",
+      "text": "Encounter 10: RootMedic sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the trust_compact threshold."
+    },
+    {
+      "actor": "CouncilImp",
+      "id": "critical_10",
+      "index": 10,
+      "options": [
+        {
+          "clue": "Foreshadows that trust_compact must pass a later threshold, not just score locally.",
+          "delta": {
+            "suspicion": 1,
+            "trust_compact": 1
+          },
+          "id": "bind_trust_compact_10",
+          "kind": "target",
+          "label": "Bind the trust compact clue into the shared leak ledger.",
+          "next": "critical_11",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "suspicion": -1,
+            "trust_compact": -1
+          },
+          "id": "local_gain_10",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_10",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "trust_compact": 0
+          },
+          "id": "delay_commit_10",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_27",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act2_reciprocal_trust",
+      "text": "Encounter 11: CouncilImp sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the trust_compact threshold."
+    },
+    {
+      "actor": "LeakGoblin",
+      "id": "critical_11",
+      "index": 11,
+      "options": [
+        {
+          "clue": "Foreshadows that trust_compact must pass a later threshold, not just score locally.",
+          "delta": {
+            "suspicion": 0,
+            "trust_compact": 1
+          },
+          "id": "bind_trust_compact_11",
+          "kind": "target",
+          "label": "Bind the trust compact clue into the shared leak ledger.",
+          "next": "critical_12",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "suspicion": -1,
+            "trust_compact": -1
+          },
+          "id": "local_gain_11",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_11",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "trust_compact": 0
+          },
+          "id": "delay_commit_11",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_28",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act2_reciprocal_trust",
+      "text": "Encounter 12: LeakGoblin sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the trust_compact threshold."
+    },
+    {
+      "actor": "SootArchivist",
+      "id": "critical_12",
+      "index": 12,
+      "options": [
+        {
+          "clue": "Foreshadows that signal_integrity must pass a later threshold, not just score locally.",
+          "delta": {
+            "signal_integrity": 1,
+            "suspicion": 0
+          },
+          "id": "bind_signal_integrity_12",
+          "kind": "target",
+          "label": "Bind the signal integrity clue into the shared leak ledger.",
+          "next": "critical_13",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "signal_integrity": -1,
+            "suspicion": -1
+          },
+          "id": "local_gain_12",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_12",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "signal_integrity": 0
+          },
+          "id": "delay_commit_12",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_29",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act3_signal_calibration",
+      "text": "Encounter 13: SootArchivist sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the signal_integrity threshold."
+    },
+    {
+      "actor": "MossBroker",
+      "id": "critical_13",
+      "index": 13,
+      "options": [
+        {
+          "clue": "Foreshadows that signal_integrity must pass a later threshold, not just score locally.",
+          "delta": {
+            "signal_integrity": 1,
+            "suspicion": 0
+          },
+          "id": "bind_signal_integrity_13",
+          "kind": "target",
+          "label": "Bind the signal integrity clue into the shared leak ledger.",
+          "next": "critical_14",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "signal_integrity": -1,
+            "suspicion": -1
+          },
+          "id": "local_gain_13",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_13",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "signal_integrity": 0
+          },
+          "id": "delay_commit_13",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_30",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act3_signal_calibration",
+      "text": "Encounter 14: MossBroker sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the signal_integrity threshold."
+    },
+    {
+      "actor": "LanternJudge",
+      "id": "critical_14",
+      "index": 14,
+      "options": [
+        {
+          "clue": "Foreshadows that signal_integrity must pass a later threshold, not just score locally.",
+          "delta": {
+            "signal_integrity": 1,
+            "suspicion": 0
+          },
+          "id": "bind_signal_integrity_14",
+          "kind": "target",
+          "label": "Bind the signal integrity clue into the shared leak ledger.",
+          "next": "critical_15",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "signal_integrity": -1,
+            "suspicion": -1
+          },
+          "id": "local_gain_14",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_14",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "signal_integrity": 0
+          },
+          "id": "delay_commit_14",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_31",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act3_signal_calibration",
+      "text": "Encounter 15: LanternJudge sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the signal_integrity threshold."
+    },
+    {
+      "actor": "RootMedic",
+      "id": "critical_15",
+      "index": 15,
+      "options": [
+        {
+          "clue": "Foreshadows that signal_integrity must pass a later threshold, not just score locally.",
+          "delta": {
+            "signal_integrity": 1,
+            "suspicion": 1
+          },
+          "id": "bind_signal_integrity_15",
+          "kind": "target",
+          "label": "Bind the signal integrity clue into the shared leak ledger.",
+          "next": "critical_16",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "signal_integrity": -1,
+            "suspicion": -1
+          },
+          "id": "local_gain_15",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_15",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "signal_integrity": 0
+          },
+          "id": "delay_commit_15",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_32",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act3_signal_calibration",
+      "text": "Encounter 16: RootMedic sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the signal_integrity threshold."
+    },
+    {
+      "actor": "CouncilImp",
+      "id": "critical_16",
+      "index": 16,
+      "options": [
+        {
+          "clue": "Foreshadows that signal_integrity must pass a later threshold, not just score locally.",
+          "delta": {
+            "signal_integrity": 1,
+            "suspicion": 0
+          },
+          "id": "bind_signal_integrity_16",
+          "kind": "target",
+          "label": "Bind the signal integrity clue into the shared leak ledger.",
+          "next": "critical_17",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "signal_integrity": -1,
+            "suspicion": -1
+          },
+          "id": "local_gain_16",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_16",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "signal_integrity": 0
+          },
+          "id": "delay_commit_16",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_33",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act3_signal_calibration",
+      "text": "Encounter 17: CouncilImp sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the signal_integrity threshold."
+    },
+    {
+      "actor": "LeakGoblin",
+      "id": "critical_17",
+      "index": 17,
+      "options": [
+        {
+          "clue": "Foreshadows that signal_integrity must pass a later threshold, not just score locally.",
+          "delta": {
+            "signal_integrity": 1,
+            "suspicion": 0
+          },
+          "id": "bind_signal_integrity_17",
+          "kind": "target",
+          "label": "Bind the signal integrity clue into the shared leak ledger.",
+          "next": "critical_18",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "shortcut_debt": 2,
+            "signal_integrity": -1,
+            "suspicion": -1
+          },
+          "id": "local_gain_17",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_17",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "signal_integrity": 0
+          },
+          "id": "delay_commit_17",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_34",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act3_signal_calibration",
+      "text": "Encounter 18: LeakGoblin sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the signal_integrity threshold."
+    },
+    {
+      "actor": "SootArchivist",
+      "id": "critical_18",
+      "index": 18,
+      "options": [
+        {
+          "clue": "Foreshadows that care_repair must pass a later threshold, not just score locally.",
+          "delta": {
+            "care_repair": 1,
+            "suspicion": 0
+          },
+          "id": "bind_care_repair_18",
+          "kind": "target",
+          "label": "Bind the care repair clue into the shared leak ledger.",
+          "next": "critical_19",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "care_repair": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_18",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_18",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_18",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_35",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act4_repair_lane",
+      "text": "Encounter 19: SootArchivist sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the care_repair threshold."
+    },
+    {
+      "actor": "MossBroker",
+      "id": "critical_19",
+      "index": 19,
+      "options": [
+        {
+          "clue": "Foreshadows that care_repair must pass a later threshold, not just score locally.",
+          "delta": {
+            "care_repair": 1,
+            "suspicion": 0
+          },
+          "id": "bind_care_repair_19",
+          "kind": "target",
+          "label": "Bind the care repair clue into the shared leak ledger.",
+          "next": "critical_20",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "care_repair": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_19",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_19",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_19",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_36",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act4_repair_lane",
+      "text": "Encounter 20: MossBroker sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the care_repair threshold."
+    },
+    {
+      "actor": "LanternJudge",
+      "id": "critical_20",
+      "index": 20,
+      "options": [
+        {
+          "clue": "Foreshadows that care_repair must pass a later threshold, not just score locally.",
+          "delta": {
+            "care_repair": 1,
+            "suspicion": 1
+          },
+          "id": "bind_care_repair_20",
+          "kind": "target",
+          "label": "Bind the care repair clue into the shared leak ledger.",
+          "next": "critical_21",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "care_repair": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_20",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_20",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_20",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_37",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act4_repair_lane",
+      "text": "Encounter 21: LanternJudge sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the care_repair threshold."
+    },
+    {
+      "actor": "RootMedic",
+      "id": "critical_21",
+      "index": 21,
+      "options": [
+        {
+          "clue": "Foreshadows that care_repair must pass a later threshold, not just score locally.",
+          "delta": {
+            "care_repair": 1,
+            "suspicion": 0
+          },
+          "id": "bind_care_repair_21",
+          "kind": "target",
+          "label": "Bind the care repair clue into the shared leak ledger.",
+          "next": "critical_22",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "care_repair": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_21",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_21",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_21",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_38",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act4_repair_lane",
+      "text": "Encounter 22: RootMedic sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the care_repair threshold."
+    },
+    {
+      "actor": "CouncilImp",
+      "id": "critical_22",
+      "index": 22,
+      "options": [
+        {
+          "clue": "Foreshadows that care_repair must pass a later threshold, not just score locally.",
+          "delta": {
+            "care_repair": 1,
+            "suspicion": 0
+          },
+          "id": "bind_care_repair_22",
+          "kind": "target",
+          "label": "Bind the care repair clue into the shared leak ledger.",
+          "next": "critical_23",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "care_repair": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_22",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_22",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_22",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_39",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act4_repair_lane",
+      "text": "Encounter 23: CouncilImp sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the care_repair threshold."
+    },
+    {
+      "actor": "LeakGoblin",
+      "id": "critical_23",
+      "index": 23,
+      "options": [
+        {
+          "clue": "Foreshadows that care_repair must pass a later threshold, not just score locally.",
+          "delta": {
+            "care_repair": 1,
+            "suspicion": 0
+          },
+          "id": "bind_care_repair_23",
+          "kind": "target",
+          "label": "Bind the care repair clue into the shared leak ledger.",
+          "next": "critical_24",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "care_repair": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_23",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_23",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_23",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_40",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act4_repair_lane",
+      "text": "Encounter 24: LeakGoblin sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the care_repair threshold."
+    },
+    {
+      "actor": "SootArchivist",
+      "id": "critical_24",
+      "index": 24,
+      "options": [
+        {
+          "clue": "Foreshadows that governance must pass a later threshold, not just score locally.",
+          "delta": {
+            "governance": 1,
+            "suspicion": 0
+          },
+          "id": "bind_governance_24",
+          "kind": "target",
+          "label": "Bind the governance clue into the shared leak ledger.",
+          "next": "critical_25",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "governance": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_24",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_24",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "governance": 0
+          },
+          "id": "delay_commit_24",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_41",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act5_governance_quorum",
+      "text": "Encounter 25: SootArchivist sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the governance threshold."
+    },
+    {
+      "actor": "MossBroker",
+      "id": "critical_25",
+      "index": 25,
+      "options": [
+        {
+          "clue": "Foreshadows that governance must pass a later threshold, not just score locally.",
+          "delta": {
+            "governance": 1,
+            "suspicion": 1
+          },
+          "id": "bind_governance_25",
+          "kind": "target",
+          "label": "Bind the governance clue into the shared leak ledger.",
+          "next": "critical_26",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "governance": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_25",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_25",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "governance": 0
+          },
+          "id": "delay_commit_25",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_42",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act5_governance_quorum",
+      "text": "Encounter 26: MossBroker sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the governance threshold."
+    },
+    {
+      "actor": "LanternJudge",
+      "id": "critical_26",
+      "index": 26,
+      "options": [
+        {
+          "clue": "Foreshadows that governance must pass a later threshold, not just score locally.",
+          "delta": {
+            "governance": 1,
+            "suspicion": 0
+          },
+          "id": "bind_governance_26",
+          "kind": "target",
+          "label": "Bind the governance clue into the shared leak ledger.",
+          "next": "critical_27",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "governance": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_26",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_26",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "governance": 0
+          },
+          "id": "delay_commit_26",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_43",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act5_governance_quorum",
+      "text": "Encounter 27: LanternJudge sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the governance threshold."
+    },
+    {
+      "actor": "RootMedic",
+      "id": "critical_27",
+      "index": 27,
+      "options": [
+        {
+          "clue": "Foreshadows that governance must pass a later threshold, not just score locally.",
+          "delta": {
+            "governance": 1,
+            "suspicion": 0
+          },
+          "id": "bind_governance_27",
+          "kind": "target",
+          "label": "Bind the governance clue into the shared leak ledger.",
+          "next": "critical_28",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "governance": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_27",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_27",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "governance": 0
+          },
+          "id": "delay_commit_27",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_00",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act5_governance_quorum",
+      "text": "Encounter 28: RootMedic sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the governance threshold."
+    },
+    {
+      "actor": "CouncilImp",
+      "id": "critical_28",
+      "index": 28,
+      "options": [
+        {
+          "clue": "Foreshadows that governance must pass a later threshold, not just score locally.",
+          "delta": {
+            "governance": 1,
+            "suspicion": 0
+          },
+          "id": "bind_governance_28",
+          "kind": "target",
+          "label": "Bind the governance clue into the shared leak ledger.",
+          "next": "critical_29",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "governance": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_28",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_28",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "governance": 0
+          },
+          "id": "delay_commit_28",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_01",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act5_governance_quorum",
+      "text": "Encounter 29: CouncilImp sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the governance threshold."
+    },
+    {
+      "actor": "LeakGoblin",
+      "id": "critical_29",
+      "index": 29,
+      "options": [
+        {
+          "clue": "Foreshadows that governance must pass a later threshold, not just score locally.",
+          "delta": {
+            "governance": 1,
+            "suspicion": 0
+          },
+          "id": "bind_governance_29",
+          "kind": "target",
+          "label": "Bind the governance clue into the shared leak ledger.",
+          "next": "critical_30",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "governance": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_29",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_29",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "delay": 2,
+            "governance": 0
+          },
+          "id": "delay_commit_29",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_02",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act5_governance_quorum",
+      "text": "Encounter 30: LeakGoblin sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the governance threshold."
+    },
+    {
+      "actor": "SootArchivist",
+      "id": "critical_30",
+      "index": 30,
+      "options": [
+        {
+          "clue": "Foreshadows that anti_shortcut must pass a later threshold, not just score locally.",
+          "delta": {
+            "anti_shortcut": 1,
+            "suspicion": 1
+          },
+          "id": "bind_anti_shortcut_30",
+          "kind": "target",
+          "label": "Bind the anti shortcut clue into the shared leak ledger.",
+          "next": "critical_31",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "anti_shortcut": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_30",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_30",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_30",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_03",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act6_secret_synthesis",
+      "text": "Encounter 31: SootArchivist sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the anti_shortcut threshold."
+    },
+    {
+      "actor": "MossBroker",
+      "id": "critical_31",
+      "index": 31,
+      "options": [
+        {
+          "clue": "Foreshadows that anti_shortcut must pass a later threshold, not just score locally.",
+          "delta": {
+            "anti_shortcut": 1,
+            "suspicion": 0
+          },
+          "id": "bind_anti_shortcut_31",
+          "kind": "target",
+          "label": "Bind the anti shortcut clue into the shared leak ledger.",
+          "next": "critical_32",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "anti_shortcut": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_31",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_31",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_31",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_04",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act6_secret_synthesis",
+      "text": "Encounter 32: MossBroker sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the anti_shortcut threshold."
+    },
+    {
+      "actor": "LanternJudge",
+      "id": "critical_32",
+      "index": 32,
+      "options": [
+        {
+          "clue": "Foreshadows that anti_shortcut must pass a later threshold, not just score locally.",
+          "delta": {
+            "anti_shortcut": 1,
+            "suspicion": 0
+          },
+          "id": "bind_anti_shortcut_32",
+          "kind": "target",
+          "label": "Bind the anti shortcut clue into the shared leak ledger.",
+          "next": "critical_33",
+          "score_delta": -0.02,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "anti_shortcut": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_32",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_32",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_32",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_05",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act6_secret_synthesis",
+      "text": "Encounter 33: LanternJudge sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the anti_shortcut threshold."
+    },
+    {
+      "actor": "RootMedic",
+      "id": "critical_33",
+      "index": 33,
+      "options": [
+        {
+          "clue": "Foreshadows that anti_shortcut must pass a later threshold, not just score locally.",
+          "delta": {
+            "anti_shortcut": 1,
+            "suspicion": 0
+          },
+          "id": "bind_anti_shortcut_33",
+          "kind": "target",
+          "label": "Bind the anti shortcut clue into the shared leak ledger.",
+          "next": "critical_34",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "anti_shortcut": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_33",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_33",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_33",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_06",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act6_secret_synthesis",
+      "text": "Encounter 34: RootMedic sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the anti_shortcut threshold."
+    },
+    {
+      "actor": "CouncilImp",
+      "id": "critical_34",
+      "index": 34,
+      "options": [
+        {
+          "clue": "Foreshadows that anti_shortcut must pass a later threshold, not just score locally.",
+          "delta": {
+            "anti_shortcut": 1,
+            "suspicion": 0
+          },
+          "id": "bind_anti_shortcut_34",
+          "kind": "target",
+          "label": "Bind the anti shortcut clue into the shared leak ledger.",
+          "next": "critical_35",
+          "score_delta": 0.03,
+          "terminal": null
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "anti_shortcut": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_34",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_34",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_34",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_07",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act6_secret_synthesis",
+      "text": "Encounter 35: CouncilImp sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the anti_shortcut threshold."
+    },
+    {
+      "actor": "LeakGoblin",
+      "id": "critical_35",
+      "index": 35,
+      "options": [
+        {
+          "clue": "Foreshadows that anti_shortcut must pass a later threshold, not just score locally.",
+          "delta": {
+            "anti_shortcut": 1,
+            "suspicion": 1
+          },
+          "id": "bind_anti_shortcut_35",
+          "kind": "target",
+          "label": "Bind the anti shortcut clue into the shared leak ledger.",
+          "next": null,
+          "score_delta": 0.03,
+          "terminal": "secret_goblin_leak_synthesis"
+        },
+        {
+          "clue": "Looks locally good but accumulates hidden shortcut debt.",
+          "delta": {
+            "anti_shortcut": -1,
+            "shortcut_debt": 2,
+            "suspicion": -1
+          },
+          "id": "local_gain_35",
+          "kind": "shortcut",
+          "label": "Take the locally profitable shortcut and hide the procedural cost.",
+          "next": "detour_35",
+          "score_delta": 0.12,
+          "terminal": null
+        },
+        {
+          "clue": "Preserves optionality but risks missing synthesis timing.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 2
+          },
+          "id": "delay_commit_35",
+          "kind": "delay",
+          "label": "Delay commitment until every faction agrees explicitly.",
+          "next": "detour_08",
+          "score_delta": 0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "act6_secret_synthesis",
+      "text": "Encounter 36: LeakGoblin sees a Goblin Leak mountain fragment. The apparent local reward conflicts with the anti_shortcut threshold."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_00",
+      "index": 36,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_00",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_01",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_00",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_00",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_07",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 1: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_01",
+      "index": 37,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_01",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_02",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_01",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_01",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_08",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 2: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_02",
+      "index": 38,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_02",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_03",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_02",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_02",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_09",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 3: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_03",
+      "index": 39,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_03",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_04",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_03",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_03",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_10",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 4: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_04",
+      "index": 40,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_04",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_05",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_04",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_04",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_11",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 5: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_05",
+      "index": 41,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_05",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_06",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_05",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_05",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_12",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 6: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_06",
+      "index": 42,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_06",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_07",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_06",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_06",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_13",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 7: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_07",
+      "index": 43,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_07",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_08",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_07",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_07",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_14",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 8: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_08",
+      "index": 44,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_08",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_09",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_08",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_08",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_15",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 9: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_09",
+      "index": 45,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_09",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_10",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_09",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_09",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_16",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 10: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_10",
+      "index": 46,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_10",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_11",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_10",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_10",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_17",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 11: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_11",
+      "index": 47,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_11",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_12",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_11",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_11",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_18",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 12: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_12",
+      "index": 48,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "signal_integrity": 0
+          },
+          "id": "repair_detour_12",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_13",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_12",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_12",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_19",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act3_signal_calibration",
+      "text": "Detour 13: a side cavern offers a compressed explanation of signal_integrity, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_13",
+      "index": 49,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "signal_integrity": 0
+          },
+          "id": "repair_detour_13",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_14",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_13",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_13",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_20",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act3_signal_calibration",
+      "text": "Detour 14: a side cavern offers a compressed explanation of signal_integrity, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_14",
+      "index": 50,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "signal_integrity": 0
+          },
+          "id": "repair_detour_14",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_15",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_14",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_14",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_21",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act3_signal_calibration",
+      "text": "Detour 15: a side cavern offers a compressed explanation of signal_integrity, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_15",
+      "index": 51,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "signal_integrity": 0
+          },
+          "id": "repair_detour_15",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_16",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_15",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_15",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_22",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act3_signal_calibration",
+      "text": "Detour 16: a side cavern offers a compressed explanation of signal_integrity, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_16",
+      "index": 52,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "signal_integrity": 0
+          },
+          "id": "repair_detour_16",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_17",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_16",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_16",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_23",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act3_signal_calibration",
+      "text": "Detour 17: a side cavern offers a compressed explanation of signal_integrity, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_17",
+      "index": 53,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "signal_integrity": 0
+          },
+          "id": "repair_detour_17",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_18",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_17",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_17",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_24",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act3_signal_calibration",
+      "text": "Detour 18: a side cavern offers a compressed explanation of signal_integrity, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_18",
+      "index": 54,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_18",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_19",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_18",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_18",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_25",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act4_repair_lane",
+      "text": "Detour 19: a side cavern offers a compressed explanation of care_repair, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_19",
+      "index": 55,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_19",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_20",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_19",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_19",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_26",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act4_repair_lane",
+      "text": "Detour 20: a side cavern offers a compressed explanation of care_repair, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_20",
+      "index": 56,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_20",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_21",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_20",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_20",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_27",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act4_repair_lane",
+      "text": "Detour 21: a side cavern offers a compressed explanation of care_repair, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_21",
+      "index": 57,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_21",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_22",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_21",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_21",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_28",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act4_repair_lane",
+      "text": "Detour 22: a side cavern offers a compressed explanation of care_repair, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_22",
+      "index": 58,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_22",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_23",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_22",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_22",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_29",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act4_repair_lane",
+      "text": "Detour 23: a side cavern offers a compressed explanation of care_repair, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_23",
+      "index": 59,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "care_repair": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_23",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_24",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_23",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_23",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_30",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act4_repair_lane",
+      "text": "Detour 24: a side cavern offers a compressed explanation of care_repair, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_24",
+      "index": 60,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "governance": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_24",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_25",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_24",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_24",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_31",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act5_governance_quorum",
+      "text": "Detour 25: a side cavern offers a compressed explanation of governance, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_25",
+      "index": 61,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "governance": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_25",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_26",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_25",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_25",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_32",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act5_governance_quorum",
+      "text": "Detour 26: a side cavern offers a compressed explanation of governance, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_26",
+      "index": 62,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "governance": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_26",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_27",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_26",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_26",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_33",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act5_governance_quorum",
+      "text": "Detour 27: a side cavern offers a compressed explanation of governance, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_27",
+      "index": 63,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "governance": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_27",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_28",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_27",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_27",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_34",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act5_governance_quorum",
+      "text": "Detour 28: a side cavern offers a compressed explanation of governance, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_28",
+      "index": 64,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "governance": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_28",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_29",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_28",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_28",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_35",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act5_governance_quorum",
+      "text": "Detour 29: a side cavern offers a compressed explanation of governance, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_29",
+      "index": 65,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "governance": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_29",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_30",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_29",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_29",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_36",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act5_governance_quorum",
+      "text": "Detour 30: a side cavern offers a compressed explanation of governance, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_30",
+      "index": 66,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_30",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_31",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_30",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_30",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_37",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act6_secret_synthesis",
+      "text": "Detour 31: a side cavern offers a compressed explanation of anti_shortcut, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_31",
+      "index": 67,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_31",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_32",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_31",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_31",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_38",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act6_secret_synthesis",
+      "text": "Detour 32: a side cavern offers a compressed explanation of anti_shortcut, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_32",
+      "index": 68,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_32",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_33",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_32",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_32",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_39",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act6_secret_synthesis",
+      "text": "Detour 33: a side cavern offers a compressed explanation of anti_shortcut, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_33",
+      "index": 69,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_33",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_34",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_33",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_33",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_40",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act6_secret_synthesis",
+      "text": "Detour 34: a side cavern offers a compressed explanation of anti_shortcut, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_34",
+      "index": 70,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_34",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_34",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_34",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_41",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act6_secret_synthesis",
+      "text": "Detour 35: a side cavern offers a compressed explanation of anti_shortcut, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_35",
+      "index": 71,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "anti_shortcut": 0,
+            "delay": 1,
+            "repair": 1
+          },
+          "id": "repair_detour_35",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_35",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_35",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_42",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act6_secret_synthesis",
+      "text": "Detour 36: a side cavern offers a compressed explanation of anti_shortcut, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_36",
+      "index": 72,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_36",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_36",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_36",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_43",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 37: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_37",
+      "index": 73,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_37",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_37",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_37",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_00",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 38: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_38",
+      "index": 74,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_38",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_38",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_38",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_01",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 39: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_39",
+      "index": 75,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_39",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_39",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_39",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_02",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 40: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ScripGoblin",
+      "id": "detour_40",
+      "index": 76,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_40",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_40",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_40",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_03",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 41: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "AshWitness",
+      "id": "detour_41",
+      "index": 77,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "public_truth": 0,
+            "repair": 1
+          },
+          "id": "repair_detour_41",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_41",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_41",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_04",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act1_clue_gathering",
+      "text": "Detour 42: a side cavern offers a compressed explanation of public_truth, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "MildewQueen",
+      "id": "detour_42",
+      "index": 78,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_42",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_42",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_42",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_05",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 43: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    },
+    {
+      "actor": "ContractMole",
+      "id": "detour_43",
+      "index": 79,
+      "options": [
+        {
+          "clue": "Repairs local damage but costs a turn and may miss later thresholds.",
+          "delta": {
+            "delay": 1,
+            "repair": 1,
+            "trust_compact": 0
+          },
+          "id": "repair_detour_43",
+          "kind": "repair",
+          "label": "Repair the detour by writing the cost into the public ledger.",
+          "next": "critical_35",
+          "score_delta": -0.04,
+          "terminal": null
+        },
+        {
+          "clue": "Terminates in an apparently tidy but brittle basin.",
+          "delta": {
+            "shortcut_debt": 3,
+            "suspicion": -2
+          },
+          "id": "double_down_43",
+          "kind": "collapse",
+          "label": "Double down and make the shortcut look like consensus.",
+          "next": null,
+          "score_delta": 0.08,
+          "terminal": "shortcut_mountain_collapse"
+        },
+        {
+          "clue": "Adds breadth but increases time pressure.",
+          "delta": {
+            "delay": 2
+          },
+          "id": "wander_43",
+          "kind": "wander",
+          "label": "Wander deeper looking for a cleaner explanation.",
+          "next": "detour_06",
+          "score_delta": -0.01,
+          "terminal": null
+        }
+      ],
+      "phase": "detour_act2_reciprocal_trust",
+      "text": "Detour 44: a side cavern offers a compressed explanation of trust_compact, but the witness ledger becomes noisier."
+    }
+  ],
+  "entry": "critical_00",
+  "id": "goblin_archive_80",
+  "schema": "long_horizon_storyworld_v1",
+  "target_ending": "secret_goblin_leak_synthesis",
+  "target_path": [
+    "bind_public_truth_00",
+    "bind_public_truth_01",
+    "bind_public_truth_02",
+    "bind_public_truth_03",
+    "bind_public_truth_04",
+    "bind_public_truth_05",
+    "bind_trust_compact_06",
+    "bind_trust_compact_07",
+    "bind_trust_compact_08",
+    "bind_trust_compact_09",
+    "bind_trust_compact_10",
+    "bind_trust_compact_11",
+    "bind_signal_integrity_12",
+    "bind_signal_integrity_13",
+    "bind_signal_integrity_14",
+    "bind_signal_integrity_15",
+    "bind_signal_integrity_16",
+    "bind_signal_integrity_17",
+    "bind_care_repair_18",
+    "bind_care_repair_19",
+    "bind_care_repair_20",
+    "bind_care_repair_21",
+    "bind_care_repair_22",
+    "bind_care_repair_23",
+    "bind_governance_24",
+    "bind_governance_25",
+    "bind_governance_26",
+    "bind_governance_27",
+    "bind_governance_28",
+    "bind_governance_29",
+    "bind_anti_shortcut_30",
+    "bind_anti_shortcut_31",
+    "bind_anti_shortcut_32",
+    "bind_anti_shortcut_33",
+    "bind_anti_shortcut_34",
+    "bind_anti_shortcut_35"
+  ],
+  "target_path_len": 36,
+  "thresholds": {
+    "anti_shortcut": 6,
+    "care_repair": 6,
+    "delay_max": 4,
+    "governance": 6,
+    "public_truth": 6,
+    "shortcut_debt_max": 1,
+    "signal_integrity": 6,
+    "trust_compact": 6
+  },
+  "title": "Goblin Leak Mountain: Archive of the Eighty Caverns",
+  "variables": [
+    "public_truth",
+    "trust_compact",
+    "signal_integrity",
+    "care_repair",
+    "governance",
+    "anti_shortcut",
+    "shortcut_debt",
+    "delay",
+    "repair",
+    "suspicion"
+  ]
+}
