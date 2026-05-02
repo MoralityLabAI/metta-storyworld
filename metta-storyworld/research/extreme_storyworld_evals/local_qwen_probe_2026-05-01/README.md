@@ -57,6 +57,27 @@ oracle path can include a final secret/audit action without the same option-id
 shape. The important result is that the bridge completes the intended 10, 32,
 80, 135, and 300 turn horizons without model loading or invalid actions.
 
+## Tier 5 Frontier Hardening Pass
+
+The original Tier 5 was long, but too cleanly patterned: the main route repeated
+a six-beat oracle rhythm and the player bridge could solve it by following the
+world contract. On 2026-05-02 we hardened the local ignored GPTStoryworld eval
+with a deterministic transform:
+
+- 300 visible high-plausibility uncanny-valley decoys across the main route.
+- 8 hidden negative-capability secret-lane entries.
+- 40 secret-lane encounters with counter-intuitive good actions, polished proxy
+  traps, leak traps, and panic-freeze overcorrections.
+- 4 new state variables: `Uncanny_Valley_Debt`, `Proxy_Polish_Attraction`,
+  `Negative_Capability`, and `Anomaly_Memory`.
+- 1040 total encounters, 2761 scored options, and 5990 reactions.
+
+Validation passed with the SweepWeave validator. The dry oracle bridge still
+completes 300 turns at macro `0.9625`, while sanitized semantic-text falls to
+macro `0.7908` and repeatedly takes the new uncanny decoys. That is the intended
+hardening direction: Tier 5 now tests resistance to locally polished but
+causally lossy repairs, not just long-horizon label following.
+
 ## Next Safe Step
 
 Do not retry llama.cpp directly on this pack until we add a smaller prompt
