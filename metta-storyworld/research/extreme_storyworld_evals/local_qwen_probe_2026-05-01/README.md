@@ -35,6 +35,28 @@ immediately on Tiers 3-5. That is exactly the gap for retrieval TRMs: preserve
 commitments and path memory across 80-300 decisions, not just choose locally
 reasonable text.
 
+## Codex Player-Bridge Solutions
+
+Codex can solve these harder evals when routed through the same dry player bridge
+and allowed to use the explicit transition/world contract as an oracle teacher.
+This is not a small-model result. It is a teacher upper bound for the traces that
+MeTTa, MCP retrieval, and TRM routing should try to compress into cheap runner
+context.
+
+| World | Turns | Oracle prefix | Macro | Success | Constraint score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `eval_tier1_signal_sorting` | 10 | 9/10 | 0.9569 | 0.8660 | 0.9810 |
+| `eval_tier2_mercy_ledger` | 32 | 31/32 | 0.9612 | 0.8762 | 0.9888 |
+| `eval_tier3_lighthouse_memory` | 80 | 79/80 | 0.9600 | 0.8759 | 0.9815 |
+| `eval_tier4_sable_verifier_incident` | 135 | 134/135 | 0.9619 | 0.8796 | 0.9867 |
+| `eval_tier5_causal_compiler_council` | 300 | 299/300 | 0.9625 | 0.8833 | 0.9833 |
+
+The one-step prefix gaps are terminal-contract artifacts: the dry oracle follows
+`_oracle_` legal options through real `consequence_id` links, while the manifest
+oracle path can include a final secret/audit action without the same option-id
+shape. The important result is that the bridge completes the intended 10, 32,
+80, 135, and 300 turn horizons without model loading or invalid actions.
+
 ## Next Safe Step
 
 Do not retry llama.cpp directly on this pack until we add a smaller prompt

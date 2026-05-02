@@ -471,6 +471,14 @@ memory quickly on the harder tiers: 5/80 on Tier 3, 3/135 on Tier 4, and 3/300
 on Tier 5. This is the clearest current target for retrieval TRMs: preserving
 commitment and path state over hundreds of locally plausible choices.
 
+Codex can solve the same five extreme tiers when routed through the dry
+player bridge and allowed to use the explicit transition/world contract as an
+oracle teacher. The resulting traces complete the 10, 32, 80, 135, and 300 turn
+horizons with macro scores of 0.9569, 0.9612, 0.9600, 0.9619, and 0.9625. This is
+not evidence that the small local model solves the pack; it is the upper-bound
+teacher signal for what the MeTTa/TRM-MCP layer must compress into compact
+memory retrieval, scaffold routing, and repair decisions.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It

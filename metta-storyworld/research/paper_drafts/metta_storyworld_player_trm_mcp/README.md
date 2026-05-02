@@ -80,6 +80,10 @@ repair/secret-gate hints should be injected into play `N+1`.
   score contracts. It nearly solves Tier 2 by oracle prefix (`31/32`) but loses
   the route early on Tiers 3-5 (`5/80`, `3/135`, `3/300`), defining the memory
   and retrieval gap.
+- A Codex/player-bridge teacher run solves all five extreme tiers under the dry
+  oracle policy without model loading: 10, 32, 80, 135, and 300 turns with macro
+  scores `0.9569`, `0.9612`, `0.9600`, `0.9619`, and `0.9625`. This is an upper
+  bound for symbolic transition use, not a small-model result.
 
 ## Next Experiment
 
