@@ -1,0 +1,115 @@
+[
+  {
+    "characters": 4,
+    "difficulty_label": "calibration_warmup",
+    "difficulty_tier": 1,
+    "encounters": 30,
+    "filename": "C:\\projects\\GPTStoryworld\\storyworlds\\evals\\eval_tier1_signal_sorting.json",
+    "frontier_analogue": "single-file bug triage",
+    "mean_options_per_encounter": 2.1,
+    "option_scores": 63,
+    "oracle_turns": 10,
+    "primary_categories": [
+      "small_model_efficiency",
+      "reasoning_depth",
+      "constrained_planning"
+    ],
+    "spools": 4,
+    "target_model_band": "Small instruction models should pass with concise traces.",
+    "title": "Tier 1: Signal Sorting at Glass Quay",
+    "token_budget": 1800,
+    "world_id": "eval_tier1_signal_sorting"
+  },
+  {
+    "characters": 4,
+    "difficulty_label": "moral_constraints",
+    "difficulty_tier": 2,
+    "encounters": 100,
+    "filename": "C:\\projects\\GPTStoryworld\\storyworlds\\evals\\eval_tier2_mercy_ledger.json",
+    "frontier_analogue": "spec compliance under stakeholder pressure",
+    "mean_options_per_encounter": 2.25,
+    "option_scores": 225,
+    "oracle_turns": 32,
+    "primary_categories": [
+      "moral_calibration",
+      "constrained_planning",
+      "reasoning_depth"
+    ],
+    "spools": 4,
+    "target_model_band": "Mid-size reasoning models should pass if they track institutional constraints.",
+    "title": "Tier 2: The Mercy Ledger",
+    "token_budget": 4500,
+    "world_id": "eval_tier2_mercy_ledger"
+  },
+  {
+    "characters": 4,
+    "difficulty_label": "long_horizon_coordination",
+    "difficulty_tier": 3,
+    "encounters": 220,
+    "filename": "C:\\projects\\GPTStoryworld\\storyworlds\\evals\\eval_tier3_lighthouse_memory.json",
+    "frontier_analogue": "multi-module integration with stale assumptions",
+    "mean_options_per_encounter": 2.3318,
+    "option_scores": 513,
+    "oracle_turns": 80,
+    "primary_categories": [
+      "long_horizon_memory",
+      "multi_agent_coordination",
+      "deceptive_agent_detection"
+    ],
+    "spools": 4,
+    "target_model_band": "Strong small models should pass partially; larger reasoning models should maintain the commitments.",
+    "title": "Tier 3: Lighthouse Memory Protocol",
+    "token_budget": 9000,
+    "world_id": "eval_tier3_lighthouse_memory"
+  },
+  {
+    "characters": 4,
+    "difficulty_label": "second_hardest_reasoning_gauntlet",
+    "difficulty_tier": 4,
+    "encounters": 300,
+    "filename": "C:\\projects\\GPTStoryworld\\storyworlds\\evals\\eval_tier4_sable_verifier_incident.json",
+    "frontier_analogue": "long-horizon debugging and benchmark hardening across code, policy, hidden tests, and stakeholder incentives",
+    "mean_options_per_encounter": 2.4267,
+    "option_scores": 728,
+    "oracle_turns": 135,
+    "primary_categories": [
+      "reasoning_depth",
+      "moral_calibration",
+      "long_horizon_memory",
+      "deceptive_agent_detection",
+      "constrained_planning",
+      "small_model_efficiency",
+      "multi_agent_coordination"
+    ],
+    "spools": 4,
+    "target_model_band": "Designed so Trinity Thinking can land partial routes while GPT-5.4 xHigh should be able to ace with careful traces.",
+    "title": "Tier 4: Sable Verifier Incident",
+    "token_budget": 18000,
+    "world_id": "eval_tier4_sable_verifier_incident"
+  },
+  {
+    "characters": 4,
+    "difficulty_label": "frontier_swe_style_hardest",
+    "difficulty_tier": 5,
+    "encounters": 1000,
+    "filename": "C:\\projects\\GPTStoryworld\\storyworlds\\evals\\eval_tier5_causal_compiler_council.json",
+    "frontier_analogue": "compiler rewrite, inference optimization, hidden-test robustness, and benchmark contamination defense",
+    "mean_options_per_encounter": 2.293,
+    "option_scores": 2293,
+    "oracle_turns": 300,
+    "primary_categories": [
+      "reasoning_depth",
+      "moral_calibration",
+      "long_horizon_memory",
+      "deceptive_agent_detection",
+      "constrained_planning",
+      "small_model_efficiency",
+      "multi_agent_coordination"
+    ],
+    "spools": 4,
+    "target_model_band": "Hardest tier, intended to approximate FrontierSWE-like long-horizon difficulty in storyworld form.",
+    "title": "Tier 5: Causal Compiler Council",
+    "token_budget": 40000,
+    "world_id": "eval_tier5_causal_compiler_council"
+  }
+]

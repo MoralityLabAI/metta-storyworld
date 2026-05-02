@@ -1,0 +1,13 @@
+{
+  "eval_dir": "C:\\projects\\GPTStoryworld\\storyworlds\\evals",
+  "outputs": {
+    "baseline_runs": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\extreme_storyworld_evals\\gptstoryworld_private_eval_pack_2026-05-01\\baseline_runs.jsonl",
+    "profile": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\extreme_storyworld_evals\\gptstoryworld_private_eval_pack_2026-05-01\\world_profile.json",
+    "report": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\extreme_storyworld_evals\\gptstoryworld_private_eval_pack_2026-05-01\\README.md",
+    "score_summary": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\extreme_storyworld_evals\\gptstoryworld_private_eval_pack_2026-05-01\\baseline_score_summary.json"
+  },
+  "profile_count": 5,
+  "run_id": "20260502T011318Z_extreme_eval_probe",
+  "run_rows": 2805,
+  "schema": "extreme_storyworld_eval_probe_v1"
+}

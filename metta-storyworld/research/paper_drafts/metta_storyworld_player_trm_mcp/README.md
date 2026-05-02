@@ -70,6 +70,11 @@ repair/secret-gate hints should be injected into play `N+1`.
   from `C:\projects\ALife` into model-readable source cards, MeTTa facts, and a
   160-encounter seeded long-horizon storyworld with an 80-card critical path
   surface and 36-turn target route.
+- The GPTStoryworld private eval pack was profiled as the true "extreme" tier:
+  five worlds ranging from 30 to 1000 encounters and oracle horizons from 10 to
+  300 turns. A safe dry runner follows real `consequence_id` transitions on Tier
+  1; the attempted llama.cpp model run was aborted during startup, so the runner
+  now refuses llama unless explicitly enabled.
 
 ## Next Experiment
 
@@ -110,6 +115,8 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/codex_bridge_reasoning_2026-05-01/README.md`
 - `metta-storyworld/research/long_horizon_storyworlds/goblin_archive_80_2026-05-01/README.md`
 - `metta-storyworld/research/long_horizon_storyworlds/alife_seed_bridge_2026-05-01/README.md`
+- `metta-storyworld/research/extreme_storyworld_evals/gptstoryworld_private_eval_pack_2026-05-01/README.md`
+- `metta-storyworld/research/extreme_storyworld_evals/local_qwen_probe_2026-05-01/README.md`
 
 ## Files
 

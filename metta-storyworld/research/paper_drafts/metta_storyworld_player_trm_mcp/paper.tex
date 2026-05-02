@@ -454,6 +454,16 @@ detour/repair encounters, and a 36-turn target route. This lets ALife act as a
 non-authored seed generator: models no longer merely play a hand-authored moral
 maze, but must interpret ecological traces as persistent social variables.
 
+Finally, we located the earlier extreme GPTStoryworld eval pack. This pack is
+closer to a real horizon benchmark than the MeTTa micro-worlds: five worlds span
+30, 100, 220, 300, and 1000 encounters, with oracle horizons of 10, 32, 80, 135,
+and 300 turns. A bridge now profiles these worlds and generates non-LLM
+upper/lower-bound runs against the existing scoring contract. A safe dry runner
+also follows actual \texttt{consequence\_id} links on Tier 1: the oracle dry run
+scores 0.9569 over 10 turns, while a branch-1 decoy run scores 0.6666. An
+attempted local llama.cpp run was aborted during startup, so the runner now
+defaults to dry mode and requires an explicit flag before loading a GGUF model.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
@@ -470,7 +480,9 @@ how much of that symbolic reasoning could, in principle, be compressed into
 retrieval, routing, and repair scaffolds. The long-horizon Goblin Archive world
 is the first explicit robustness correction: it separates scaffold unit tests
 from real long-horizon evals. The ALife seed bridge then reduces hand-authoring
-bias by using simulation traces as storyworld source material. This still does
+bias by using simulation traces as storyworld source material. The extreme
+GPTStoryworld pack supplies the harder external target: hundreds of linked
+encounters, explicit scorer contracts, and long oracle horizons. This still does
 not prove general TRM-trained MCP
 retrieval across
 arbitrary storyworlds. The strongest near-term claim is
@@ -502,8 +514,11 @@ architecture learns what to remember, retrieve, and verify.
   \item \texttt{metta-storyworld/bridge/codex\_storyworld\_bridge.py}
   \item \texttt{metta-storyworld/bridge/long\_horizon\_storyworld.py}
   \item \texttt{metta-storyworld/bridge/alife\_storyworld\_seed\_bridge.py}
+  \item \texttt{metta-storyworld/bridge/extreme\_storyworld\_eval\_bridge.py}
+  \item \texttt{metta-storyworld/bridge/extreme\_eval\_local\_llm\_play.py}
   \item \texttt{metta-storyworld/research/local\_llm\_storyworld\_play/}
   \item \texttt{metta-storyworld/research/long\_horizon\_storyworlds/}
+  \item \texttt{metta-storyworld/research/extreme\_storyworld\_evals/}
 \end{itemize}
 
 \end{document}
