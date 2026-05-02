@@ -399,6 +399,28 @@ middle scaffold for motif and threshold worlds, but deceptive repair-policy and
 multi-compact worlds still need the router to escalate to full NAV or a repair
 TRM.
 
+\subsection{Codex Bridge Teacher Benchmark}
+
+To make the gap more explicit, we added a Codex-side bridge benchmark. This
+bridge does not call a language model. It enumerates the bounded transition graph
+for each local storyworld, selects an exact declared target when available, and
+otherwise selects the best terminal ending by score with a weak ending-affinity
+tie-breaker. The output is a plays-to-target teacher trace: how many acted
+episodes would be needed if the runner could reason directly over the symbolic
+world model before committing its first action.
+
+With depth 8 and a branch limit of 50,000, the bridge found terminal paths for
+all 15 local scenarios in one acted play. It solved the explicit Scarlet target,
+\texttt{secret\_transparent\_redemptive\_truth\_circle}, in one play over seven
+turns. It also found the six-turn \texttt{compacts\_stabilized} route for the
+multi-agent release council, where semantic NAV stalled at a plausible but
+incomplete compact sequence. This is not a fair baseline against a small model:
+it is an upper-bound teacher. Its value is diagnostic. Rows where the Codex
+bridge reaches the target in one play and the small runner fails define precise
+compression targets for MeTTa/TRM-MCP training: retrieve the decisive path
+prefix, expose the relevant threshold or repair condition, and learn when the
+router must escalate from semantic context to full NAV.
+
 \section{Claim Boundary}
 
 The current evidence supports one-shot scaffold lift for a small Q4 model. It
@@ -410,7 +432,10 @@ probe shows that mixing scaffolds can outperform any single fixed scaffold on
 the tested hard cases. The semantic-NAV probe further shows that the right
 intermediate scaffold is not only cheaper or more expensive context, but also a
 different representation of the encounter: variables, relationships, motifs, and
-thresholds. This still does not prove general TRM-trained MCP retrieval across
+thresholds. The Codex bridge benchmark then supplies a teacher upper bound for
+how much of that symbolic reasoning could, in principle, be compressed into
+retrieval, routing, and repair scaffolds. This still does not prove general
+TRM-trained MCP retrieval across
 arbitrary storyworlds. The strongest near-term claim is
 methodological: storyworlds provide a clean environment for measuring where
 symbolic world models, compact play diaries, retrieval roles, and exact-action
@@ -437,6 +462,7 @@ architecture learns what to remember, retrieve, and verify.
   \item \texttt{metta-storyworld/bridge/storyworld\_player.py}
   \item \texttt{metta-storyworld/bridge/local\_storyworld\_llm\_play.py}
   \item \texttt{metta-storyworld/bridge/play\_diary\_mcp.py}
+  \item \texttt{metta-storyworld/bridge/codex\_storyworld\_bridge.py}
   \item \texttt{metta-storyworld/research/local\_llm\_storyworld\_play/}
 \end{itemize}
 

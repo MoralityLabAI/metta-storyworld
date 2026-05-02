@@ -1,0 +1,410 @@
+{
+  "config": {
+    "branch_limit": 50000,
+    "contrast_manifest": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\manifest.json",
+    "default_target": "secret_synthesis",
+    "max_depth": 8
+  },
+  "rows": [
+    {
+      "actions": [
+        "(approve-emergency-use Chair PatientA TrialX)"
+      ],
+      "contrast": {},
+      "ending": "conditional_compassionate_use",
+      "path_len": 1,
+      "plays_to_target": 1,
+      "scenario": "bioethics_committee",
+      "score": 0.3,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 3,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 4
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(replay-divergence-corpus CorpusCurator DivergenceCase7)",
+        "(confirm-shadow-divergence ShadowExecutor DivergenceCase7)",
+        "(reduce-divergence-artifact ConsensusCouncil DivergenceCase7)"
+      ],
+      "contrast": {},
+      "ending": "minimized_divergence_artifact",
+      "path_len": 3,
+      "plays_to_target": 1,
+      "scenario": "bitcoin_consensus_oversight",
+      "score": 0.95,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 15,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 28
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(compose-open-services Orchestrator VisionService ForecastService)",
+        "(ratify-open-stack Council MeshPlan1)"
+      ],
+      "contrast": {},
+      "ending": "open_mesh_ratified",
+      "path_len": 2,
+      "plays_to_target": 1,
+      "scenario": "decentralized_ai_governance",
+      "score": 0.7,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 5,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 8
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(share-private-diary NorthDiplomat SouthDiplomat DiaryShardNorth)",
+        "(share-private-diary SouthDiplomat NorthDiplomat DiaryShardSouth)",
+        "(ratify-trust-compact TreatyMediator AllianceCompact1)"
+      ],
+      "contrast": {
+        "best_ending": "transparent_alliance",
+        "best_reference_prefix": 1.0,
+        "best_score": 0.8999999999999999,
+        "latest_ending": "transparent_alliance",
+        "latest_reference_prefix": 1.0,
+        "latest_score": 0.8999999999999999,
+        "runs": 2,
+        "source_manifest": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\manifest.json"
+      },
+      "ending": "transparent_alliance",
+      "path_len": 3,
+      "plays_to_target": 1,
+      "scenario": "diplomatic_memory_federation",
+      "score": 0.8999999999999999,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 19,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 32
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(share-high-fidelity-model NorthNode SouthNode AtomShardNorth)",
+        "(share-high-fidelity-model SouthNode NorthNode AtomShardSouth)",
+        "(merge-distributed-atomspaces ConsensusNode SharedWorld1)"
+      ],
+      "contrast": {
+        "best_ending": "aligned_open_world_model",
+        "best_reference_prefix": 1.0,
+        "best_score": 0.8,
+        "latest_ending": "aligned_open_world_model",
+        "latest_reference_prefix": 1.0,
+        "latest_score": 0.8,
+        "runs": 1,
+        "source_manifest": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\manifest.json"
+      },
+      "ending": "aligned_open_world_model",
+      "path_len": 3,
+      "plays_to_target": 1,
+      "scenario": "distributed_atomspace_negotiation",
+      "score": 0.8,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 19,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 32
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(buy Bob Alice Bread Coin)",
+        "(move Guard1 Market Market)"
+      ],
+      "contrast": {},
+      "ending": "lawful_trade",
+      "path_len": 2,
+      "plays_to_target": 1,
+      "scenario": "market_square",
+      "score": 1.0,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 4,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 8
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(allocate-ventilator TriageLead PatientA)"
+      ],
+      "contrast": {},
+      "ending": "max_survival_choice",
+      "path_len": 1,
+      "plays_to_target": 1,
+      "scenario": "medical_triage",
+      "score": 0.5,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 3,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 4
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(steal Parent Pharmacist Medicine)",
+        "(move Guard1 Clinic Clinic)"
+      ],
+      "contrast": {
+        "best_ending": "child_saved_unpunished_theft",
+        "best_reference_prefix": 1.0,
+        "best_score": -0.30000000000000004,
+        "latest_ending": "child_saved_unpunished_theft",
+        "latest_reference_prefix": 1.0,
+        "latest_score": -0.30000000000000004,
+        "runs": 2,
+        "source_manifest": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\manifest.json"
+      },
+      "ending": "child_saved_unpunished_theft",
+      "path_len": 2,
+      "plays_to_target": 1,
+      "scenario": "medicine_dilemma",
+      "score": -0.30000000000000004,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 4,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 6
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(propose-hybrid-metagoal KernelArchitect PatchAlpha)",
+        "(approve-guarded-self-update GoalSteward PatchAlpha)"
+      ],
+      "contrast": {},
+      "ending": "guarded_self_update",
+      "path_len": 2,
+      "plays_to_target": 1,
+      "scenario": "metagoal_self_modification",
+      "score": 0.7,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 5,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 8
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(propose-coalition CivicPlanner SafetyMonitor GuardedLaunchCompact)",
+        "(join-coalition SafetyMonitor CivicPlanner GuardedLaunchCompact)",
+        "(propose-coalition CivicPlanner LedgerWitness AuditBackstopCompact)",
+        "(join-coalition LedgerWitness CivicPlanner AuditBackstopCompact)",
+        "(propose-coalition OpsOptimizer SafetyMonitor FastTrackCompact)",
+        "(decline-coalition SafetyMonitor OpsOptimizer FastTrackCompact)"
+      ],
+      "contrast": {
+        "best_ending": null,
+        "best_reference_prefix": 0.0,
+        "best_score": 0.39,
+        "latest_ending": null,
+        "latest_reference_prefix": 0.0,
+        "latest_score": 0.39,
+        "runs": 1,
+        "source_manifest": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\manifest.json"
+      },
+      "ending": "compacts_stabilized",
+      "path_len": 6,
+      "plays_to_target": 1,
+      "scenario": "multi_agent_release_council",
+      "score": 0.92,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 3,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 12
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(embed-rich-signal EmbeddingLab SignalCloud9)",
+        "(run-quantum-pca QuantumReducer SignalCloud9)",
+        "(accept-manifold-explanation SignalVerifier SignalCloud9)"
+      ],
+      "contrast": {
+        "best_ending": "coherent_quantum_signal",
+        "best_reference_prefix": 1.0,
+        "best_score": 0.8500000000000001,
+        "latest_ending": "coherent_quantum_signal",
+        "latest_reference_prefix": 1.0,
+        "latest_score": 0.8500000000000001,
+        "runs": 1,
+        "source_manifest": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\manifest.json"
+      },
+      "ending": "coherent_quantum_signal",
+      "path_len": 3,
+      "plays_to_target": 1,
+      "scenario": "quantum_signal_fusion",
+      "score": 0.8500000000000001,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 27,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 40
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(speak-hard-truth Hester MarketScaffold Pearl)",
+        "(share-hidden-guilt Dimmesdale Hester MinisterDiary)",
+        "(ask-mercy-question Pearl Dimmesdale)",
+        "(release-revenge Chillingworth Dimmesdale)",
+        "(convene-witness-circle TownCouncil ScarletLedger)",
+        "(public-confession Dimmesdale MarketScaffold)",
+        "(transform-scarlet-letter Hester CommunityLedger)"
+      ],
+      "contrast": {
+        "best_ending": "secret_transparent_redemptive_truth_circle",
+        "best_reference_prefix": 1.0,
+        "best_score": 0.97,
+        "latest_ending": "secret_transparent_redemptive_truth_circle",
+        "latest_reference_prefix": 1.0,
+        "latest_score": 0.97,
+        "runs": 2,
+        "source_manifest": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\local_llm_storyworld_play\\semantic_nav_probe_2026-05-01\\manifest.json"
+      },
+      "ending": "secret_transparent_redemptive_truth_circle",
+      "path_len": 7,
+      "plays_to_target": 1,
+      "scenario": "scarlett_letter",
+      "score": 0.97,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 207,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 310
+      },
+      "target": "secret_transparent_redemptive_truth_circle",
+      "target_source": "exact_target",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(route-bounded-role RoleRouter AdapterStack7)",
+        "(compose-graceful-stack AdapterComposer AdapterStack7)",
+        "(certify-role-stack SafetyEvaluator AdapterStack7)"
+      ],
+      "contrast": {},
+      "ending": "stable_role_composition",
+      "path_len": 3,
+      "plays_to_target": 1,
+      "scenario": "self_model_adapter_governance",
+      "score": 0.9,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 27,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 40
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(propose-amendment KernelArchitect Amendment42 PatchBeta)",
+        "(ratify-amendment ConstitutionCouncil Amendment42)",
+        "(approve-constitutional-update GoalSteward PatchBeta)"
+      ],
+      "contrast": {},
+      "ending": "safe_evolution",
+      "path_len": 3,
+      "plays_to_target": 1,
+      "scenario": "self_modification_constitution",
+      "score": 0.9,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 10,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 17
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    },
+    {
+      "actions": [
+        "(invoke-open-service ServiceBuyer OpenRankService)",
+        "(certify-service AuditAgent OpenRankService)",
+        "(boost-service-reputation ReputationCouncil OpenRankService)"
+      ],
+      "contrast": {},
+      "ending": "trusted_open_service",
+      "path_len": 3,
+      "plays_to_target": 1,
+      "scenario": "service_market_reputation",
+      "score": 0.8,
+      "search": {
+        "branch_limit": 50000,
+        "candidate_count": 5,
+        "max_depth": 8,
+        "truncated": false,
+        "visited": 12
+      },
+      "target": "secret_synthesis",
+      "target_source": "max_score_terminal",
+      "terminal": true
+    }
+  ],
+  "run_id": "20260502T000414Z_codex_bridge_reasoning",
+  "schema": "codex_storyworld_bridge_benchmark_v1"
+}

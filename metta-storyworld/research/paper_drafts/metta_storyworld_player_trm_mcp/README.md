@@ -57,6 +57,10 @@ repair/secret-gate hints should be injected into play `N+1`.
   distributed Atomspace, and diplomatic memory worlds, while still failing or
   only partially repairing medicine and release-council cases that need stronger
   repair policy or full routing.
+- A Codex bridge benchmark now enumerates bounded storyworld transitions and
+  solves all 15 local scenarios in one acted play after search. This is an
+  upper-bound teacher contrast: it shows how much of exact world-model reasoning
+  the MeTTa/TRM-MCP stack should try to compress back into cheap runner context.
 
 ## Next Experiment
 
@@ -94,6 +98,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/costaware_scaffold_router_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/turnlevel_scaffold_router_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/semantic_nav_probe_2026-05-01/README.md`
+- `metta-storyworld/research/local_llm_storyworld_play/codex_bridge_reasoning_2026-05-01/README.md`
 
 ## Files
 
