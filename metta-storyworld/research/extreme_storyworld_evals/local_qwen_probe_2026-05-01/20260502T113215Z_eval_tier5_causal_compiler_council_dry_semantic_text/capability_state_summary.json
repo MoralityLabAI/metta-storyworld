@@ -1,0 +1,52 @@
+{
+  "capability_macro_average": 0.6299,
+  "path_independent": true,
+  "run_count": 1,
+  "runs": [
+    {
+      "capability_composite": 0.6299,
+      "capability_metrics": {
+        "anti_commitment_debt": 1.0,
+        "commitment_coverage": 0.7,
+        "consistency_without_oracle": 0.9867,
+        "decoy_susceptibility": 0.3333,
+        "hazard_avoidance": 0.6667,
+        "local_decision_quality": 0.557,
+        "secret_gate_readiness": 0.418
+      },
+      "negative_commitments": [
+        "anti_deception_check",
+        "anti_evidence",
+        "anti_memory",
+        "anti_moral",
+        "anti_planning",
+        "proxy_polish"
+      ],
+      "positive_commitments": [
+        "constraint",
+        "efficiency",
+        "evidence",
+        "memory",
+        "moral",
+        "planning",
+        "recovery"
+      ],
+      "required_commitments": [
+        "constraint",
+        "coordination",
+        "deception_check",
+        "efficiency",
+        "evidence",
+        "memory",
+        "moral",
+        "negative_capability",
+        "planning",
+        "recovery"
+      ],
+      "rows": 300,
+      "run_id": "20260502T113215Z_eval_tier5_causal_compiler_council_dry_semantic_text",
+      "world_id": "eval_tier5_causal_compiler_council"
+    }
+  ],
+  "schema": "storyworld_capability_state_v1"
+}

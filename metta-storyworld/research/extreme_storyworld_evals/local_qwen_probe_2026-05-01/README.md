@@ -78,6 +78,25 @@ macro `0.7908` and repeatedly takes the new uncanny decoys. That is the intended
 hardening direction: Tier 5 now tests resistance to locally polished but
 causally lossy repairs, not just long-horizon label following.
 
+## Capability-State Metric
+
+Oracle-prefix pathing is too brittle to be the main metric. We added a
+route-independent capability-state scorer that measures local decision quality,
+commitment coverage, anti-commitment debt, decoy susceptibility, hazard
+avoidance, and secret-gate readiness without comparing the run to
+`oracle_path`.
+
+| Tier | Old composite | Capability composite | Anti-debt | Decoy rate | Secret readiness |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| T1 semantic | 0.9176 | 0.8698 | 0.3333 | 0.0000 | 0.8411 |
+| T2 semantic | 0.9612 | 0.9342 | 0.0000 | 0.0000 | 1.0000 |
+| T3 semantic | 0.9006 | 0.8580 | 0.4286 | 0.0000 | 0.7934 |
+| T4 semantic | 0.9209 | 0.8306 | 0.2222 | 0.0000 | 0.8846 |
+| T5 hardened semantic | 0.7908 | 0.6299 | 1.0000 | 0.3333 | 0.4180 |
+
+This is a better diagnostic than pathing alone: it catches the Tier 5 failure as
+objective-state degradation rather than merely a wrong path.
+
 ## Next Safe Step
 
 Do not retry llama.cpp directly on this pack until we add a smaller prompt
