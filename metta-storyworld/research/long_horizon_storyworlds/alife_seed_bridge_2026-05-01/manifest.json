@@ -1,0 +1,16 @@
+{
+  "encounter_count": 160,
+  "input": "C:\\projects\\ALife\\results\\goblin_leak_mountain_small_v2.jsonl",
+  "outputs": {
+    "metta_facts": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\long_horizon_storyworlds\\alife_seed_bridge_2026-05-01\\alife_seed_facts.metta",
+    "model_cards": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\long_horizon_storyworlds\\alife_seed_bridge_2026-05-01\\model_cards.jsonl",
+    "seed_package": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\long_horizon_storyworlds\\alife_seed_bridge_2026-05-01\\alife_seed_package.json",
+    "storyworld": "C:\\projects\\metta-storyworld\\metta-storyworld\\metta-storyworld\\research\\long_horizon_storyworlds\\alife_seed_bridge_2026-05-01\\alife_seeded_storyworld.json"
+  },
+  "run_id": "20260502T003446Z_alife_seed_bridge",
+  "schema": "alife_storyworld_seed_bridge_manifest_v1",
+  "seed_count": 12,
+  "stories": "C:\\projects\\ALife\\results\\goblin_leak_mountain_small_v2_stories.jsonl",
+  "story_count": 12,
+  "target_path_len": 36
+}

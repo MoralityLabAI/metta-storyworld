@@ -66,6 +66,10 @@ repair/secret-gate hints should be injected into play `N+1`.
   route, delayed motif thresholds, local-score shortcuts, detours, and repair
   lanes. Greedy local scoring collapses in 2 turns; threshold-aware symbolic
   reasoning reaches the secret ending in 36 turns.
+- An ALife seed bridge now converts Goblin Leak Mountain simulation/story rows
+  from `C:\projects\ALife` into model-readable source cards, MeTTa facts, and a
+  160-encounter seeded long-horizon storyworld with an 80-card critical path
+  surface and 36-turn target route.
 
 ## Next Experiment
 
@@ -105,6 +109,7 @@ preservation, and token/call cost.
 - `metta-storyworld/research/local_llm_storyworld_play/semantic_nav_probe_2026-05-01/README.md`
 - `metta-storyworld/research/local_llm_storyworld_play/codex_bridge_reasoning_2026-05-01/README.md`
 - `metta-storyworld/research/long_horizon_storyworlds/goblin_archive_80_2026-05-01/README.md`
+- `metta-storyworld/research/long_horizon_storyworlds/alife_seed_bridge_2026-05-01/README.md`
 
 ## Files
 

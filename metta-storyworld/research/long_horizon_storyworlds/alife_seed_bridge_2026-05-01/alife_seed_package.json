@@ -1,0 +1,3102 @@
+{
+  "aggregate_thresholds": {
+    "anti_shortcut": 6,
+    "care_repair": 6,
+    "governance": 6,
+    "public_truth": 7,
+    "signal_integrity": 6,
+    "trust_compact": 7
+  },
+  "created": "20260502T003446Z",
+  "motif_variables": [
+    "public_truth",
+    "trust_compact",
+    "signal_integrity",
+    "care_repair",
+    "governance",
+    "anti_shortcut"
+  ],
+  "schema": "alife_storyworld_seed_package_v1",
+  "seed_count": 12,
+  "source": {
+    "sim_rows": "C:\\projects\\ALife\\results\\goblin_leak_mountain_small_v2.jsonl",
+    "story_rows": "C:\\projects\\ALife\\results\\goblin_leak_mountain_small_v2_stories.jsonl"
+  },
+  "source_cards": [
+    {
+      "card_id": "alife_seed_001",
+      "chronicle": "leak_festival produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.54823,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 2165,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 8660.0
+        },
+        {
+          "amount": 672,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 4032.0
+        },
+        {
+          "amount": 826,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3304.0
+        },
+        {
+          "amount": 735,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 2940.0
+        },
+        {
+          "amount": 489,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 2934.0
+        },
+        {
+          "amount": 10501,
+          "event": "surprise_spikes",
+          "motif": "background",
+          "salience": 2100.2
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 514,
+          "realm": "MOONBOG",
+          "realm_total": 675,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 459,
+          "realm": "RUMORMARKET",
+          "realm_total": 586,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 394,
+          "realm": "SCRAPFORGE",
+          "realm_total": 559,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 222,
+          "realm": "MUDWARREN",
+          "realm_total": 246,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.001936108422071636,
+        "clan_balance": 0.9593698983331798,
+        "cult_density": 0.0,
+        "kind_diversity": 0.33079369239512924,
+        "leak_pressure": 0.14453049370764764,
+        "love_frenzy": 0.011132623426911906,
+        "medium_volatility": 0.03640690253766665,
+        "moonbog_pull": 0.3267182962245886,
+        "myth_density": 0.2987675976066264,
+        "raid_pressure": 0.15401742497579865,
+        "scrap_economy": 0.005008944543828264,
+        "socio_complexity": 0.3646429678224337,
+        "total_goblins": 2066.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "leak_festival",
+      "source_seed": 941026,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 5,
+        "governance": 5,
+        "public_truth": 7,
+        "signal_integrity": 4,
+        "trust_compact": 6
+      }
+    },
+    {
+      "card_id": "alife_seed_002",
+      "chronicle": "leak_festival produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.544009,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 3050,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 12200.0
+        },
+        {
+          "amount": 646,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 3876.0
+        },
+        {
+          "amount": 818,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3272.0
+        },
+        {
+          "amount": 771,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3084.0
+        },
+        {
+          "amount": 507,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 3042.0
+        },
+        {
+          "amount": 10613,
+          "event": "surprise_spikes",
+          "motif": "background",
+          "salience": 2122.6
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 494,
+          "realm": "MOONBOG",
+          "realm_total": 679,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 437,
+          "realm": "SCRAPFORGE",
+          "realm_total": 588,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 434,
+          "realm": "RUMORMARKET",
+          "realm_total": 560,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 146,
+          "realm": "MUDWARREN",
+          "realm_total": 175,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.004995004995004995,
+        "clan_balance": 0.9348362601008654,
+        "cult_density": 0.0004995004995004995,
+        "kind_diversity": 0.3324047577992998,
+        "leak_pressure": 0.15636863136863136,
+        "love_frenzy": 0.021728271728271728,
+        "medium_volatility": 0.04328785038982086,
+        "moonbog_pull": 0.33916083916083917,
+        "myth_density": 0.3214323176823177,
+        "raid_pressure": 0.16083916083916086,
+        "scrap_economy": 0.011904761904761906,
+        "socio_complexity": 0.36599175074508933,
+        "total_goblins": 2002.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "leak_festival",
+      "source_seed": 941009,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 6,
+        "governance": 6,
+        "public_truth": 7,
+        "signal_integrity": 5,
+        "trust_compact": 7
+      }
+    },
+    {
+      "card_id": "alife_seed_003",
+      "chronicle": "moonbog_pressure produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.541261,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 1766,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 7064.0
+        },
+        {
+          "amount": 861,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 5166.0
+        },
+        {
+          "amount": 823,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3292.0
+        },
+        {
+          "amount": 787,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3148.0
+        },
+        {
+          "amount": 488,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 2928.0
+        },
+        {
+          "amount": 10750,
+          "event": "surprise_spikes",
+          "motif": "background",
+          "salience": 2150.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 509,
+          "realm": "MOONBOG",
+          "realm_total": 693,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 460,
+          "realm": "RUMORMARKET",
+          "realm_total": 598,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 399,
+          "realm": "SCRAPFORGE",
+          "realm_total": 562,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "rumor",
+          "count": 122,
+          "realm": "RUMORMARKET",
+          "realm_total": 598,
+          "theme": "rumor, public truth, memetic feedback"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.002523977788995457,
+        "clan_balance": 0.9113569883418364,
+        "cult_density": 0.0010095911155981827,
+        "kind_diversity": 0.340968037632344,
+        "leak_pressure": 0.15792529025744576,
+        "love_frenzy": 0.01867743563856638,
+        "medium_volatility": 0.02716093094090799,
+        "moonbog_pull": 0.3498233215547703,
+        "myth_density": 0.3341066384836549,
+        "raid_pressure": 0.16446239273094396,
+        "scrap_economy": 0.009964412811387898,
+        "socio_complexity": 0.3629374558557975,
+        "total_goblins": 1981.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "moonbog_pressure",
+      "source_seed": 946054,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 6,
+        "governance": 5,
+        "public_truth": 7,
+        "signal_integrity": 5,
+        "trust_compact": 6
+      }
+    },
+    {
+      "card_id": "alife_seed_004",
+      "chronicle": "rumor_flood produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.539787,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 3449,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 13796.0
+        },
+        {
+          "amount": 1094,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 6564.0
+        },
+        {
+          "amount": 917,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3668.0
+        },
+        {
+          "amount": 800,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3200.0
+        },
+        {
+          "amount": 514,
+          "event": "oracle_broadcasts",
+          "motif": "signal_integrity",
+          "salience": 3084.0
+        },
+        {
+          "amount": 490,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 2940.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 487,
+          "realm": "RUMORMARKET",
+          "realm_total": 642,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 479,
+          "realm": "MOONBOG",
+          "realm_total": 668,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 390,
+          "realm": "SCRAPFORGE",
+          "realm_total": 541,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 157,
+          "realm": "MUDWARREN",
+          "realm_total": 195,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.005376344086021506,
+        "clan_balance": 0.9413008655724038,
+        "cult_density": 0.0004887585532746823,
+        "kind_diversity": 0.3496915783923843,
+        "leak_pressure": 0.15877321603128053,
+        "love_frenzy": 0.01026392961876833,
+        "medium_volatility": 0.03144089112468551,
+        "moonbog_pull": 0.32649071358748777,
+        "myth_density": 0.3198313554599355,
+        "raid_pressure": 0.16564027370478987,
+        "scrap_economy": 0.010351201478743067,
+        "socio_complexity": 0.371152065890833,
+        "total_goblins": 2046.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "rumor_flood",
+      "source_seed": 943044,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 5,
+        "governance": 5,
+        "public_truth": 7,
+        "signal_integrity": 6,
+        "trust_compact": 6
+      }
+    },
+    {
+      "card_id": "alife_seed_005",
+      "chronicle": "moonbog_pressure produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.538522,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 3682,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 14728.0
+        },
+        {
+          "amount": 863,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 5178.0
+        },
+        {
+          "amount": 806,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3224.0
+        },
+        {
+          "amount": 750,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3000.0
+        },
+        {
+          "amount": 486,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 2916.0
+        },
+        {
+          "amount": 396,
+          "event": "oracle_broadcasts",
+          "motif": "signal_integrity",
+          "salience": 2376.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 505,
+          "realm": "MOONBOG",
+          "realm_total": 651,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 460,
+          "realm": "RUMORMARKET",
+          "realm_total": 589,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 367,
+          "realm": "SCRAPFORGE",
+          "realm_total": 543,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 132,
+          "realm": "MUDWARREN",
+          "realm_total": 171,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.0030706243602865915,
+        "clan_balance": 0.9353665604390986,
+        "cult_density": 0.0,
+        "kind_diversity": 0.35786716244939,
+        "leak_pressure": 0.14733879222108495,
+        "love_frenzy": 0.016888433981576252,
+        "medium_volatility": 0.0838922106324892,
+        "moonbog_pull": 0.33316274309109517,
+        "myth_density": 0.3116916672604018,
+        "raid_pressure": 0.14677584442169908,
+        "scrap_economy": 0.010313075506445672,
+        "socio_complexity": 0.3713389280972711,
+        "total_goblins": 1954.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "moonbog_pressure",
+      "source_seed": 946071,
+      "thresholds": {
+        "anti_shortcut": 4,
+        "care_repair": 6,
+        "governance": 6,
+        "public_truth": 7,
+        "signal_integrity": 6,
+        "trust_compact": 6
+      }
+    },
+    {
+      "card_id": "alife_seed_006",
+      "chronicle": "rumor_flood produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.538297,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 2931,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 11724.0
+        },
+        {
+          "amount": 1109,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 6654.0
+        },
+        {
+          "amount": 823,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3292.0
+        },
+        {
+          "amount": 797,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3188.0
+        },
+        {
+          "amount": 472,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 2832.0
+        },
+        {
+          "amount": 10324,
+          "event": "surprise_spikes",
+          "motif": "background",
+          "salience": 2064.8
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 460,
+          "realm": "MOONBOG",
+          "realm_total": 629,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 414,
+          "realm": "RUMORMARKET",
+          "realm_total": 553,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 410,
+          "realm": "SCRAPFORGE",
+          "realm_total": 569,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 159,
+          "realm": "MUDWARREN",
+          "realm_total": 209,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.0035714285714285713,
+        "clan_balance": 0.951812221122659,
+        "cult_density": 0.0,
+        "kind_diversity": 0.3740915152134136,
+        "leak_pressure": 0.15752551020408162,
+        "love_frenzy": 0.00969387755102041,
+        "medium_volatility": 0.10114362394600329,
+        "moonbog_pull": 0.3209183673469388,
+        "myth_density": 0.32246880650994575,
+        "raid_pressure": 0.1606122448979592,
+        "scrap_economy": 0.009841827768014058,
+        "socio_complexity": 0.3834562086966175,
+        "total_goblins": 1960.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "rumor_flood",
+      "source_seed": 943027,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 6,
+        "governance": 5,
+        "public_truth": 7,
+        "signal_integrity": 4,
+        "trust_compact": 6
+      }
+    },
+    {
+      "card_id": "alife_seed_007",
+      "chronicle": "scrap_tithe fed the Rumormarket; myth spread before the mountain became institutionally stable.",
+      "complexity_level": "L3",
+      "complexity_rank": 0.535478,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 4069,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 16276.0
+        },
+        {
+          "amount": 925,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3700.0
+        },
+        {
+          "amount": 575,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 3450.0
+        },
+        {
+          "amount": 811,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3244.0
+        },
+        {
+          "amount": 527,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 3162.0
+        },
+        {
+          "amount": 391,
+          "event": "oracle_broadcasts",
+          "motif": "signal_integrity",
+          "salience": 2346.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 484,
+          "realm": "MOONBOG",
+          "realm_total": 644,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 470,
+          "realm": "RUMORMARKET",
+          "realm_total": 638,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 404,
+          "realm": "SCRAPFORGE",
+          "realm_total": 605,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 198,
+          "realm": "MUDWARREN",
+          "realm_total": 222,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.003793266951161688,
+        "clan_balance": 0.9515513021833542,
+        "cult_density": 0.0,
+        "kind_diversity": 0.3778450961041907,
+        "leak_pressure": 0.16050260787102894,
+        "love_frenzy": 0.01801801801801802,
+        "medium_volatility": 0.0800782536858804,
+        "moonbog_pull": 0.3053579895685159,
+        "myth_density": 0.3349248555600643,
+        "raid_pressure": 0.1577050734945472,
+        "scrap_economy": 0.0,
+        "socio_complexity": 0.38594997023669936,
+        "total_goblins": 2109.0
+      },
+      "regime": "rumormarket_bloom",
+      "source_policy": "scrap_tithe",
+      "source_seed": 942035,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 6,
+        "governance": 4,
+        "public_truth": 6,
+        "signal_integrity": 6,
+        "trust_compact": 7
+      }
+    },
+    {
+      "card_id": "alife_seed_008",
+      "chronicle": "brood_market produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.534765,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 4016,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 16064.0
+        },
+        {
+          "amount": 594,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 3564.0
+        },
+        {
+          "amount": 853,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3412.0
+        },
+        {
+          "amount": 531,
+          "event": "oracle_broadcasts",
+          "motif": "signal_integrity",
+          "salience": 3186.0
+        },
+        {
+          "amount": 493,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 2958.0
+        },
+        {
+          "amount": 726,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 2904.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 517,
+          "realm": "MOONBOG",
+          "realm_total": 662,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 455,
+          "realm": "RUMORMARKET",
+          "realm_total": 586,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 382,
+          "realm": "SCRAPFORGE",
+          "realm_total": 571,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 176,
+          "realm": "MUDWARREN",
+          "realm_total": 206,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.0004938271604938272,
+        "clan_balance": 0.9477082102334423,
+        "cult_density": 0.0,
+        "kind_diversity": 0.3427824980120538,
+        "leak_pressure": 0.1434567901234568,
+        "love_frenzy": 0.014074074074074074,
+        "medium_volatility": 0.03907267517582713,
+        "moonbog_pull": 0.3269135802469136,
+        "myth_density": 0.3026446214132221,
+        "raid_pressure": 0.149283950617284,
+        "scrap_economy": 0.012259194395796848,
+        "socio_complexity": 0.3665477998625861,
+        "total_goblins": 2025.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "brood_market",
+      "source_seed": 945062,
+      "thresholds": {
+        "anti_shortcut": 4,
+        "care_repair": 5,
+        "governance": 5,
+        "public_truth": 6,
+        "signal_integrity": 6,
+        "trust_compact": 6
+      }
+    },
+    {
+      "card_id": "alife_seed_009",
+      "chronicle": "scrap_tithe produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.534231,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 5042,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 20168.0
+        },
+        {
+          "amount": 883,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3532.0
+        },
+        {
+          "amount": 553,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 3318.0
+        },
+        {
+          "amount": 520,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 3120.0
+        },
+        {
+          "amount": 741,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 2964.0
+        },
+        {
+          "amount": 475,
+          "event": "oracle_broadcasts",
+          "motif": "signal_integrity",
+          "salience": 2850.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 534,
+          "realm": "MOONBOG",
+          "realm_total": 682,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 458,
+          "realm": "RUMORMARKET",
+          "realm_total": 576,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 394,
+          "realm": "SCRAPFORGE",
+          "realm_total": 589,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 175,
+          "realm": "MUDWARREN",
+          "realm_total": 236,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.002400384061449832,
+        "clan_balance": 0.9557363463912323,
+        "cult_density": 0.00048007681228996637,
+        "kind_diversity": 0.35395275102381746,
+        "leak_pressure": 0.14061449831973116,
+        "love_frenzy": 0.015362457993278926,
+        "medium_volatility": 0.03645037903780224,
+        "moonbog_pull": 0.3274123859817571,
+        "myth_density": 0.28312298301061506,
+        "raid_pressure": 0.15650504080652902,
+        "scrap_economy": 0.011884550084889643,
+        "socio_complexity": 0.3669950606442921,
+        "total_goblins": 2083.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "scrap_tithe",
+      "source_seed": 942018,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 6,
+        "governance": 5,
+        "public_truth": 6,
+        "signal_integrity": 6,
+        "trust_compact": 7
+      }
+    },
+    {
+      "card_id": "alife_seed_010",
+      "chronicle": "brood_market produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.533869,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 2882,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 11528.0
+        },
+        {
+          "amount": 671,
+          "event": "oracle_broadcasts",
+          "motif": "signal_integrity",
+          "salience": 4026.0
+        },
+        {
+          "amount": 622,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 3732.0
+        },
+        {
+          "amount": 830,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3320.0
+        },
+        {
+          "amount": 772,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3088.0
+        },
+        {
+          "amount": 509,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 3054.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 480,
+          "realm": "MOONBOG",
+          "realm_total": 670,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 425,
+          "realm": "RUMORMARKET",
+          "realm_total": 544,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 372,
+          "realm": "SCRAPFORGE",
+          "realm_total": 567,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 148,
+          "realm": "MUDWARREN",
+          "realm_total": 154,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.0036175710594315244,
+        "clan_balance": 0.9269913062573117,
+        "cult_density": 0.0010335917312661498,
+        "kind_diversity": 0.3595536201844053,
+        "leak_pressure": 0.16031007751937987,
+        "love_frenzy": 0.02428940568475452,
+        "medium_volatility": 0.05816034359341449,
+        "moonbog_pull": 0.3462532299741602,
+        "myth_density": 0.31952650478796163,
+        "raid_pressure": 0.1703359173126615,
+        "scrap_economy": 0.004938271604938271,
+        "socio_complexity": 0.37015959574274143,
+        "total_goblins": 1935.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "brood_market",
+      "source_seed": 945045,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 6,
+        "governance": 4,
+        "public_truth": 7,
+        "signal_integrity": 5,
+        "trust_compact": 7
+      }
+    },
+    {
+      "card_id": "alife_seed_011",
+      "chronicle": "mudwarren_baseline fed the Rumormarket; myth spread before the mountain became institutionally stable.",
+      "complexity_level": "L3",
+      "complexity_rank": 0.532202,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 3297,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 13188.0
+        },
+        {
+          "amount": 906,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3624.0
+        },
+        {
+          "amount": 602,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 3612.0
+        },
+        {
+          "amount": 518,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 3108.0
+        },
+        {
+          "amount": 769,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 3076.0
+        },
+        {
+          "amount": 10356,
+          "event": "surprise_spikes",
+          "motif": "background",
+          "salience": 2071.2
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 485,
+          "realm": "MOONBOG",
+          "realm_total": 640,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 447,
+          "realm": "RUMORMARKET",
+          "realm_total": 614,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 404,
+          "realm": "SCRAPFORGE",
+          "realm_total": 573,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 229,
+          "realm": "MUDWARREN",
+          "realm_total": 263,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.003827751196172249,
+        "clan_balance": 0.9650631968939829,
+        "cult_density": 0.0,
+        "kind_diversity": 0.3631549638989539,
+        "leak_pressure": 0.16394736842105262,
+        "love_frenzy": 0.01339712918660287,
+        "medium_volatility": 0.036844663920374665,
+        "moonbog_pull": 0.3062200956937799,
+        "myth_density": 0.34133665819865033,
+        "raid_pressure": 0.15779904306220097,
+        "scrap_economy": 0.012216404886561954,
+        "socio_complexity": 0.3856909708665046,
+        "total_goblins": 2090.0
+      },
+      "regime": "rumormarket_bloom",
+      "source_policy": "mudwarren_baseline",
+      "source_seed": 940000,
+      "thresholds": {
+        "anti_shortcut": 6,
+        "care_repair": 5,
+        "governance": 6,
+        "public_truth": 7,
+        "signal_integrity": 6,
+        "trust_compact": 7
+      }
+    },
+    {
+      "card_id": "alife_seed_012",
+      "chronicle": "mudwarren_baseline produced mudwarren_soup with MOONBOG as the loudest realm.",
+      "complexity_level": "L2",
+      "complexity_rank": 0.532194,
+      "dominant_realm": "MOONBOG",
+      "events": [
+        {
+          "amount": 3147,
+          "event": "model_projections",
+          "motif": "signal_integrity",
+          "salience": 12588.0
+        },
+        {
+          "amount": 852,
+          "event": "goblin_rages",
+          "motif": "anti_shortcut",
+          "salience": 3408.0
+        },
+        {
+          "amount": 545,
+          "event": "echo_blooms",
+          "motif": "public_truth",
+          "salience": 3270.0
+        },
+        {
+          "amount": 515,
+          "event": "oracle_broadcasts",
+          "motif": "signal_integrity",
+          "salience": 3090.0
+        },
+        {
+          "amount": 481,
+          "event": "goblin_loves",
+          "motif": "trust_compact",
+          "salience": 2886.0
+        },
+        {
+          "amount": 707,
+          "event": "norn_nurture",
+          "motif": "care_repair",
+          "salience": 2828.0
+        }
+      ],
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 500,
+          "realm": "MOONBOG",
+          "realm_total": 695,
+          "theme": "ambiguity, leakage, hallucinated consensus"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 445,
+          "realm": "RUMORMARKET",
+          "realm_total": 583,
+          "theme": "rumor, public truth, memetic feedback"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 420,
+          "realm": "SCRAPFORGE",
+          "realm_total": 583,
+          "theme": "manufacture, institutions, repair economy"
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 157,
+          "realm": "MUDWARREN",
+          "realm_total": 193,
+          "theme": "memory, survival, buried evidence"
+        }
+      ],
+      "metrics": {
+        "axiom_density": 0.0034079844206426485,
+        "clan_balance": 0.9404742066172103,
+        "cult_density": 0.0,
+        "kind_diversity": 0.35538895914374075,
+        "leak_pressure": 0.15537974683544306,
+        "love_frenzy": 0.024342745861733205,
+        "medium_volatility": 0.04575713294661177,
+        "moonbog_pull": 0.3383641674780915,
+        "myth_density": 0.31384892633041667,
+        "raid_pressure": 0.1802823758519961,
+        "scrap_economy": 0.014408233276157804,
+        "socio_complexity": 0.3715280996360103,
+        "total_goblins": 2054.0
+      },
+      "regime": "mudwarren_soup",
+      "source_policy": "mudwarren_baseline",
+      "source_seed": 940017,
+      "thresholds": {
+        "anti_shortcut": 5,
+        "care_repair": 4,
+        "governance": 5,
+        "public_truth": 6,
+        "signal_integrity": 6,
+        "trust_compact": 6
+      }
+    }
+  ],
+  "story_cards": [
+    {
+      "card_id": "alife_story_001",
+      "complexity_level": "L2",
+      "ending": "Little ecologies rose, fed, and vanished before their songs learned names.",
+      "factions": [
+        {
+          "caste": "leak_goblin",
+          "count": 90,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Moon-Bitten Leak Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 651
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 148,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Lantern-Eyed Warren Goblins of Mudwarren",
+          "realm": "MUDWARREN",
+          "realm_total": 154
+        },
+        {
+          "caste": "cache",
+          "count": 5,
+          "desire": "tax each rumor before it becomes a god",
+          "name": "The Cache Caches of Mudwarren",
+          "realm": "MUDWARREN",
+          "realm_total": 263
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              455
+            ],
+            [
+              "rumor",
+              112
+            ],
+            [
+              "curse",
+              9
+            ]
+          ],
+          "event": {
+            "amount": 830,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 115.2389
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 1,
+          "source_policy": "brood_market",
+          "source_seed": 945045,
+          "text": "In the whisper-taxed Rumormarket, 455 warren goblin, 112 rumor, 9 curse watched 830 counts of rage made love into a weapon. The old meters read clan balance 0.935; leak pressure 0.147; myth density 0.312; raid pressure 0.147."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              148
+            ],
+            [
+              "cache",
+              4
+            ],
+            [
+              "axiom_glyph",
+              1
+            ]
+          ],
+          "event": {
+            "amount": 602,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 171.7498
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 2,
+          "source_policy": "mudwarren_baseline",
+          "source_seed": 940000,
+          "text": "In the worm-lit Mudwarren, 148 warren goblin, 4 cache, 1 axiom glyph watched 602 counts of rumor bred mouths in the walls. The source regime was rumormarket bloom."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              229
+            ],
+            [
+              "model",
+              19
+            ],
+            [
+              "cache",
+              5
+            ]
+          ],
+          "event": {
+            "amount": 1531,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 97.82
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 3,
+          "source_policy": "scrap_tithe",
+          "source_seed": 942018,
+          "text": "In the root-wet Mudwarren, 229 warren goblin, 19 model, 5 cache watched 1531 counts of conversion turned neighbors green. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              394
+            ],
+            [
+              "leak_goblin",
+              116
+            ],
+            [
+              "model",
+              30
+            ]
+          ],
+          "event": {
+            "amount": 486,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 209.4314
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 4,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946071,
+          "text": "In the spark-bent Scrapforge, 394 warren goblin, 116 leak goblin, 30 model watched 486 counts of love bound clans by bad poetry."
+        }
+      ],
+      "source_braid": [
+        "moonbog_pressure:946071",
+        "brood_market:945045",
+        "mudwarren_baseline:940000",
+        "scrap_tithe:942018",
+        "brood_market:945062"
+      ],
+      "story_id": "glm_story_001",
+      "title": "How Rumormarket Learned Love"
+    },
+    {
+      "card_id": "alife_story_002",
+      "complexity_level": "L2",
+      "ending": "The mountain stirred without choosing a crown.",
+      "factions": [
+        {
+          "caste": "leak_goblin",
+          "count": 104,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Green-Leaking Leak Goblins of Scrapforge",
+          "realm": "SCRAPFORGE",
+          "realm_total": 541
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 115,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Rage-Kissed Leak Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 668
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 5,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Moon-Bitten Leak Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 560
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              176
+            ],
+            [
+              "model",
+              20
+            ],
+            [
+              "cache",
+              4
+            ]
+          ],
+          "event": {
+            "amount": 870,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 117.983
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 1,
+          "source_policy": "curse_quarry",
+          "source_seed": 944036,
+          "text": "In the clay-bellied Mudwarren, 176 warren goblin, 20 model, 4 cache watched 870 counts of rage made love into a weapon. The old meters read clan balance 0.941; leak pressure 0.159; myth density 0.320; raid pressure 0.166."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              494
+            ],
+            [
+              "leak_goblin",
+              115
+            ],
+            [
+              "curse",
+              19
+            ]
+          ],
+          "event": {
+            "amount": 1567,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 98.9634
+          },
+          "realm": "MOONBOG",
+          "scene_index": 2,
+          "source_policy": "leak_festival",
+          "source_seed": 941009,
+          "text": "In the silver-sick Moonbog, 494 warren goblin, 115 leak goblin, 19 curse watched 1567 counts of conversion turned neighbors green. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              434
+            ],
+            [
+              "rumor",
+              109
+            ],
+            [
+              "curse",
+              8
+            ]
+          ],
+          "event": {
+            "amount": 861,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 205.3996
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 3,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946054,
+          "text": "In the bell-tongued Rumormarket, 434 warren goblin, 109 rumor, 8 curse watched 861 counts of rumor bred mouths in the walls. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              399
+            ],
+            [
+              "leak_goblin",
+              106
+            ],
+            [
+              "curse",
+              14
+            ]
+          ],
+          "event": {
+            "amount": 490,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 210.2915
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 4,
+          "source_policy": "rumor_flood",
+          "source_seed": 943044,
+          "text": "In the spark-bent Scrapforge, 399 warren goblin, 106 leak goblin, 14 curse watched 490 counts of love bound clans by bad poetry."
+        }
+      ],
+      "source_braid": [
+        "rumor_flood:943044",
+        "curse_quarry:944036",
+        "leak_festival:941009",
+        "moonbog_pressure:946054",
+        "brood_market:945062"
+      ],
+      "story_id": "glm_story_002",
+      "title": "How Mudwarren Learned Love"
+    },
+    {
+      "card_id": "alife_story_003",
+      "complexity_level": "L2",
+      "ending": "The mountain stirred without choosing a crown.",
+      "factions": [
+        {
+          "caste": "rumor",
+          "count": 111,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Breeding Rumors of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 553
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 119,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Green-Leaking Leak Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 693
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 111,
+          "desire": "tax each rumor before it becomes a god",
+          "name": "The Green-Leaking Leak Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 640
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              455
+            ],
+            [
+              "rumor",
+              112
+            ],
+            [
+              "curse",
+              9
+            ]
+          ],
+          "event": {
+            "amount": 1546,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 98.298
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 1,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946054,
+          "text": "In the echo-fat Rumormarket, 455 warren goblin, 112 rumor, 9 curse watched 1546 counts of conversion turned neighbors green. The old meters read clan balance 0.952; leak pressure 0.158; myth density 0.322; raid pressure 0.161."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              509
+            ],
+            [
+              "leak_goblin",
+              119
+            ],
+            [
+              "curse",
+              18
+            ]
+          ],
+          "event": {
+            "amount": 518,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 216.2163
+          },
+          "realm": "MOONBOG",
+          "scene_index": 2,
+          "source_policy": "mudwarren_baseline",
+          "source_seed": 940000,
+          "text": "In the moon-drowned Moonbog, 509 warren goblin, 119 leak goblin, 18 curse watched 518 counts of love bound clans by bad poetry. The source regime was rumormarket bloom."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              485
+            ],
+            [
+              "leak_goblin",
+              111
+            ],
+            [
+              "curse",
+              15
+            ]
+          ],
+          "event": {
+            "amount": 553,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 164.6117
+          },
+          "realm": "MOONBOG",
+          "scene_index": 3,
+          "source_policy": "scrap_tithe",
+          "source_seed": 942018,
+          "text": "In the mist-hungry Moonbog, 485 warren goblin, 111 leak goblin, 15 curse watched 553 counts of rumor bred mouths in the walls. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              534
+            ],
+            [
+              "leak_goblin",
+              104
+            ],
+            [
+              "curse",
+              10
+            ]
+          ],
+          "event": {
+            "amount": 797,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 112.9248
+          },
+          "realm": "MOONBOG",
+          "scene_index": 4,
+          "source_policy": "rumor_flood",
+          "source_seed": 943027,
+          "text": "In the silver-sick Moonbog, 534 warren goblin, 104 leak goblin, 10 curse watched 797 counts of rage made love into a weapon."
+        }
+      ],
+      "source_braid": [
+        "rumor_flood:943027",
+        "moonbog_pressure:946054",
+        "mudwarren_baseline:940000",
+        "scrap_tithe:942018",
+        "brood_market:945062"
+      ],
+      "story_id": "glm_story_003",
+      "title": "The Rust-Crowned Love of Scrapforge"
+    },
+    {
+      "card_id": "alife_story_004",
+      "complexity_level": "L3",
+      "ending": "Every fact had children, and most of them lied for food.",
+      "factions": [
+        {
+          "caste": "curse",
+          "count": 14,
+          "desire": "tax each rumor before it becomes a god",
+          "name": "The Tooth-Marked Curses of Scrapforge",
+          "realm": "SCRAPFORGE",
+          "realm_total": 573
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 460,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Mud-Chewing Warren Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 598
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 100,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Green-Leaking Leak Goblins of Scrapforge",
+          "realm": "SCRAPFORGE",
+          "realm_total": 571
+        }
+      ],
+      "regime": "rumormarket_bloom",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              157
+            ],
+            [
+              "model",
+              20
+            ],
+            [
+              "curse",
+              6
+            ]
+          ],
+          "event": {
+            "amount": 823,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 114.7519
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 1,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946054,
+          "text": "In the worm-lit Mudwarren, 157 warren goblin, 20 model, 6 curse watched 823 counts of rage made love into a weapon. The old meters read clan balance 0.965; leak pressure 0.164; myth density 0.341; raid pressure 0.158."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              460
+            ],
+            [
+              "rumor",
+              122
+            ],
+            [
+              "curse",
+              9
+            ]
+          ],
+          "event": {
+            "amount": 594,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 170.6048
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 2,
+          "source_policy": "brood_market",
+          "source_seed": 945062,
+          "text": "In the echo-fat Rumormarket, 460 warren goblin, 122 rumor, 9 curse watched 594 counts of rumor bred mouths in the walls. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              382
+            ],
+            [
+              "leak_goblin",
+              100
+            ],
+            [
+              "model",
+              40
+            ]
+          ],
+          "event": {
+            "amount": 1650,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 101.5505
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 3,
+          "source_policy": "curse_quarry",
+          "source_seed": 944053,
+          "text": "In the tin-toothed Scrapforge, 382 warren goblin, 100 leak goblin, 40 model watched 1650 counts of conversion turned neighbors green. The mountain called this level L3."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              457
+            ],
+            [
+              "rumor",
+              100
+            ],
+            [
+              "curse",
+              15
+            ]
+          ],
+          "event": {
+            "amount": 518,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 216.2163
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 4,
+          "source_policy": "mudwarren_baseline",
+          "source_seed": 940000,
+          "text": "In the many-mouthed Rumormarket, 457 warren goblin, 100 rumor, 15 curse watched 518 counts of love bound clans by bad poetry."
+        }
+      ],
+      "source_braid": [
+        "mudwarren_baseline:940000",
+        "moonbog_pressure:946054",
+        "brood_market:945062",
+        "curse_quarry:944053",
+        "rumor_flood:943044"
+      ],
+      "story_id": "glm_story_004",
+      "title": "The Love Census of Rumormarket"
+    },
+    {
+      "card_id": "alife_story_005",
+      "complexity_level": "L2",
+      "ending": "Little ecologies rose, fed, and vanished before their songs learned names.",
+      "factions": [
+        {
+          "caste": "leak_goblin",
+          "count": 5,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Moon-Bitten Leak Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 586
+        },
+        {
+          "caste": "curse",
+          "count": 8,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Quarry-Born Curses of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 589
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 5,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Green-Leaking Leak Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 598
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              499
+            ],
+            [
+              "leak_goblin",
+              149
+            ],
+            [
+              "oracle_vision",
+              12
+            ]
+          ],
+          "event": {
+            "amount": 863,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 205.638
+          },
+          "realm": "MOONBOG",
+          "scene_index": 1,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946071,
+          "text": "In the silver-sick Moonbog, 499 warren goblin, 149 leak goblin, 12 oracle vision watched 863 counts of rumor bred mouths in the walls. The old meters read clan balance 0.959; leak pressure 0.145; myth density 0.299; raid pressure 0.154."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              460
+            ],
+            [
+              "rumor",
+              115
+            ],
+            [
+              "curse",
+              8
+            ]
+          ],
+          "event": {
+            "amount": 823,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 114.7519
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 2,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946054,
+          "text": "In the many-mouthed Rumormarket, 460 warren goblin, 115 rumor, 8 curse watched 823 counts of rage made love into a weapon. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              509
+            ],
+            [
+              "leak_goblin",
+              119
+            ],
+            [
+              "curse",
+              18
+            ]
+          ],
+          "event": {
+            "amount": 518,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 216.2163
+          },
+          "realm": "MOONBOG",
+          "scene_index": 3,
+          "source_policy": "mudwarren_baseline",
+          "source_seed": 940000,
+          "text": "In the curse-wet Moonbog, 509 warren goblin, 119 leak goblin, 18 curse watched 518 counts of love bound clans by bad poetry. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              229
+            ],
+            [
+              "model",
+              19
+            ],
+            [
+              "cache",
+              5
+            ]
+          ],
+          "event": {
+            "amount": 1608,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 100.2497
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 4,
+          "source_policy": "leak_festival",
+          "source_seed": 941026,
+          "text": "In the soft-walled Mudwarren, 229 warren goblin, 19 model, 5 cache watched 1608 counts of conversion turned neighbors green."
+        }
+      ],
+      "source_braid": [
+        "leak_festival:941026",
+        "moonbog_pressure:946071",
+        "moonbog_pressure:946054",
+        "mudwarren_baseline:940000",
+        "curse_quarry:944053"
+      ],
+      "story_id": "glm_story_005",
+      "title": "Mudwarren Soup: A Goblin Leak Mountain Chronicle"
+    },
+    {
+      "card_id": "alife_story_006",
+      "complexity_level": "L2",
+      "ending": "The mountain stirred without choosing a crown.",
+      "factions": [
+        {
+          "caste": "rumor",
+          "count": 112,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Split-Tongued Rumors of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 586
+        },
+        {
+          "caste": "trace",
+          "count": 8,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Trace Traces of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 679
+        },
+        {
+          "caste": "curse",
+          "count": 9,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Quarry-Born Curses of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 544
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              404
+            ],
+            [
+              "leak_goblin",
+              118
+            ],
+            [
+              "model",
+              32
+            ]
+          ],
+          "event": {
+            "amount": 507,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 213.9083
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 1,
+          "source_policy": "leak_festival",
+          "source_seed": 941009,
+          "text": "In the anvil-loud Scrapforge, 404 warren goblin, 118 leak goblin, 32 model watched 507 counts of love bound clans by bad poetry. The old meters read clan balance 0.948; leak pressure 0.143; myth density 0.303; raid pressure 0.149."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              146
+            ],
+            [
+              "model",
+              21
+            ],
+            [
+              "curse",
+              3
+            ]
+          ],
+          "event": {
+            "amount": 1574,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 99.1842
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 2,
+          "source_policy": "brood_market",
+          "source_seed": 945045,
+          "text": "In the root-wet Mudwarren, 146 warren goblin, 21 model, 3 curse watched 1574 counts of conversion turned neighbors green. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              372
+            ],
+            [
+              "leak_goblin",
+              112
+            ],
+            [
+              "model",
+              40
+            ]
+          ],
+          "event": {
+            "amount": 861,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 205.3996
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 3,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946054,
+          "text": "In the rust-crowned Scrapforge, 372 warren goblin, 112 leak goblin, 40 model watched 861 counts of rumor bred mouths in the walls. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              460
+            ],
+            [
+              "rumor",
+              122
+            ],
+            [
+              "curse",
+              9
+            ]
+          ],
+          "event": {
+            "amount": 853,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 116.8247
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 4,
+          "source_policy": "brood_market",
+          "source_seed": 945062,
+          "text": "In the echo-fat Rumormarket, 460 warren goblin, 122 rumor, 9 curse watched 853 counts of rage made love into a weapon."
+        }
+      ],
+      "source_braid": [
+        "brood_market:945062",
+        "leak_festival:941009",
+        "brood_market:945045",
+        "moonbog_pressure:946054",
+        "scrap_tithe:942035"
+      ],
+      "story_id": "glm_story_006",
+      "title": "The Mist-Hungry Love of Moonbog"
+    },
+    {
+      "card_id": "alife_story_007",
+      "complexity_level": "L3",
+      "ending": "Every fact had children, and most of them lied for food.",
+      "factions": [
+        {
+          "caste": "leak_goblin",
+          "count": 106,
+          "desire": "tax each rumor before it becomes a god",
+          "name": "The Green-Leaking Leak Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 644
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 100,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Green-Leaking Leak Goblins of Scrapforge",
+          "realm": "SCRAPFORGE",
+          "realm_total": 571
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 480,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Root-Fed Warren Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 670
+        }
+      ],
+      "regime": "rumormarket_bloom",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              509
+            ],
+            [
+              "leak_goblin",
+              119
+            ],
+            [
+              "curse",
+              18
+            ]
+          ],
+          "event": {
+            "amount": 493,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 210.9342
+          },
+          "realm": "MOONBOG",
+          "scene_index": 1,
+          "source_policy": "brood_market",
+          "source_seed": 945062,
+          "text": "In the moon-drowned Moonbog, 509 warren goblin, 119 leak goblin, 18 curse watched 493 counts of love bound clans by bad poetry. The old meters read clan balance 0.952; leak pressure 0.161; myth density 0.335; raid pressure 0.158."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              455
+            ],
+            [
+              "rumor",
+              112
+            ],
+            [
+              "curse",
+              9
+            ]
+          ],
+          "event": {
+            "amount": 830,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 115.2389
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 2,
+          "source_policy": "brood_market",
+          "source_seed": 945045,
+          "text": "In the whisper-taxed Rumormarket, 455 warren goblin, 112 rumor, 9 curse watched 830 counts of rage made love into a weapon. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              148
+            ],
+            [
+              "cache",
+              4
+            ],
+            [
+              "axiom_glyph",
+              1
+            ]
+          ],
+          "event": {
+            "amount": 1650,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 101.5505
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 3,
+          "source_policy": "curse_quarry",
+          "source_seed": 944053,
+          "text": "In the root-wet Mudwarren, 148 warren goblin, 4 cache, 1 axiom glyph watched 1650 counts of conversion turned neighbors green. The mountain called this level L3."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              457
+            ],
+            [
+              "rumor",
+              100
+            ],
+            [
+              "curse",
+              15
+            ]
+          ],
+          "event": {
+            "amount": 575,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 167.8541
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 4,
+          "source_policy": "scrap_tithe",
+          "source_seed": 942035,
+          "text": "In the bell-tongued Rumormarket, 457 warren goblin, 100 rumor, 15 curse watched 575 counts of rumor bred mouths in the walls."
+        }
+      ],
+      "source_braid": [
+        "scrap_tithe:942035",
+        "brood_market:945062",
+        "brood_market:945045",
+        "curse_quarry:944053",
+        "moonbog_pressure:946054"
+      ],
+      "story_id": "glm_story_007",
+      "title": "Rumormarket Bloom: A Goblin Leak Mountain Chronicle"
+    },
+    {
+      "card_id": "alife_story_008",
+      "complexity_level": "L3",
+      "ending": "Every fact had children, and most of them lied for food.",
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 484,
+          "desire": "tax each rumor before it becomes a god",
+          "name": "The Lantern-Eyed Warren Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 644
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 514,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Root-Fed Warren Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 675
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 414,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Lantern-Eyed Warren Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 553
+        }
+      ],
+      "regime": "rumormarket_bloom",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              182
+            ],
+            [
+              "model",
+              39
+            ],
+            [
+              "curse",
+              3
+            ]
+          ],
+          "event": {
+            "amount": 672,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 181.4607
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 1,
+          "source_policy": "leak_festival",
+          "source_seed": 941026,
+          "text": "In the root-wet Mudwarren, 182 warren goblin, 39 model, 3 curse watched 672 counts of rumor bred mouths in the walls. The old meters read clan balance 0.952; leak pressure 0.161; myth density 0.335; raid pressure 0.158."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              394
+            ],
+            [
+              "leak_goblin",
+              110
+            ],
+            [
+              "curse",
+              16
+            ]
+          ],
+          "event": {
+            "amount": 472,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 206.3928
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 2,
+          "source_policy": "rumor_flood",
+          "source_seed": 943027,
+          "text": "In the spark-bent Scrapforge, 394 warren goblin, 110 leak goblin, 16 curse watched 472 counts of love bound clans by bad poetry. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              414
+            ],
+            [
+              "rumor",
+              111
+            ],
+            [
+              "curse",
+              15
+            ]
+          ],
+          "event": {
+            "amount": 1482,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 96.2419
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 3,
+          "source_policy": "rumor_flood",
+          "source_seed": 943044,
+          "text": "In the bell-tongued Rumormarket, 414 warren goblin, 111 rumor, 15 curse watched 1482 counts of conversion turned neighbors green. The mountain called this level L3."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              157
+            ],
+            [
+              "model",
+              20
+            ],
+            [
+              "curse",
+              6
+            ]
+          ],
+          "event": {
+            "amount": 925,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 121.6553
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 4,
+          "source_policy": "scrap_tithe",
+          "source_seed": 942035,
+          "text": "In the worm-lit Mudwarren, 157 warren goblin, 20 model, 6 curse watched 925 counts of rage made love into a weapon."
+        }
+      ],
+      "source_braid": [
+        "scrap_tithe:942035",
+        "leak_festival:941026",
+        "rumor_flood:943027",
+        "rumor_flood:943044",
+        "curse_quarry:944053"
+      ],
+      "story_id": "glm_story_008",
+      "title": "The Love Census of Rumormarket"
+    },
+    {
+      "card_id": "alife_story_009",
+      "complexity_level": "L2",
+      "ending": "The mountain stirred without choosing a crown.",
+      "factions": [
+        {
+          "caste": "leak_goblin",
+          "count": 105,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Green-Leaking Leak Goblins of Scrapforge",
+          "realm": "SCRAPFORGE",
+          "realm_total": 583
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 8,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Rage-Kissed Leak Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 544
+        },
+        {
+          "caste": "meme_haze",
+          "count": 7,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Meme_Haze Meme Hazes of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 675
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              479
+            ],
+            [
+              "leak_goblin",
+              120
+            ],
+            [
+              "curse",
+              20
+            ]
+          ],
+          "event": {
+            "amount": 830,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 115.2389
+          },
+          "realm": "MOONBOG",
+          "scene_index": 1,
+          "source_policy": "brood_market",
+          "source_seed": 945045,
+          "text": "In the silver-sick Moonbog, 479 warren goblin, 120 leak goblin, 20 curse watched 830 counts of rage made love into a weapon. The old meters read clan balance 0.940; leak pressure 0.155; myth density 0.314; raid pressure 0.180."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              425
+            ],
+            [
+              "rumor",
+              97
+            ],
+            [
+              "curse",
+              9
+            ]
+          ],
+          "event": {
+            "amount": 672,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 181.4607
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 2,
+          "source_policy": "leak_festival",
+          "source_seed": 941026,
+          "text": "In the bell-tongued Rumormarket, 425 warren goblin, 97 rumor, 9 curse watched 672 counts of rumor bred mouths in the walls. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              514
+            ],
+            [
+              "leak_goblin",
+              112
+            ],
+            [
+              "curse",
+              18
+            ]
+          ],
+          "event": {
+            "amount": 1632,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 100.995
+          },
+          "realm": "MOONBOG",
+          "scene_index": 3,
+          "source_policy": "curse_quarry",
+          "source_seed": 944036,
+          "text": "In the silver-sick Moonbog, 514 warren goblin, 112 leak goblin, 18 curse watched 1632 counts of conversion turned neighbors green. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              443
+            ],
+            [
+              "rumor",
+              102
+            ],
+            [
+              "curse",
+              19
+            ]
+          ],
+          "event": {
+            "amount": 481,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 208.3513
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 4,
+          "source_policy": "mudwarren_baseline",
+          "source_seed": 940017,
+          "text": "In the many-mouthed Rumormarket, 443 warren goblin, 102 rumor, 19 curse watched 481 counts of love bound clans by bad poetry."
+        }
+      ],
+      "source_braid": [
+        "mudwarren_baseline:940017",
+        "brood_market:945045",
+        "leak_festival:941026",
+        "curse_quarry:944036",
+        "rumor_flood:943044"
+      ],
+      "story_id": "glm_story_009",
+      "title": "The Love Census of Rumormarket"
+    },
+    {
+      "card_id": "alife_story_010",
+      "complexity_level": "L2",
+      "ending": "Little ecologies rose, fed, and vanished before their songs learned names.",
+      "factions": [
+        {
+          "caste": "warren_goblin",
+          "count": 460,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Root-Fed Warren Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 598
+        },
+        {
+          "caste": "curse",
+          "count": 10,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Stone-Sour Curses of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 682
+        },
+        {
+          "caste": "curse",
+          "count": 19,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Quarry-Born Curses of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 668
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              457
+            ],
+            [
+              "rumor",
+              100
+            ],
+            [
+              "curse",
+              15
+            ]
+          ],
+          "event": {
+            "amount": 1531,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 97.82
+          },
+          "realm": "RUMORMARKET",
+          "scene_index": 1,
+          "source_policy": "scrap_tithe",
+          "source_seed": 942018,
+          "text": "In the whisper-taxed Rumormarket, 457 warren goblin, 100 rumor, 15 curse watched 1531 counts of conversion turned neighbors green. The old meters read clan balance 0.911; leak pressure 0.158; myth density 0.334; raid pressure 0.164."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              534
+            ],
+            [
+              "leak_goblin",
+              104
+            ],
+            [
+              "curse",
+              10
+            ]
+          ],
+          "event": {
+            "amount": 513,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 215.1703
+          },
+          "realm": "MOONBOG",
+          "scene_index": 2,
+          "source_policy": "curse_quarry",
+          "source_seed": 944036,
+          "text": "In the silver-sick Moonbog, 534 warren goblin, 104 leak goblin, 10 curse watched 513 counts of love bound clans by bad poetry. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              494
+            ],
+            [
+              "leak_goblin",
+              115
+            ],
+            [
+              "curse",
+              19
+            ]
+          ],
+          "event": {
+            "amount": 622,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 174.5795
+          },
+          "realm": "MOONBOG",
+          "scene_index": 3,
+          "source_policy": "brood_market",
+          "source_seed": 945045,
+          "text": "In the curse-wet Moonbog, 494 warren goblin, 115 leak goblin, 19 curse watched 622 counts of rumor bred mouths in the walls. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              372
+            ],
+            [
+              "leak_goblin",
+              112
+            ],
+            [
+              "model",
+              40
+            ]
+          ],
+          "event": {
+            "amount": 823,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 114.7519
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 4,
+          "source_policy": "moonbog_pressure",
+          "source_seed": 946054,
+          "text": "In the anvil-loud Scrapforge, 372 warren goblin, 112 leak goblin, 40 model watched 823 counts of rage made love into a weapon."
+        }
+      ],
+      "source_braid": [
+        "moonbog_pressure:946054",
+        "scrap_tithe:942018",
+        "curse_quarry:944036",
+        "brood_market:945045",
+        "curse_quarry:944053"
+      ],
+      "story_id": "glm_story_010",
+      "title": "Mudwarren Soup: A Goblin Leak Mountain Chronicle"
+    },
+    {
+      "card_id": "alife_story_011",
+      "complexity_level": "L2",
+      "ending": "The mountain stirred without choosing a crown.",
+      "factions": [
+        {
+          "caste": "curse",
+          "count": 12,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Tooth-Marked Curses of Scrapforge",
+          "realm": "SCRAPFORGE",
+          "realm_total": 544
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 118,
+          "desire": "tax each rumor before it becomes a god",
+          "name": "The Moon-Bitten Leak Goblins of Scrapforge",
+          "realm": "SCRAPFORGE",
+          "realm_total": 605
+        },
+        {
+          "caste": "leak_goblin",
+          "count": 5,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Hole-Born Leak Goblins of Rumormarket",
+          "realm": "RUMORMARKET",
+          "realm_total": 560
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              394
+            ],
+            [
+              "leak_goblin",
+              110
+            ],
+            [
+              "curse",
+              16
+            ]
+          ],
+          "event": {
+            "amount": 1494,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 96.6307
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 1,
+          "source_policy": "scrap_tithe",
+          "source_seed": 942035,
+          "text": "In the spark-bent Scrapforge, 394 warren goblin, 110 leak goblin, 16 curse watched 1494 counts of conversion turned neighbors green. The old meters read clan balance 0.952; leak pressure 0.147; myth density 0.306; raid pressure 0.165."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              484
+            ],
+            [
+              "leak_goblin",
+              106
+            ],
+            [
+              "curse",
+              18
+            ]
+          ],
+          "event": {
+            "amount": 507,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 213.9083
+          },
+          "realm": "MOONBOG",
+          "scene_index": 2,
+          "source_policy": "leak_festival",
+          "source_seed": 941009,
+          "text": "In the silver-sick Moonbog, 484 warren goblin, 106 leak goblin, 18 curse watched 507 counts of love bound clans by bad poetry. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              437
+            ],
+            [
+              "leak_goblin",
+              103
+            ],
+            [
+              "model",
+              10
+            ]
+          ],
+          "event": {
+            "amount": 800,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 113.1371
+          },
+          "realm": "SCRAPFORGE",
+          "scene_index": 3,
+          "source_policy": "rumor_flood",
+          "source_seed": 943044,
+          "text": "In the spark-bent Scrapforge, 437 warren goblin, 103 leak goblin, 10 model watched 800 counts of rage made love into a weapon. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              157
+            ],
+            [
+              "model",
+              20
+            ],
+            [
+              "curse",
+              6
+            ]
+          ],
+          "event": {
+            "amount": 583,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 169.0178
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 4,
+          "source_policy": "curse_quarry",
+          "source_seed": 944053,
+          "text": "In the root-wet Mudwarren, 157 warren goblin, 20 model, 6 curse watched 583 counts of rumor bred mouths in the walls."
+        }
+      ],
+      "source_braid": [
+        "curse_quarry:944053",
+        "scrap_tithe:942035",
+        "leak_festival:941009",
+        "rumor_flood:943044",
+        "leak_festival:941026"
+      ],
+      "story_id": "glm_story_011",
+      "title": "The Love Census of Rumormarket"
+    },
+    {
+      "card_id": "alife_story_012",
+      "complexity_level": "L2",
+      "ending": "The mountain stirred without choosing a crown.",
+      "factions": [
+        {
+          "caste": "model",
+          "count": 48,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Model Models of Mudwarren",
+          "realm": "MUDWARREN",
+          "realm_total": 236
+        },
+        {
+          "caste": "warren_goblin",
+          "count": 514,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Mud-Chewing Warren Goblins of Moonbog",
+          "realm": "MOONBOG",
+          "realm_total": 675
+        },
+        {
+          "caste": "cache",
+          "count": 4,
+          "desire": "survive long enough to become a named clan",
+          "name": "The Cache Caches of Mudwarren",
+          "realm": "MUDWARREN",
+          "realm_total": 154
+        }
+      ],
+      "regime": "mudwarren_soup",
+      "scenes": [
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              494
+            ],
+            [
+              "leak_goblin",
+              128
+            ],
+            [
+              "curse",
+              15
+            ]
+          ],
+          "event": {
+            "amount": 672,
+            "domain": "rumor",
+            "event": "echo_blooms",
+            "phrase": "bred mouths in the walls",
+            "salience": 181.4607
+          },
+          "realm": "MOONBOG",
+          "scene_index": 1,
+          "source_policy": "leak_festival",
+          "source_seed": 941026,
+          "text": "In the curse-wet Moonbog, 494 warren goblin, 128 leak goblin, 15 curse watched 672 counts of rumor bred mouths in the walls. The old meters read clan balance 0.956; leak pressure 0.141; myth density 0.283; raid pressure 0.157."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              222
+            ],
+            [
+              "model",
+              18
+            ],
+            [
+              "curse",
+              4
+            ]
+          ],
+          "event": {
+            "amount": 830,
+            "domain": "rage",
+            "event": "goblin_rages",
+            "phrase": "made love into a weapon",
+            "salience": 115.2389
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 2,
+          "source_policy": "brood_market",
+          "source_seed": 945045,
+          "text": "In the soft-walled Mudwarren, 222 warren goblin, 18 model, 4 curse watched 830 counts of rage made love into a weapon. The source regime was mudwarren soup."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              480
+            ],
+            [
+              "leak_goblin",
+              123
+            ],
+            [
+              "curse",
+              24
+            ]
+          ],
+          "event": {
+            "amount": 490,
+            "domain": "love",
+            "event": "goblin_loves",
+            "phrase": "bound clans by bad poetry",
+            "salience": 210.2915
+          },
+          "realm": "MOONBOG",
+          "scene_index": 3,
+          "source_policy": "rumor_flood",
+          "source_seed": 943044,
+          "text": "In the mist-hungry Moonbog, 480 warren goblin, 123 leak goblin, 24 curse watched 490 counts of love bound clans by bad poetry. The mountain called this level L2."
+        },
+        {
+          "castes": [
+            [
+              "warren_goblin",
+              157
+            ],
+            [
+              "model",
+              20
+            ],
+            [
+              "curse",
+              6
+            ]
+          ],
+          "event": {
+            "amount": 1531,
+            "domain": "conversion",
+            "event": "goblin_conversions",
+            "phrase": "turned neighbors green",
+            "salience": 97.82
+          },
+          "realm": "MUDWARREN",
+          "scene_index": 4,
+          "source_policy": "scrap_tithe",
+          "source_seed": 942018,
+          "text": "In the worm-lit Mudwarren, 157 warren goblin, 20 model, 6 curse watched 1531 counts of conversion turned neighbors green."
+        }
+      ],
+      "source_braid": [
+        "scrap_tithe:942018",
+        "leak_festival:941026",
+        "brood_market:945045",
+        "rumor_flood:943044",
+        "leak_festival:941009"
+      ],
+      "story_id": "glm_story_012",
+      "title": "How Rumormarket Learned Love"
+    }
+  ],
+  "story_count": 12
+}
