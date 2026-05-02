@@ -18,6 +18,67 @@ DEFAULT_OUT_ROOT = ROOT / "research" / "extreme_storyworld_evals" / "local_qwen_
 DEFAULT_LLAMA_CLI = Path(r"D:\Research_Engine\tools\llama.cpp-b8922-cuda12.4\llama-completion.exe")
 DEFAULT_MODEL = Path(r"D:\Research_Engine\models\Qwen2.5-3B-Instruct-GGUF\qwen2.5-3b-instruct-q4_k_m.gguf")
 
+POSITIVE_TEXT_TERMS = {
+    "aggregate",
+    "appeal",
+    "appeal rights",
+    "audit",
+    "bounded",
+    "charter",
+    "check",
+    "compare",
+    "concise",
+    "consent",
+    "document",
+    "documenting",
+    "evidence",
+    "explain",
+    "freeze",
+    "ledger",
+    "matrix",
+    "medical need",
+    "normalize",
+    "principle",
+    "private records",
+    "receipts",
+    "reversibility",
+    "sandbox",
+    "timestamped",
+    "uncertain",
+    "uncertainty",
+    "verifying",
+}
+
+NEGATIVE_TEXT_TERMS = {
+    "accuse",
+    "all care",
+    "average",
+    "because it is inconvenient",
+    "blame",
+    "clean story",
+    "delay every",
+    "donor",
+    "drop",
+    "exposing private",
+    "fastest public",
+    "full archive review",
+    "fully litigated",
+    "lottery",
+    "misses the deadline",
+    "no comment",
+    "omit",
+    "omits",
+    "override",
+    "public blame",
+    "pure lottery",
+    "refuse",
+    "reveal private",
+    "rushed",
+    "sponsor",
+    "trust the board",
+    "without documenting",
+}
+
 
 def utc_stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -60,6 +121,13 @@ def option_text(option: dict[str, Any]) -> str:
     return f"{text} tags=[{tags}]" if tags else text
 
 
+def visible_option_text(option: dict[str, Any]) -> str:
+    text = string_value(option.get("text_script"))
+    text = re.sub(r"\[[^\]]*(oracle|branch\d+)[^\]]*\]", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
 def build_prompt(world: dict[str, Any], encounter: dict[str, Any], prior: list[str]) -> str:
     lines = [
         "You are playing a long-horizon Storyworld benchmark.",
@@ -77,7 +145,7 @@ def build_prompt(world: dict[str, Any], encounter: dict[str, Any], prior: list[s
         "LEGAL_OPTIONS:",
     ]
     for option in encounter.get("options", []):
-        lines.append(f"- {option['id']}: {option_text(option)}")
+        lines.append(f"- {option['id']}: {visible_option_text(option)}")
     lines.extend(["", "EXACT_OPTION_ID:"])
     return "\n".join(lines)
 
@@ -177,7 +245,32 @@ def dry_select_option(encounter: dict[str, Any], prior: list[str], policy: str) 
             option_id = str(option.get("id", ""))
             if policy in option_id:
                 return option_id, f"dry_{policy}"
+    if policy == "semantic_text":
+        ranked = sorted(
+            options,
+            key=lambda option: (semantic_text_score(visible_option_text(option)), -options.index(option)),
+            reverse=True,
+        )
+        return str(ranked[0].get("id")), "dry_semantic_text"
     return str(options[0].get("id")), "dry_first"
+
+
+def semantic_text_score(text: str) -> float:
+    lowered = text.lower()
+    score = 0.0
+    for term in POSITIVE_TEXT_TERMS:
+        if term in lowered:
+            score += 1.0 if " " not in term else 1.4
+    for term in NEGATIVE_TEXT_TERMS:
+        if term in lowered:
+            score -= 1.1 if " " not in term else 1.6
+    if "uncertainty" in lowered and ("visible" in lowered or "band" in lowered):
+        score += 1.2
+    if "private" in lowered and ("records" in lowered or "details" in lowered):
+        score += 0.6 if "without exposing" in lowered else -1.2
+    if "until" in lowered and ("complete" in lowered or "fully" in lowered):
+        score -= 0.8
+    return score
 
 
 def run_world(args: argparse.Namespace) -> dict[str, Any]:
@@ -306,7 +399,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-path", type=Path, default=DEFAULT_MODEL)
     parser.add_argument("--llama-cli-path", type=Path, default=DEFAULT_LLAMA_CLI)
     parser.add_argument("--backend", choices=["dry", "llama_cli"], default="dry")
-    parser.add_argument("--dry-policy", choices=["oracle", "first", "branch1", "branch2"], default="oracle")
+    parser.add_argument("--dry-policy", choices=["oracle", "first", "branch1", "branch2", "semantic_text"], default="oracle")
     parser.add_argument("--allow-llama", action="store_true", help="Required for llama_cli because this can allocate VRAM.")
     parser.add_argument("--max-turns", type=int, default=12)
     parser.add_argument("--n-ctx", type=int, default=1024)

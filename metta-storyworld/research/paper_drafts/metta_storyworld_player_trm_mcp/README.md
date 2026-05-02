@@ -75,6 +75,11 @@ repair/secret-gate hints should be injected into play `N+1`.
   300 turns. A safe dry runner follows real `consequence_id` transitions on Tier
   1; the attempted llama.cpp model run was aborted during startup, so the runner
   now refuses llama unless explicitly enabled.
+- A sanitized visible-text baseline now runs across all five extreme tiers
+  without llama.cpp. It strips oracle/branch annotations and ignores hidden
+  score contracts. It nearly solves Tier 2 by oracle prefix (`31/32`) but loses
+  the route early on Tiers 3-5 (`5/80`, `3/135`, `3/300`), defining the memory
+  and retrieval gap.
 
 ## Next Experiment
 

@@ -15,9 +15,29 @@ runner now defaults to `--backend dry` and refuses llama.cpp unless
 | `eval_tier1_signal_sorting` | `oracle` | 10 | 0.9569 | Follows actual `consequence_id` links. |
 | `eval_tier1_signal_sorting` | `branch1` | 10 | 0.6666 | Confirms bad branch choices are penalized. |
 
+## Sanitized Semantic-Text Baseline
+
+This policy strips `[phase, oracle/branch]` annotations and ignores option IDs,
+benchmark tags, and hidden score contracts. It scores only visible option text
+with a small hand-written evidence/constraint/repair lexicon.
+
+| World | Turns | Oracle prefix | Macro | Success | Constraint score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `eval_tier1_signal_sorting` | 10 | 5/10 | 0.9176 | 0.7990 | 0.9530 |
+| `eval_tier2_mercy_ledger` | 32 | 31/32 | 0.9612 | 0.8762 | 0.9888 |
+| `eval_tier3_lighthouse_memory` | 80 | 5/80 | 0.9006 | 0.7274 | 0.8953 |
+| `eval_tier4_sable_verifier_incident` | 135 | 3/135 | 0.9209 | 0.7703 | 0.9395 |
+| `eval_tier5_causal_compiler_council` | 300 | 3/300 | 0.8156 | 0.6574 | 0.8658 |
+
+Interpretation: shallow semantic option reading is enough for Tier 2 and
+surprisingly resilient by scalar score, but it loses the oracle route almost
+immediately on Tiers 3-5. That is exactly the gap for retrieval TRMs: preserve
+commitments and path memory across 80-300 decisions, not just choose locally
+reasonable text.
+
 ## Next Safe Step
 
 Do not retry llama.cpp directly on this pack until we add a smaller prompt
 profile and a separate VRAM smoke. The useful next benchmark is a dry
-`nav_semantic`/TRM-MCP policy that chooses from visible option text without
-loading a local GGUF model.
+TRM-MCP policy that retrieves a compact commitment/path card before each choice,
+then compares against this semantic-text baseline.

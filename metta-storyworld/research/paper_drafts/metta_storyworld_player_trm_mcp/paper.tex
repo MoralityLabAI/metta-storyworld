@@ -463,6 +463,13 @@ also follows actual \texttt{consequence\_id} links on Tier 1: the oracle dry run
 scores 0.9569 over 10 turns, while a branch-1 decoy run scores 0.6666. An
 attempted local llama.cpp run was aborted during startup, so the runner now
 defaults to dry mode and requires an explicit flag before loading a GGUF model.
+As a first non-model baseline, we added a sanitized visible-text policy that
+strips oracle and branch annotations and ignores option IDs, tags, and hidden
+score contracts. It nearly follows the Tier 2 oracle route, reaching 31/32
+oracle-prefix turns with a 0.9612 macro score. But it loses long-horizon route
+memory quickly on the harder tiers: 5/80 on Tier 3, 3/135 on Tier 4, and 3/300
+on Tier 5. This is the clearest current target for retrieval TRMs: preserving
+commitment and path state over hundreds of locally plausible choices.
 
 \section{Claim Boundary}
 
