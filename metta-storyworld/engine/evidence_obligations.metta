@@ -23,8 +23,16 @@
                  ($joined (union-atom $a $b)))
                 (unique-atom $joined))))
 
-(= (MinimalProofNeeds $observer $epoch $claim $fuel)
-   (let* (($sets (collapse (ProofNeeds $observer $epoch $claim $fuel)))
-          ($needed (superpose $sets))
+(= (MinimalNeedSets $sets)
+   (let* (($needed (superpose $sets))
           ($smaller (collapse (StrictRootSubsets $needed $sets))))
          (if (== $smaller ()) $needed (empty))))
+
+(= (MinimalProofNeeds $observer $epoch $claim $fuel)
+   (let $sets (collapse (ProofNeeds $observer $epoch $claim $fuel))
+        (MinimalNeedSets $sets)))
+
+(= (ProofNeedFrontiers $observer $epoch $claim $fuel)
+   (let* (($sets (collapse (ProofNeeds $observer $epoch $claim $fuel)))
+          ($minimal (collapse (MinimalNeedSets $sets))))
+         (Frontiers $sets $minimal)))

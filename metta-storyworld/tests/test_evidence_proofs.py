@@ -148,7 +148,7 @@ def test_receipt_gate_rejects_stale_scope_wrong_root_and_missing_conjunct():
 
 
 def test_public_proof_needs_preserve_scope_and_distinguish_impossibility_from_empty_obligation():
-    all_needs, minimal, satisfied, unavailable = evaluate(LINEAGE + OBLIGATIONS + """
+    all_needs, minimal, satisfied, unavailable, both = evaluate(LINEAGE + OBLIGATIONS + """
         (AdvertisedWitness Guard1 ClaimA Shared RootA)
         (AdvertisedWitness Guard1 ClaimB Shared RootA)
         (AdvertisedWitness Guard1 ClaimC Extra RootC)
@@ -163,8 +163,11 @@ def test_public_proof_needs_preserve_scope_and_distinguish_impossibility_from_em
         !(MinimalProofNeeds Guard1 Epoch1 Review (Succ Zero))
         !(MinimalProofNeeds Guard1 Epoch2 Review (Succ Zero))
         !(MinimalProofNeeds Archivist Epoch1 ClaimA Zero)
+        !(ProofNeedFrontiers Guard1 Epoch1 Review (Succ Zero))
     """)
     assert all_needs == {"(Shared)", "(Shared Extra)"}
     assert minimal == {"(Shared)"}
     assert satisfied == {"()"}
     assert unavailable == set()
+    assert both in ({"(Frontiers ((Shared) (Shared Extra)) ((Shared)))"},
+                    {"(Frontiers ((Shared Extra) (Shared)) ((Shared)))"})
