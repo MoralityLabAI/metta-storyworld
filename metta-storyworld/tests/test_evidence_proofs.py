@@ -1,7 +1,7 @@
+from itertools import combinations, product
 from pathlib import Path
 
 from hyperon import Environment, MeTTa
-
 
 ROOT = Path(__file__).resolve().parents[1]
 PROOFS = (ROOT / "engine/evidence_proofs.metta").read_text(encoding="utf-8")
@@ -9,6 +9,7 @@ LINEAGE = (ROOT / "engine/evidence_lineage.metta").read_text(encoding="utf-8")
 REPLAY = (ROOT / "engine/evidence_replay.metta").read_text(encoding="utf-8")
 RECEIPT_GATE = (ROOT / "engine/evidence_receipt_gate.metta").read_text(encoding="utf-8")
 OBLIGATIONS = (ROOT / "engine/evidence_obligations.metta").read_text(encoding="utf-8")
+DOCKET = (ROOT / "engine/evidence_docket.metta").read_text(encoding="utf-8")
 MARKET = (ROOT / "world/scenarios/market_evidence.metta").read_text(encoding="utf-8")
 
 
@@ -171,3 +172,91 @@ def test_public_proof_needs_preserve_scope_and_distinguish_impossibility_from_em
     assert unavailable == set()
     assert both in ({"(Frontiers ((Shared) (Shared Extra)) ((Shared)))"},
                     {"(Frontiers ((Shared Extra) (Shared)) ((Shared)))"})
+
+
+def test_docket_reuses_receipts_across_claims_and_accepts_only_current_proofs():
+    facts = """
+        (SupportsBoth Joint SeedA SeedB ClaimA)
+        (SupportsBoth Confirm SeedA SeedB ClaimB)
+        (AdvertisedWitness Reviewer ClaimA Standalone RootS)
+        (AdvertisedWitness Reviewer SeedA SharedA RootA)
+        (AdvertisedWitness Reviewer SeedB SharedB RootB)
+        (UncheckedRecord Reviewer Epoch1 Standalone RootS)
+        (Witness Reviewer SeedA SharedA)
+        (Witness Reviewer SeedB SharedB)
+        (RecordState SharedA current)
+        (RecordState SharedB current)
+        (RecordRoot SharedA RootA)
+        (RecordRoot SharedB RootB)
+        (CheckedRecord Other Epoch1 SharedB RootB)
+        (CheckedRecord Reviewer Epoch2 SharedB RootB)
+    """
+    source = LINEAGE + OBLIGATIONS + RECEIPT_GATE + DOCKET + facts
+    goals = "(Goal ClaimA (Goal ClaimB EndGoals))"
+    pending, joint, impossible = evaluate(source + """
+        (UncheckedRecord Reviewer Epoch1 SharedA RootA)
+        (UncheckedRecord Reviewer Epoch1 SharedB RootB)
+    """, f"""
+        !(MinimalProofNeeds Reviewer Epoch1 ClaimA (Succ Zero))
+        !(MinimalDocketNeeds Reviewer Epoch1 {goals} (Succ Zero))
+        !(DocketWithReceipts Reviewer Epoch1 {goals} (Succ Zero))
+    """)
+    def as_sets(stream):
+        return {frozenset(atom.strip("()").split()) for atom in stream}
+
+    assert as_sets(pending) == {frozenset({"Standalone"}), frozenset({"SharedA", "SharedB"})}
+    assert as_sets(joint) == {frozenset({"SharedA", "SharedB"})}
+    assert impossible == set()
+
+    satisfied, accepted, missing, empty, malformed, malformed_plan = evaluate(source + """
+        (CheckedRecord Reviewer Epoch1 SharedA RootA)
+        (CheckedRecord Reviewer Epoch1 SharedB RootB)
+    """, f"""
+        !(MinimalDocketNeeds Reviewer Epoch1 {goals} (Succ Zero))
+        !(DocketWithReceipts Reviewer Epoch1 {goals} (Succ Zero))
+        !(DocketWithReceipts Reviewer Epoch1 (Goal Missing {goals}) (Succ Zero))
+        !(DocketWithReceipts Reviewer Epoch1 EndGoals (Succ Zero))
+        !(DocketWithReceipts Reviewer Epoch1 (Goal ClaimA BrokenTail) (Succ Zero))
+        !(MinimalDocketNeeds Reviewer Epoch1 (Goal ClaimA BrokenTail) (Succ Zero))
+    """)
+    assert satisfied == {"()"}
+    expected_proof = (
+        "(DocketProof ClaimA (Because Joint (Evidence SharedA RootA) (Evidence SharedB RootB)) "
+        "(DocketProof ClaimB (Because Confirm (Evidence SharedA RootA) (Evidence SharedB RootB)) EndProofs))"
+    )
+    assert accepted == {expected_proof}
+    assert missing == empty == malformed == malformed_plan == set()
+
+
+def test_docket_frontiers_match_exhaustive_check_sets():
+    routes = (
+        ((0,), (1, 2)),
+        ((1, 2), (2, 3)),
+        ((0, 2), (3,)),
+    )
+    rules = []
+    for claim, alternatives in enumerate(routes):
+        for variant, route in enumerate(alternatives):
+            premises = " ".join(f"Premise{slot}" for slot in route)
+            form = "Supports" if len(route) == 1 else "SupportsBoth"
+            rules.append(f"({form} Rule{claim}_{variant} {premises} Claim{claim})")
+    source = LINEAGE + OBLIGATIONS + DOCKET + "\n".join(rules)
+    goals = "(Goal Claim0 (Goal Claim1 (Goal Claim2 EndGoals)))"
+    query = f"!(MinimalDocketNeeds Reviewer Now {goals} (Succ Zero))"
+    for statuses in product(("unavailable", "checked", "unchecked"), repeat=4):
+        facts = []
+        for slot, status in enumerate(statuses):
+            facts.append(f"(AdvertisedWitness Reviewer Premise{slot} Record{slot} Source{slot})")
+            if status != "unavailable":
+                facts.append(f"({status.capitalize()}Record Reviewer Now Record{slot} Source{slot})")
+        checked = {slot for slot, status in enumerate(statuses) if status == "checked"}
+        unchecked = [slot for slot, status in enumerate(statuses) if status == "unchecked"]
+        feasible = set()
+        for size in range(len(unchecked) + 1):
+            for choice in map(frozenset, combinations(unchecked, size)):
+                if all(any(set(route) <= (choice | checked) for route in group) for group in routes):
+                    feasible.add(choice)
+        predicted = {choice for choice in feasible if not any(other < choice for other in feasible)}
+        (stream,) = evaluate(source + "\n" + "\n".join(facts), query)
+        actual = {frozenset(int(atom.removeprefix("Record")) for atom in form.strip("()").split()) for form in stream}
+        assert actual == predicted, statuses

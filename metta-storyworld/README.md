@@ -137,6 +137,22 @@ Receipt scope includes observer, epoch, record and source. A result of
 stream represents a missing bounded route. Keep these public planning
 queries separate from the host's `SupportWithReceipts` acceptance check.
 
+[`engine/evidence_docket.metta`](engine/evidence_docket.metta) plans for
+several required claims in the same observer and epoch. A docket is a
+nonempty list such as `(Goal Delivery (Goal Inspection EndGoals))`.
+`MinimalDocketNeeds observer epoch docket depth` returns the
+inclusion-minimal sets of unchecked records that could cover every
+claim. The rule joins sets by union, so a record needed by two claims
+costs one check. It drops strict supersets after each join. The host
+can apply check costs or a budget to the resulting sets.
+
+`DocketWithReceipts observer epoch docket depth` requires a current
+receipted proof for every claim and returns a list of those proof trees.
+The public planner only uses advertised evidence. The host applies the
+acceptance query against its current records and receipts. Fuel bounds
+each proof search. Multiple incomparable plans can still make the join
+grow with the docket size.
+
 ## Python Bridge
 
 The Python bridge stays narrow:
