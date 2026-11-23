@@ -153,6 +153,17 @@ acceptance query against its current records and receipts. Fuel bounds
 each proof search. Multiple incomparable plans can still make the join
 grow with the docket size.
 
+[`engine/evidence_docket_costs.metta`](engine/evidence_docket_costs.metta)
+adds deterministic pricing for those pending checks. The host declares
+`(DocketCheckCost observer epoch record amount)` with nonnegative amounts
+in a common unit. `DocketPlansWithinCost observer epoch docket depth budget`
+returns `(CostedDocketPlan amount records)` alternatives within the
+budget. `CheapestDocketPlans` keeps every tied cheapest alternative.
+Shared checks are charged once, and a satisfied docket costs zero.
+An unchecked record with no price or conflicting prices makes the
+plans using that record unavailable. Pricing proposes a plan for
+advertised evidence. Acceptance still requires current proof receipts.
+
 ## Python Bridge
 
 The Python bridge stays narrow:

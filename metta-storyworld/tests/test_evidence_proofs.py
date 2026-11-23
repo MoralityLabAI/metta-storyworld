@@ -10,6 +10,7 @@ REPLAY = (ROOT / "engine/evidence_replay.metta").read_text(encoding="utf-8")
 RECEIPT_GATE = (ROOT / "engine/evidence_receipt_gate.metta").read_text(encoding="utf-8")
 OBLIGATIONS = (ROOT / "engine/evidence_obligations.metta").read_text(encoding="utf-8")
 DOCKET = (ROOT / "engine/evidence_docket.metta").read_text(encoding="utf-8")
+DOCKET_COSTS = (ROOT / "engine/evidence_docket_costs.metta").read_text(encoding="utf-8")
 MARKET = (ROOT / "world/scenarios/market_evidence.metta").read_text(encoding="utf-8")
 
 
@@ -260,3 +261,68 @@ def test_docket_frontiers_match_exhaustive_check_sets():
         (stream,) = evaluate(source + "\n" + "\n".join(facts), query)
         actual = {frozenset(int(atom.removeprefix("Record")) for atom in form.strip("()").split()) for form in stream}
         assert actual == predicted, statuses
+
+
+def test_docket_budget_charges_each_shared_check_once_and_preserves_cost_ties():
+    goals = "(Goal Review (Goal Release EndGoals))"
+    source = LINEAGE + OBLIGATIONS + DOCKET + DOCKET_COSTS + """
+        (AdvertisedWitness Reviewer Review StandaloneA RootA)
+        (AdvertisedWitness Reviewer Release StandaloneB RootB)
+        (AdvertisedWitness Reviewer SharedLeft Left RootL)
+        (AdvertisedWitness Reviewer SharedRight Right RootR)
+        (SupportsBoth SharedReview SharedLeft SharedRight Review)
+        (SupportsBoth SharedRelease SharedLeft SharedRight Release)
+        (UncheckedRecord Reviewer Now StandaloneA RootA)
+        (UncheckedRecord Reviewer Now StandaloneB RootB)
+        (UncheckedRecord Reviewer Now Left RootL)
+        (UncheckedRecord Reviewer Now Right RootR)
+        (DocketCheckCost Reviewer Now StandaloneA 1)
+        (DocketCheckCost Reviewer Now StandaloneB 2)
+        (DocketCheckCost Reviewer Now Left 1)
+        (DocketCheckCost Reviewer Now Right 2)
+        (DocketCheckCost Reviewer Previous Right 9)
+        (DocketCheckCost Visitor Now Right 8)
+        (DocketCheckCost Reviewer Now Right 2)
+    """
+    below, tied, cheapest, conflict, priced = evaluate(source + """
+        (DocketCheckCost Reviewer Other Left 1)
+        (DocketCheckCost Reviewer Other Left 2)
+        (DocketCheckCost Reviewer Invalid Left -1)
+    """, f"""
+        !(DocketPlansWithinCost Reviewer Now {goals} (Succ Zero) 2)
+        !(DocketPlansWithinCost Reviewer Now {goals} (Succ Zero) 3)
+        !(CheapestDocketPlans Reviewer Now {goals} (Succ Zero) 20)
+        !(KnownDocketCheckCost Reviewer Other Left)
+        !(KnownDocketCheckCost Reviewer Invalid Left)
+    """)
+    assert below == conflict == priced == set()
+    assert tied == cheapest == {"(CostedDocketPlan 3 (StandaloneA StandaloneB))", "(CostedDocketPlan 3 (Left Right))"}
+    resolved, = evaluate(source + "(DocketCheckCost Reviewer Now Left 2)", f"""
+        !(CheapestDocketPlans Reviewer Now {goals} (Succ Zero) 3)
+    """)
+    assert resolved == {"(CostedDocketPlan 3 (StandaloneA StandaloneB))"}
+    affordable, cheapest = evaluate(source.replace("StandaloneA 1)", "StandaloneA 3)"), f"""
+        !(DocketPlansWithinCost Reviewer Now {goals} (Succ Zero) 5)
+        !(CheapestDocketPlans Reviewer Now {goals} (Succ Zero) 5)
+    """)
+    assert affordable == {"(CostedDocketPlan 5 (StandaloneA StandaloneB))", "(CostedDocketPlan 3 (Left Right))"}
+    assert cheapest == {"(CostedDocketPlan 3 (Left Right))"}
+
+
+def test_docket_budget_respects_receipts_and_filters_unpriced_plans():
+    goals = "(Goal Review EndGoals)"
+    source = LINEAGE + OBLIGATIONS + DOCKET + DOCKET_COSTS + """
+        (AdvertisedWitness Reviewer Review Record Root)
+        (CheckedRecord Reviewer Now Record Root)
+        (UncheckedRecord Reviewer Next Record Root)
+        (DocketCheckCost Reviewer Previous Record 1)
+        (DocketCheckCost Visitor Next Record 1)
+    """
+    zero, unknown, negative, empty = evaluate(source, f"""
+        !(CheapestDocketPlans Reviewer Now {goals} Zero 0)
+        !(CheapestDocketPlans Reviewer Next {goals} Zero 10)
+        !(DocketPlansWithinCost Reviewer Now {goals} Zero -1)
+        !(CheapestDocketPlans Reviewer Now EndGoals Zero 10)
+    """)
+    assert zero == {"(CostedDocketPlan 0 ())"}
+    assert unknown == negative == empty == set()
