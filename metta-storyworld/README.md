@@ -164,6 +164,21 @@ An unchecked record with no price or conflicting prices makes the
 plans using that record unavailable. Pricing proposes a plan for
 advertised evidence. Acceptance still requires current proof receipts.
 
+### Verified courier routes
+
+[`engine/courier.metta`](engine/courier.metta) defines an immutable action relation
+for moving through a directed network, getting a permit, collecting a dispatch,
+and delivering it. Permit-only arcs require a permit in the current state.
+The terminal state ends navigation. `CourierSuccessors` exposes legal actions
+and next states. `ReplayCourierPlan` takes an initial state and a bounded list
+of public action atoms, returning the final state when the whole plan is valid.
+
+[`bridge/courier_planner.py`](bridge/courier_planner.py) compares native successors
+and replay against a separate Python transition implementation. It reverse-searches
+the reachable state graph from all delivered states to give every shortest next
+action, including ties. It uses a fresh set of world facts when a route changes,
+so a saved route must be replayed against the current arcs and permit rules.
+
 ## Python Bridge
 
 The Python bridge stays narrow:
