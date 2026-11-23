@@ -5,6 +5,7 @@ from hyperon import Environment, MeTTa
 
 ROOT = Path(__file__).resolve().parents[1]
 PROOFS = (ROOT / "engine/evidence_proofs.metta").read_text(encoding="utf-8")
+LINEAGE = (ROOT / "engine/evidence_lineage.metta").read_text(encoding="utf-8")
 MARKET = (ROOT / "world/scenarios/market_evidence.metta").read_text(encoding="utf-8")
 
 
@@ -45,3 +46,54 @@ def test_cycle_cannot_prove_claim_and_missing_conjunct_leaves_no_proof():
         !(Support Reviewer FinalClaim (Succ (Succ (Succ Zero))))
     """)
     assert cycle == incomplete == set()
+
+
+def test_root_sets_remove_dominated_support_and_respect_observer():
+    roots, disjoint, hidden, absent = evaluate(LINEAGE + """
+        (Witness Guard1 Review Direct)
+        (Witness Guard1 Review Copy)
+        (Witness Guard1 Inspection Direct)
+        (Witness Guard1 Gate Auxiliary)
+        (Witness Guard1 Review Alternate)
+        (Witness Archivist Review Hidden)
+        (RecordState Direct current)
+        (RecordState Copy current)
+        (RecordState Auxiliary current)
+        (RecordState Alternate current)
+        (RecordState Hidden current)
+        (RecordRoot Direct SourceA)
+        (RecordRoot Copy SourceA)
+        (RecordRoot Auxiliary SourceB)
+        (RecordRoot Alternate SourceC)
+        (RecordRoot Hidden Archive)
+        (SupportsBoth WithExtra Inspection Gate Review)
+    """, """
+        !(MinimalEvidenceRoots Guard1 Review (Succ Zero))
+        !(DisjointEvidenceRoots Guard1 Review (Succ Zero))
+        !(MinimalEvidenceRoots Archivist Review (Succ Zero))
+        !(DisjointEvidenceRoots Visitor Review (Succ Zero))
+    """)
+    assert roots == {"(SourceA)", "(SourceC)"}
+    assert disjoint == {"(DisjointProofs (SourceA) (SourceC))", "(DisjointProofs (SourceC) (SourceA))"}
+    assert hidden == {"(Archive)"}
+    assert not absent
+
+
+def test_two_minimal_sets_with_a_shared_root_do_not_corroborate():
+    roots, disjoint = evaluate(LINEAGE + """
+        (Witness Guard1 Gate Common)
+        (Witness Guard1 Mark First)
+        (Witness Guard1 Mark Second)
+        (RecordState Common current)
+        (RecordState First current)
+        (RecordState Second current)
+        (RecordRoot Common Watch)
+        (RecordRoot First Journal)
+        (RecordRoot Second Ledger)
+        (SupportsBoth ReviewRoute Gate Mark Review)
+    """, """
+        !(MinimalEvidenceRoots Guard1 Review (Succ Zero))
+        !(DisjointEvidenceRoots Guard1 Review (Succ Zero))
+    """)
+    assert roots == {"(Watch Journal)", "(Watch Ledger)"}
+    assert not disjoint

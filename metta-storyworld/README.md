@@ -97,6 +97,23 @@ Run `python -m pytest tests/test_evidence_proofs.py` with Hyperon 0.2.10
 to check exact witness identities, alternative routes, observer scoping,
 supersession, incomplete conjunctions, and the depth bound.
 
+[`engine/evidence_lineage.metta`](engine/evidence_lineage.metta) adds
+`MinimalEvidenceRoots` and `DisjointEvidenceRoots`. Load it after the
+proof rules. Each proof yields the union of the source roots at its
+leaves. The first query keeps the source sets that have no strict
+subset among the proofs. The second returns pairs whose source sets
+are disjoint. Normalize result order and duplicates when storing either
+relation. Two copies from one root cannot add a disjoint proof. Two
+different routes through a shared source cannot corroborate each other
+under this definition.
+
+Run both queries at each host-owned evidence snapshot. A superseded
+record or a revoked observation removes its proof paths in the next
+snapshot. If alternative paths survive, their source sets remain
+available. The queries establish provenance disjointness within the
+bounded snapshot. Statistical independence requires evidence about the
+source production process.
+
 ## Python Bridge
 
 The Python bridge stays narrow:
