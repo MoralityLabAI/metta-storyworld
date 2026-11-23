@@ -8,6 +8,7 @@ PROOFS = (ROOT / "engine/evidence_proofs.metta").read_text(encoding="utf-8")
 LINEAGE = (ROOT / "engine/evidence_lineage.metta").read_text(encoding="utf-8")
 REPLAY = (ROOT / "engine/evidence_replay.metta").read_text(encoding="utf-8")
 RECEIPT_GATE = (ROOT / "engine/evidence_receipt_gate.metta").read_text(encoding="utf-8")
+OBLIGATIONS = (ROOT / "engine/evidence_obligations.metta").read_text(encoding="utf-8")
 MARKET = (ROOT / "world/scenarios/market_evidence.metta").read_text(encoding="utf-8")
 
 
@@ -144,3 +145,26 @@ def test_receipt_gate_rejects_stale_scope_wrong_root_and_missing_conjunct():
     assert accepted == {"(Because EvidenceForReview (Because MarkImpliesInspection (Evidence LedgerCopy MarketLedger)) "
                         "(Evidence WatchLog WatchDiary))"}
     assert stale == other == set()
+
+
+def test_public_proof_needs_preserve_scope_and_distinguish_impossibility_from_empty_obligation():
+    all_needs, minimal, satisfied, unavailable = evaluate(LINEAGE + OBLIGATIONS + """
+        (AdvertisedWitness Guard1 ClaimA Shared RootA)
+        (AdvertisedWitness Guard1 ClaimB Shared RootA)
+        (AdvertisedWitness Guard1 ClaimC Extra RootC)
+        (AdvertisedWitness Archivist ClaimA Shared RootA)
+        (UncheckedRecord Guard1 Epoch1 Shared RootA)
+        (UncheckedRecord Guard1 Epoch1 Extra RootC)
+        (CheckedRecord Guard1 Epoch2 Shared RootA)
+        (SupportsBoth Short ClaimA ClaimB Review)
+        (SupportsBoth Long ClaimA ClaimC Review)
+    """, """
+        !(ProofNeeds Guard1 Epoch1 Review (Succ Zero))
+        !(MinimalProofNeeds Guard1 Epoch1 Review (Succ Zero))
+        !(MinimalProofNeeds Guard1 Epoch2 Review (Succ Zero))
+        !(MinimalProofNeeds Archivist Epoch1 ClaimA Zero)
+    """)
+    assert all_needs == {"(Shared)", "(Shared Extra)"}
+    assert minimal == {"(Shared)"}
+    assert satisfied == {"()"}
+    assert unavailable == set()

@@ -128,6 +128,15 @@ hold in the current snapshot and every leaf must have a host-issued
 root. The query lets a controller suggest which evidence to check
 while the host controls which receipts can be issued.
 
+[`engine/evidence_obligations.metta`](engine/evidence_obligations.metta)
+derives which advertised records still need checking. Load it after the
+lineage rules. `ProofNeeds` returns sets of unchecked record IDs for
+bounded proof routes. `MinimalProofNeeds` removes strict supersets.
+Receipt scope includes observer, epoch, record and source. A result of
+`()` represents a route with every obligation satisfied. An empty result
+stream represents a missing bounded route. Keep these public planning
+queries separate from the host's `SupportWithReceipts` acceptance check.
+
 ## Python Bridge
 
 The Python bridge stays narrow:
