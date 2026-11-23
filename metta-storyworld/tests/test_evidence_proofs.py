@@ -6,6 +6,7 @@ from hyperon import Environment, MeTTa
 ROOT = Path(__file__).resolve().parents[1]
 PROOFS = (ROOT / "engine/evidence_proofs.metta").read_text(encoding="utf-8")
 LINEAGE = (ROOT / "engine/evidence_lineage.metta").read_text(encoding="utf-8")
+REPLAY = (ROOT / "engine/evidence_replay.metta").read_text(encoding="utf-8")
 MARKET = (ROOT / "world/scenarios/market_evidence.metta").read_text(encoding="utf-8")
 
 
@@ -97,3 +98,31 @@ def test_two_minimal_sets_with_a_shared_root_do_not_corroborate():
     """)
     assert roots == {"(Watch Journal)", "(Watch Ledger)"}
     assert not disjoint
+
+
+def test_cached_proof_replays_only_with_matching_current_public_facts():
+    valid, missing, stale, wrong_root, shallow = evaluate(REPLAY + MARKET, """
+        !(RecheckEvidenceProof Guard1 InspectStall (Succ Zero)
+           (Because MarkImpliesInspection (Evidence LedgerCopy MarketLedger)))
+        !(RecheckEvidenceProof Archivist InspectStall (Succ Zero)
+           (Because MarkImpliesInspection (Evidence LedgerCopy MarketLedger)))
+        !(RecheckEvidenceProof Guard1 GateLogged Zero (Evidence OldGatePage WatchDiary))
+        !(RecheckEvidenceProof Guard1 GateLogged Zero (Evidence WatchLog SealedArchive))
+        !(RecheckEvidenceProof Guard1 InspectStall Zero
+           (Because MarkImpliesInspection (Evidence LedgerCopy MarketLedger)))
+    """)
+    assert valid == {"(Because MarkImpliesInspection (Evidence LedgerCopy MarketLedger))"}
+    assert missing == stale == wrong_root == shallow == set()
+
+
+def test_binary_replay_checks_both_current_premises_in_order():
+    left = "(Because MarkImpliesInspection (Evidence LedgerCopy MarketLedger))"
+    right = "(Evidence WatchLog WatchDiary)"
+    proof = f"(Because EvidenceForReview {left} {right})"
+    valid, swapped, renamed = evaluate(REPLAY + MARKET, f"""
+        !(RecheckEvidenceProof Guard1 ReviewDelivery (Succ (Succ Zero)) {proof})
+        !(RecheckEvidenceProof Guard1 ReviewDelivery (Succ (Succ Zero)) (Because EvidenceForReview {right} {left}))
+        !(RecheckEvidenceProof Guard1 ReviewDelivery (Succ (Succ Zero)) (Because MissingRule {left} {right}))
+    """)
+    assert valid == {proof}
+    assert swapped == renamed == set()

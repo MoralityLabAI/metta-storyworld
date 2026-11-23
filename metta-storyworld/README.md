@@ -114,6 +114,13 @@ available. The queries establish provenance disjointness within the
 bounded snapshot. Statistical independence requires evidence about the
 source production process.
 
+[`engine/evidence_replay.metta`](engine/evidence_replay.metta) lets a
+caller check a known tree with `RecheckEvidenceProof observer claim depth
+proof`. Replay verifies each leaf against current observer, claim,
+record ID, and root bindings. It rechecks rule IDs, ordered premises,
+and depth at each internal node. A surviving tree is returned unchanged.
+Use `Support` to look for new alternatives after a revision.
+
 ## Python Bridge
 
 The Python bridge stays narrow:
