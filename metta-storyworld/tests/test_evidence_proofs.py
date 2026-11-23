@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROOFS = (ROOT / "engine/evidence_proofs.metta").read_text(encoding="utf-8")
 LINEAGE = (ROOT / "engine/evidence_lineage.metta").read_text(encoding="utf-8")
 REPLAY = (ROOT / "engine/evidence_replay.metta").read_text(encoding="utf-8")
+RECEIPT_GATE = (ROOT / "engine/evidence_receipt_gate.metta").read_text(encoding="utf-8")
 MARKET = (ROOT / "world/scenarios/market_evidence.metta").read_text(encoding="utf-8")
 
 
@@ -126,3 +127,20 @@ def test_binary_replay_checks_both_current_premises_in_order():
     """)
     assert valid == {proof}
     assert swapped == renamed == set()
+
+
+def test_receipt_gate_rejects_stale_scope_wrong_root_and_missing_conjunct():
+    accepted, stale, other = evaluate(RECEIPT_GATE + MARKET + """
+        (CheckedRecord Guard1 Epoch2 LedgerCopy MarketLedger)
+        (CheckedRecord Guard1 Epoch2 WatchLog WatchDiary)
+        (CheckedRecord Guard1 Epoch2 ReceiptCopy WrongRoot)
+        (CheckedRecord Guard1 Epoch1 LedgerCopy MarketLedger)
+        (CheckedRecord Archivist Epoch2 ArchivePage SealedArchive)
+    """, """
+        !(SupportWithReceipts Guard1 Epoch2 ReviewDelivery (Succ (Succ Zero)))
+        !(SupportWithReceipts Guard1 Epoch1 ReviewDelivery (Succ (Succ Zero)))
+        !(SupportWithReceipts Archivist Epoch2 ReviewDelivery (Succ (Succ Zero)))
+    """)
+    assert accepted == {"(Because EvidenceForReview (Because MarkImpliesInspection (Evidence LedgerCopy MarketLedger)) "
+                        "(Evidence WatchLog WatchDiary))"}
+    assert stale == other == set()

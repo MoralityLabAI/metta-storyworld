@@ -121,6 +121,13 @@ record ID, and root bindings. It rechecks rule IDs, ordered premises,
 and depth at each internal node. A surviving tree is returned unchanged.
 Use `Support` to look for new alternatives after a revision.
 
+[`engine/evidence_receipt_gate.metta`](engine/evidence_receipt_gate.metta)
+adds `SupportWithReceipts observer epoch claim depth`. A proof must
+hold in the current snapshot and every leaf must have a host-issued
+`CheckedRecord` fact with matching observer, epoch, record and source
+root. The query lets a controller suggest which evidence to check
+while the host controls which receipts can be issued.
+
 ## Python Bridge
 
 The Python bridge stays narrow:
