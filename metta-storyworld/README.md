@@ -74,6 +74,29 @@ The MeTTa layer is split by concern rather than compressed into one large file:
 
 Some helper forms intentionally include `TODO` notes where the exact current Hyperon runtime API may differ. The goal here is to preserve the architecture and rule shape without pretending a specific CLI build is universal.
 
+### Observer-scoped evidence proofs
+
+[`engine/evidence_proofs.metta`](engine/evidence_proofs.metta) composes a
+proof from current records visible to a named observer. A `Witness` links
+an observer and claim to a record. `RecordState` and `RecordRoot` carry the
+host's snapshot status and source lineage. A `Supports` rule declares one
+premise, and `SupportsBoth` requires both premises. Rules sharing a
+conclusion give alternative proofs. The result uses `Evidence` leaves and
+ordered `Because` nodes with rule IDs, so a reviewer can inspect each route.
+
+`(Support Guard1 ReviewDelivery (Succ (Succ Zero)))` queries the example
+[`market_evidence.metta`](world/scenarios/market_evidence.metta) snapshot.
+`Zero` permits direct witnesses, and each rule adds a layer. An answer
+with no proof means that the bounded query found no visible current support.
+The host supplies a unique status and root for each record, projects
+witnesses from authorized observations, and retains authority over world
+actions. Two copies with the same root remain two possible proofs and are
+recognizable as one source of evidence.
+
+Run `python -m pytest tests/test_evidence_proofs.py` with Hyperon 0.2.10
+to check exact witness identities, alternative routes, observer scoping,
+supersession, incomplete conjunctions, and the depth bound.
+
 ## Python Bridge
 
 The Python bridge stays narrow:

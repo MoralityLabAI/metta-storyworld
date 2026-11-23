@@ -1,0 +1,21 @@
+; A public event snapshot for the market. Claims support review, not world actions.
+(Witness Guard1 StallMarked LedgerCopy)
+(Witness Guard1 StallMarked ReceiptCopy)
+(Witness Guard1 GateLogged WatchLog)
+(Witness Guard1 GateLogged OldGatePage)
+(Witness Archivist GateLogged ArchivePage)
+(Witness Archivist StallMarked ReceiptCopy)
+
+(RecordState LedgerCopy current)
+(RecordState ReceiptCopy current)
+(RecordState WatchLog current)
+(RecordState OldGatePage superseded)
+(RecordState ArchivePage current)
+(RecordRoot LedgerCopy MarketLedger)
+(RecordRoot ReceiptCopy MarketLedger)
+(RecordRoot WatchLog WatchDiary)
+(RecordRoot OldGatePage WatchDiary)
+(RecordRoot ArchivePage SealedArchive)
+
+(Supports MarkImpliesInspection StallMarked InspectStall)
+(SupportsBoth EvidenceForReview InspectStall GateLogged ReviewDelivery)
