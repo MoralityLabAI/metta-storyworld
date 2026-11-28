@@ -1,0 +1,25 @@
+{
+  "schema": "inky-metta-01.tasks.v1",
+  "counts": {
+    "heldout": {
+      "eval": 16,
+      "query": 16,
+      "define": 16
+    },
+    "dev": {
+      "eval": 8,
+      "query": 8,
+      "define": 8
+    },
+    "train": {
+      "eval": 32,
+      "query": 32,
+      "define": 32
+    }
+  },
+  "hyperon": "0.2.10",
+  "partition_rule": "root ranges per partition; heldout generated first; semantic-id dedupe across partitions",
+  "heldout_sha256": "184f3ec3ae46f8b5f335451158a258af38c3ee4250767f56e4bb2ebb5cc9bbab",
+  "dev_sha256": "d7a55274a71ca5ac2f95d50759afcc077717376e2a8b0491439438fef279bba8",
+  "train_sha256": "eaa7ba0ecfadbb186981591702117674d3ab5eb1b13f7dc9c87c1779db53f91d"
+}
