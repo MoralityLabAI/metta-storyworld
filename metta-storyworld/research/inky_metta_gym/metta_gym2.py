@@ -180,6 +180,78 @@ def gen_define2(r):
                          "shown": list(range(len(shown)))}
 
 
+# ---- targeted define training set (INKY-METTA-03) ----------------------------------------------------
+# Six list functions that never appear in held-out, plus fresh instances of the four define2 specs.
+EXTRA_DEFINE = {
+    "max_list": ("(= (max-list (Cons $h Nil)) $h)\n(= (max-list (Cons $h (Cons $a $b))) "
+                 "(let $m (max-list (Cons $a $b)) (if (> $h $m) $h $m)))", "max-list",
+                 "`max-list` returns the largest element of a non-empty Cons/Nil list of integers.", True),
+    "contains": ("(= (contains $x Nil) False)\n(= (contains $x (Cons $h $t)) (if (== $x $h) True (contains $x $t)))",
+                 "contains", "`contains` says whether the first argument occurs in the list.", False),
+    "double_all": ("(= (double-all Nil) Nil)\n(= (double-all (Cons $h $t)) (Cons (* 2 $h) (double-all $t)))",
+                   "double-all", "`double-all` doubles every element of a Cons/Nil list.", False),
+    "append": ("(= (append Nil $ys) $ys)\n(= (append (Cons $h $t) $ys) (Cons $h (append $t $ys)))", "append",
+               "`append` concatenates two Cons/Nil lists.", False),
+    "product_list": ("(= (product-list Nil) 1)\n(= (product-list (Cons $h $t)) (* $h (product-list $t)))",
+                     "product-list", "`product-list` multiplies the elements of a Cons/Nil list (1 for Nil).", False),
+    "len_list": ("(= (len-list Nil) 0)\n(= (len-list (Cons $h $t)) (+ 1 (len-list $t)))", "len-list",
+                 "`len-list` returns the number of elements of a Cons/Nil list.", False),
+}
+IDIOM = ("MeTTa functions over Cons/Nil lists are written as separate equations whose heads pattern-match the "
+         "argument: one equation for Nil and one for (Cons $h $t). MeTTa has no car or cdr, and (match &self ...) "
+         "queries the atom space rather than a list argument.")
+
+
+def extra_calls(r, name):
+    cases = list_cases(r, 10)
+    if name == "max_list":
+        return [f"(max-list {cons(xs or [r.randint(0, 9)])})" for xs in cases]
+    if name == "contains":
+        return [f"(contains {r.randint(0, 9)} {cons(xs)})" for xs in cases]
+    if name == "append":
+        return [f"(append {cons(xs)} {cons(ys)})" for xs, ys in zip(cases, list_cases(r, 10))]
+    fn = EXTRA_DEFINE[name][1]
+    return [f"({fn} {cons(xs)})" for xs in cases]
+
+
+def gen_define_train(r):
+    """Training-only define task: 60% extra list functions, 40% fresh instances of the held-out define2 specs."""
+    if r.random() < 0.4:
+        return gen_define2(r)
+    name = r.choice(sorted(EXTRA_DEFINE))
+    ref, fn, desc, _ = EXTRA_DEFINE[name]
+    calls = extra_calls(r, name)
+    outs = [g1.run_metta(ref + f"\n!{c}")[-1] for c in calls]
+    shown = list(range(5))
+    ex = "\n".join(f"{calls[i]} -> {', '.join(outs[i])}" for i in shown)
+    prompt = (f"{PRIMER}\nDefine the MeTTa function described below so that it reproduces these evaluations exactly. "
+              f"{desc}\n{ex}\nYour definitions will be loaded into a fresh space and called on other inputs as well. "
+              "Define every helper you use." + g1.SUFFIX_CODE)
+    return prompt, ref, {"spec": name, "calls": calls, "outputs": outs, "hidden": list(range(5, len(calls))), "shown": shown}
+
+
+def generate_define_train(out: Path, n: int, exclude: list[Path]) -> dict:
+    used = set()
+    for p in exclude:
+        used |= {json.loads(x)["task_id"] for x in p.read_text(encoding="utf-8").splitlines() if x.strip()}
+    rows, off = [], 0
+    while len(rows) < n and off < n * 20:
+        r = random.Random((PARTITION_BASE["train"] + 500_000 + off) * 104729 + 99)
+        prompt, answer, cert = gen_define_train(r)
+        tid = g1.semantic_id("define2", [cert["spec"], cert["calls"]])
+        off += 1
+        if tid in used:
+            continue
+        used.add(tid)
+        rows.append({"task_id": tid, "family": "define2", "verify_as": "define", "partition": "train",
+                     "source_root": PARTITION_BASE["train"] + 500_000 + off, "generator": "inky_metta_gym2.define_train",
+                     "generator_version": "v3", "verifier": "metta_define.v1", "prompt": prompt, "answer": answer,
+                     "certificate": cert, "hyperon": "0.2.10", "heldout_spec": cert["spec"] in DEFINE2})
+    out.write_text("".join(json.dumps(t) + "\n" for t in rows), encoding="utf-8", newline="\n")
+    return {"n": len(rows), "specs": dict(Counter(t["certificate"]["spec"] for t in rows)),
+            "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
+
+
 BUGS = [("(== $n 0) 1", "(== $n 1) 1"), ("(* $n (fact (- $n 1)))", "(* $n (fact (- $n 2)))"),
         ("(+ $h (sum-list $t))", "(+ $h (sum-list $h))"), ("(> $h $k)", "(< $h $k)"), ("(+ 1 (len $t))", "(+ 2 (len $t))")]
 REPAIR_SOURCES = [
@@ -261,7 +333,14 @@ def main():
     gp.add_argument("--out", type=Path, required=True)
     gp.add_argument("--counts", nargs="*", default=["train=24", "dev=6", "heldout=12"])
     sub.add_parser("verify")
+    dt = sub.add_parser("generate-define-train")
+    dt.add_argument("--out", type=Path, required=True)
+    dt.add_argument("--n", type=int, default=160)
+    dt.add_argument("--exclude", type=Path, nargs="+", required=True)
     a = ap.parse_args()
+    if a.cmd == "generate-define-train":
+        print(json.dumps(generate_define_train(a.out, a.n, a.exclude)))
+        return
     if a.cmd == "generate":
         print(json.dumps(generate(a.out, {k: int(v) for k, v in (x.split("=") for x in a.counts)})))
         return
