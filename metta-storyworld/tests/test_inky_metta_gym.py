@@ -52,5 +52,17 @@ class InkyMettaGymTest(unittest.TestCase):
         self.assertFalse(ids["train"] & ids["dev"])
 
 
+
+
+class InkyMettaGym2Test(unittest.TestCase):
+    def test_v2_references_verify_and_bugs_fail(self):
+        import metta_gym2 as g2
+        rows = [json.loads(x) for x in (GYM / "tasks2_20261128" / "tasks_dev.jsonl").read_text(encoding="utf-8").splitlines() if x]
+        for t in rows[::2]:
+            self.assertTrue(g2.verify(t, reference_text({**t, "family": t["verify_as"]}))["correct"], t["task_id"])
+        for t in [r for r in rows if r["family"] == "repair"][:3]:
+            self.assertFalse(g2.verify(t, f"{F}metta\n{t['certificate']['buggy']}\n{F}")["correct"])
+
+
 if __name__ == "__main__":
     unittest.main()

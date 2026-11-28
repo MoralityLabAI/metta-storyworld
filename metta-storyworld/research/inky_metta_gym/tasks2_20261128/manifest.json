@@ -1,0 +1,28 @@
+{
+  "schema": "inky-metta-02.tasks.v1",
+  "counts": {
+    "heldout": {
+      "sw_sim": 12,
+      "eval2": 12,
+      "define2": 12,
+      "repair": 12
+    },
+    "dev": {
+      "sw_sim": 6,
+      "eval2": 6,
+      "define2": 6,
+      "repair": 6
+    },
+    "train": {
+      "sw_sim": 24,
+      "eval2": 24,
+      "define2": 24,
+      "repair": 24
+    }
+  },
+  "hyperon": "0.2.10",
+  "engine_files_sha256": "69bcdeeaafcfd35d9d1ef6d3ea5ec54ed4318a1a63323ed3f3309815e7f956c4",
+  "heldout_sha256": "9b9d0f38dac7163108320d2d1a369e1cfe6160e35c5e7ad389a8eb955cf4f7a0",
+  "dev_sha256": "383fc89da7c683d514ccc4cdc6477be20f29b081a6835a7eb87b729b027d71c7",
+  "train_sha256": "faa8357ebe5afe7187b1729a1f05ca3a9611cd7f987e9c91ddc5a1676b5177a0"
+}
